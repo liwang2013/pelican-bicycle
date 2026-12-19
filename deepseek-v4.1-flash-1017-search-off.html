@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pelican Pedal Power 🚲</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{
+    height:100%;overflow:hidden;background:#0b1e2d;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #scene{display:block;width:100%;height:100%;cursor:pointer;}
+
+  .title{
+    position:fixed;top:16px;left:50%;transform:translateX(-50%);
+    padding:8px 20px;border-radius:999px;
+    background:rgba(255,255,255,.22);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.4);
+    color:#123; font-weight:800; font-size:15px; letter-spacing:.4px;
+    box-shadow:0 8px 24px rgba(0,0,0,.14);
+    pointer-events:none; user-select:none;
+    white-space:nowrap;
+  }
+
+  .hud{
+    position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+    justify-content:center;
+    padding:10px 12px;border-radius:999px;
+    background:rgba(255,255,255,.22);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.4);
+    box-shadow:0 10px 30px rgba(0,0,0,.18);
+    z-index:10;max-width:96vw;
+  }
+  .hud button{
+    font:700 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding:11px 16px;border-radius:999px;border:none;
+    background:rgba(255,255,255,.9);color:#16263a;
+    cursor:pointer;user-select:none;
+    box-shadow:0 4px 12px rgba(0,0,0,.12);
+    transition:transform .12s ease,background .2s ease,box-shadow .2s ease;
+    white-space:nowrap;
+  }
+  .hud button:hover{transform:translateY(-2px);background:#fff;box-shadow:0 8px 18px rgba(0,0,0,.2);}
+  .hud button:active{transform:translateY(0) scale(.95);}
+  .hud button.pulse{animation:pulse .4s ease;}
+  @keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.14);}
+    100%{transform:scale(1);}
+  }
+  .speedTag{
+    font:800 13px/1 system-ui,sans-serif;color:#16263a;
+    background:rgba(255,255,255,.65);padding:10px 14px;border-radius:999px;
+    min-width:66px;text-align:center;
+  }
+  @media(max-width:520px){
+    .title{font-size:12px;padding:6px 14px;top:10px;}
+    .hud button{font-size:12px;padding:9px 12px;}
+    .speedTag{font-size:11px;padding:9px 10px;min-width:54px;}
+  }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div class="title">🚲 Pelican Pedal Power 🦩</div>
+
+<div class="hud">
+  <button id="slowBtn" title="Slower">🐢</button>
+  <div class="speedTag" id="speedTag">1.0×</div>
+  <button id="fastBtn" title="Faster">🐇</button>
+  <button id="bellBtn" title="Ring the bell">🔔 Bell</button>
+  <button id="jumpBtn" title="Make him hop">🦘 Jump</button>
+  <button id="nightBtn" title="Toggle day / night">🌙 Night</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+const canvas = document.getElementById('scene');
+const ctx = canvas.getContext('2d');
+const TAU = Math.PI * 2;
+
+/* ---------------------------------------------------------------- */
+/*  Layout / scaling                                                 */
+/* ---------------------------------------------------------------- */
+let W=0,H=0,dpr=1,scale=1,LW=0,LH=0,gy=0,bikeX=0,bikeScale=1;
+
+const R = 52;                 // wheel radius (logical units)
+const BASE_SPEED = 280;       // px / second at 1x
+
+function resize(){
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  canvas.width  = Math.round(W*dpr);
+  canvas.height = Math.round(H*dpr);
+  canvas.style.width  = W+'px';
+  canvas.style.height = H+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  scale = Math.min(H/600, W/860);
+  LW = W/scale;
+  LH = H/scale;
+  gy = LH * 0.80;
+
+  bikeX = Math.max(220, Math.min(LW*0.44, LW-270));
+  bikeScale = Math.min(1.15, Math.max(0.72, LW/1000));
+
+  makeClouds();
+  makeStars();
+}
+
+/* ---------------------------------------------------------------- */
+/*  State                                                            */
+/* ---------------------------------------------------------------- */
+const state = {
+  worldX: 0,
+  speedMul: 1,
+  wheelAngle: 0,
+  crank: 0,
+  time: 0,
+  jumpT: -1,
+  bellT: -1,
+  nightT: 0,
+  nightTarget: 0,
+  blinkTimer: 2.2,
+  blink: 0
+};
+
+const dust  = [];
+const pings = [];
+let clouds = [];
+let stars  = [];
+
+function makeClouds(){
+  clouds = [];
+  const n = 7;
+  for(let i=0;i<n;i++){
+    clouds.push({
+      x: Math.random()*LW,
+      y: gy*(0.06 + Math.random()*0.42),
+      s: 0.55 + Math.random()*0.95,
+      drift: 0.03 + Math.random()*0.07
+    });
+  }
+}
+function makeStars(){
+  stars = [];
+  const n = Math.round(LW/14);
+  for(let i=0;i<n;i++){
+    stars.push({
+      x: Math.random()*LW,
+      y: Math.random()*gy*0.75,
+      r: 0.6 + Math.random()*1.8,
+      p: Math.random()*TAU
+    });
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/*  Colour palettes (day / night, blended)                           */
+/* ---------------------------------------------------------------- */
+function hx(h){
+  h = h.replace('#','');
+  return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+}
+function mixC(a,b,t){
+  return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
+}
+function C(c,a){
+  if(a===undefined) return 'rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')';
+  return 'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+a+')';
+}
+
+const DAY = {
+  skyTop:hx('#5FC8F0'), skyBot:hx('#E4F8FF'),
+  sun:hx('#FFE066'), glow:hx('#FFE066'),
+  cloud:hx('#FFFFFF'),
+  hillFar:hx('#B4EBA8'), hillMid:hx('#79D97E'), grass:hx('#4FC45A'),
+  roadTop:hx('#8E99AC'), roadBot:hx('#5D6779'),
+  dash:hx('#F2F6F9')
+};
+const NIGHT = {
+  skyTop:hx('#08152E'), skyBot:hx('#2B3F6B'),
+  sun:hx('#F6F2C8'), glow:hx('#F6F2C8'),
+  cloud:hx('#3E527C'),
+  hillFar:hx('#27456F'), hillMid:hx('#1C3255'), grass:hx('#152B48'),
+  roadTop:hx('#3B4459'), roadBot:hx('#232A3B'),
+  dash:hx('#93A5C6')
+};
+
+/* ---------------------------------------------------------------- */
+/*  Helpers                                                          */
+/* ---------------------------------------------------------------- */
+function roundedRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);
+  ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+
+function drawHills(yBase, amp, wl, off, color){
+  ctx.beginPath();
+  ctx.moveTo(-20, LH+10);
+  for(let x=-20; x<=LW+20; x+=8){
+    const t = (x+off)/wl;
+    const y = yBase - amp*(Math.sin(t*TAU)*0.62 + Math.sin(t*TAU*2.3+1.7)*0.38);
+    ctx.lineTo(x,y);
+  }
+  ctx.lineTo(LW+20, LH+10);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function drawLimb(x1,y1,x2,y2,w1,w2,fill,stroke){
+  const dx=x2-x1, dy=y2-y1;
+  const len=Math.hypot(dx,dy)||1;
+  const nx=-dy/len, ny=dx/len;
+  const mx=(x1+x2)/2, my=(y1+y2)/2;
+  const bulge=(w1+w2)*0.75;
+  ctx.beginPath();
+  ctx.moveTo(x1+nx*w1, y1+ny*w1);
+  ctx.quadraticCurveTo(mx+nx*bulge, my+ny*bulge, x2+nx*w2, y2+ny*w2);
+  ctx.lineTo(x2-nx*w2, y2-ny*w2);
+  ctx.quadraticCurveTo(mx-nx*bulge, my-ny*bulge, x1-nx*w1, y1-ny*w1);
+  ctx.closePath();
+  if(fill){ ctx.fillStyle=fill; ctx.fill(); }
+  if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=2; ctx.stroke(); }
+}
+
+/* Two-bone IK. Returns knee position. */
+function solveKnee(hip, foot, l1, l2, bend){
+  let dx = foot.x-hip.x, dy = foot.y-hip.y;
+  const rawLen = Math.hypot(dx,dy) || 1;
+  const ux = dx/rawLen, uy = dy/rawLen;
+  let d = Math.min(rawLen, l1+l2-0.6);
+  d = Math.max(d, 1);
+  const a = (l1*l1 - l2*l2 + d*d)/(2*d);
+  const h = Math.sqrt(Math.max(0, l1*l1 - a*a));
+  const mx = hip.x + ux*a;
+  const my = hip.y + uy*a;
+  const px = -uy, py = ux;
+  return { x: mx + px*h*bend, y: my + py*h*bend };
+}
+
+/* ---------------------------------------------------------------- */
+/*  Audio (bell)                                                     */
+/* ---------------------------------------------------------------- */
+let audioCtx = null;
+function playBell(){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime;
+    [1568, 2093, 3136].forEach(function(f,i){
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12/(i+1), t+0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+0.85);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t+0.9);
+    });
+  }catch(e){ /* silent */ }
+}
+
+/* ---------------------------------------------------------------- */
+/*  Interactions                                                     */
+/* ---------------------------------------------------------------- */
+function ringBell(){
+  state.bellT = 0;
+  playBell();
+  const bx = bikeX + 46*bikeScale;
+  const by = gy - 196*bikeScale;
+  pings.push({x:bx, y:by, life:0});
+}
+
+function doJump(){
+  if(state.jumpT < 0) state.jumpT = 0;
+}
+
+function changeSpeed(delta){
+  state.speedMul = Math.max(0.25, Math.min(3, +(state.speedMul + delta).toFixed(2)));
+  document.getElementById('speedTag').textContent = state.speedMul.toFixed(1)+'×';
+}
+
+canvas.addEventListener('pointerdown', function(e){
+  e.preventDefault();
+  ringBell();
+});
+
+document.getElementById('bellBtn').addEventListener('click', function(){
+  ringBell();
+  this.classList.remove('pulse'); void this.offsetWidth; this.classList.add('pulse');
+});
+document.getElementById('jumpBtn').addEventListener('click', doJump);
+document.getElementById('slowBtn').addEventListener('click', function(){ changeSpeed(-0.25); });
+document.getElementById('fastBtn').addEventListener('click', function(){ changeSpeed( 0.25); });
+document.getElementById('nightBtn').addEventListener('click', function(){
+  state.nightTarget = state.nightTarget > 0.5 ? 0 : 1;
+  this.textContent = state.nightTarget > 0.5 ? '☀️ Day' : '🌙 Night';
+});
+
+window.addEventListener('keydown', function(e){
+  if(e.code === 'Space'){ e.preventDefault(); doJump(); }
+  if(e.code === 'ArrowUp'){ changeSpeed(0.25); }
+  if(e.code === 'ArrowDown'){ changeSpeed(-0.25); }
+  if(e.code === 'KeyB'){ ringBell(); }
+  if(e.code === 'KeyN'){
+    state.nightTarget = state.nightTarget > 0.5 ? 0 : 1;
+    document.getElementById('nightBtn').textContent = state.nightTarget > 0.5 ? '☀️ Day' : '🌙 Night';
+  }
+});
+
+window.addEventListener('resize', resize);
+
+/* ---------------------------------------------------------------- */
+/*  Bike geometry (local coords, origin = ground contact point)      */
+/* ---------------------------------------------------------------- */
+const P = {
+  rear : {x:-82, y:-52},
+  front: {x: 82, y:-52},
+  bb   : {x: -6, y:-46},
+  seat : {x:-58, y:-150},
+  headT: {x: 52, y:-144},
+  headB: {x: 62, y:-96}
+};
+
+/* ---------------------------------------------------------------- */
+/*  Drawing: wheels                                                  */
+/* ---------------------------------------------------------------- */
+function drawWheel(cx, cy, ang){
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // tyre
+  ctx.beginPath();
+  ctx.arc(0,0,R-5,0,TAU);
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = '#232946';
+  ctx.stroke();
+
+  // tread ticks
+  ctx.save();
+  ctx.rotate(ang);
+  ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+  ctx.lineWidth = 3;
+  for(let i=0;i<16;i++){
+    const a = i*TAU/16;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a)*(R-2), Math.sin(a)*(R-2));
+    ctx.lineTo(Math.cos(a)*(R-9), Math.sin(a)*(R-9));
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // rim
+  ctx.beginPath();
+  ctx.arc(0,0,R-13,0,TAU);
+  ctx.lineWidth = 3.5;
+  ctx.strokeStyle = '#EEF3F8';
+  ctx.stroke();
+
+  // spokes
+  ctx.save();
+  ctx.rotate(ang);
+  ctx.strokeStyle = 'rgba(238,243,248,0.72)';
+  ctx.lineWidth = 2;
+  for(let i=0;i<10;i++){
+    const a = i*TAU/10;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a)*5, Math.sin(a)*5);
+    ctx.lineTo(Math.cos(a)*(R-15), Math.sin(a)*(R-15));
+    ctx.stroke();
+  }
+  // reflector
+  ctx.beginPath();
+  ctx.arc(R-24, 0, 4.5, 0, TAU);
+  ctx.fillStyle = '#FFD166';
+  ctx.fill();
+  ctx.restore();
+
+  // hub
+  ctx.beginPath();
+  ctx.arc(0,0,6.5,0,TAU);
+  ctx.fillStyle = '#FFD166';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(0,0,2.6,0,TAU);
+  ctx.fillStyle = '#232946';
+  ctx.fill();
+
+  ctx.restore();
+}
+
+/* ---------------------------------------------------------------- */
+/*  Drawing: frame / drivetrain                                      */
+/* ---------------------------------------------------------------- */
+function drawFrame(){
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#E63946';
+  ctx.lineWidth = 8;
+
+  function tube(a,b){
+    ctx.beginPath();
+    ctx.moveTo(a.x,a.y);
+    ctx.lineTo(b.x,b.y);
+    ctx.stroke();
+  }
+
+  tube(P.rear, P.bb);        // chainstay
+  tube(P.rear, P.seat);      // seatstay
+  tube(P.bb,  P.seat);       // seat tube
+  tube(P.seat, P.headT);     // top tube
+  tube(P.bb,  P.headB);      // down tube
+  tube(P.headT, P.headB);    // head tube
+  tube(P.headB, P.front);    // fork
+
+  // little highlight strokes
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(P.bb.x+3, P.bb.y-3);
+  ctx.lineTo(P.seat.x+3, P.seat.y+4);
+  ctx.stroke();
+
+  // saddle
+  ctx.beginPath();
+  ctx.moveTo(-84, -152);
+  ctx.quadraticCurveTo(-76, -164, -56, -164);
+  ctx.quadraticCurveTo(-42, -164, -40, -154);
+  ctx.lineTo(-54, -147);
+  ctx.quadraticCurveTo(-72, -147, -84, -152);
+  ctx.closePath();
+  ctx.fillStyle = '#232946';
+  ctx.fill();
+
+  // stem + handlebar
+  ctx.strokeStyle = '#232946';
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.moveTo(P.headT.x, P.headT.y);
+  ctx.lineTo(56, -164);
+  ctx.stroke();
+
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.moveTo(36, -168);
+  ctx.quadraticCurveTo(57, -174, 80, -167);
+  ctx.stroke();
+
+  // grip
+  ctx.strokeStyle = '#FFD166';
+  ctx.lineWidth = 9;
+  ctx.beginPath();
+  ctx.moveTo(72, -168);
+  ctx.lineTo(82, -166);
+  ctx.stroke();
+
+  // chain
+  ctx.strokeStyle = '#3A3F58';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([5,4]);
+  ctx.beginPath();
+  ctx.moveTo(P.bb.x, P.bb.y-15);
+  ctx.lineTo(P.rear.x, P.rear.y-8);
+  ctx.moveTo(P.bb.x, P.bb.y+15);
+  ctx.lineTo(P.rear.x, P.rear.y+8);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // rear cog
+  ctx.beginPath();
+  ctx.arc(P.rear.x, P.rear.y, 8, 0, TAU);
+  ctx.fillStyle = '#FFD166';
+  ctx.fill();
+
+  // chainring
+  ctx.save();
+  ctx.translate(P.bb.x, P.bb.y);
+  ctx.rotate(state.crank);
+  ctx.beginPath();
+  ctx.arc(0,0,17,0,TAU);
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#FFD166';
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,209,102,0.55)';
+  ctx.lineWidth = 3;
+  for(let i=0;i<5;i++){
+    const a = i*TAU/5;
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.lineTo(Math.cos(a)*14, Math.sin(a)*14);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // cranks + pedals
+  const pedalR = 24;
+  const ca = state.crank;
+  const p1 = {x: P.bb.x + Math.cos(ca)*pedalR,          y: P.bb.y + Math.sin(ca)*pedalR};
+  const p2 = {x: P.bb.x + Math.cos(ca+Math.PI)*pedalR,  y: P.bb.y + Math.sin(ca+Math.PI)*pedalR};
+
+  ctx.strokeStyle = '#232946';
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.moveTo(P.bb.x, P.bb.y); ctx.lineTo(p2.x, p2.y);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(P.bb.x, P.bb.y); ctx.lineTo(p1.x, p1.y);
+  ctx.stroke();
+
+  // pedals
+  ctx.fillStyle = '#3A3F58';
+  ctx.save(); ctx.translate(p1.x, p1.y); roundedRect(-10,-3.5,20,7,3); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(p2.x, p2.y); roundedRect(-10,-3.5,20,7,3); ctx.fill(); ctx.restore();
+
+  // headlight
+  const nt = state.nightT;
+  ctx.beginPath();
+  ctx.arc(86, -158, 6.5, 0, TAU);
+  ctx.fillStyle = nt > 0.4 ? '#FFF3B0' : '#FFD166';
+  ctx.fill();
+
+  // bell on handlebar
+  const shake = state.bellT >= 0
+    ? Math.sin(state.bellT*46) * 0.4 * (1 - state.bellT)
+    : 0;
+  ctx.save();
+  ctx.translate(48, -172);
+  ctx.rotate(shake);
+  ctx.beginPath();
+  ctx.arc(0, -8, 8, Math.PI, 0);
+  ctx.closePath();
+  ctx.fillStyle = '#FFD166';
+  ctx.fill();
+  ctx.strokeStyle = '#B8860B';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, -8, 2.6, 0, TAU);
+  ctx.fillStyle = '#B8860B';
+  ctx.fill();
+  ctx.restore();
+
+  ctx.restore();
+
+  return {p1:p1, p2:p2};
+}
+
+/* ---------------------------------------------------------------- */
+/*  Drawing: pelican                                                 */
+/* ---------------------------------------------------------------- */
+function drawLeg(hip, foot, color, shade){
+  const l1 = 68, l2 = 70;
+  const knee = solveKnee(hip, foot, l1, l2, -1);
+
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  ctx.strokeStyle = shade;
+  ctx.lineWidth = 12;
+  ctx.beginPath();
+  ctx.moveTo(hip.x, hip.y);
+  ctx.lineTo(knee.x, knee.y);
+  ctx.lineTo(foot.x, foot.y);
+  ctx.stroke();
+
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 9;
+  ctx.beginPath();
+  ctx.moveTo(hip.x, hip.y);
+  ctx.lineTo(knee.x, knee.y);
+  ctx.lineTo(foot.x, foot.y);
+  ctx.stroke();
+
+  // webbed foot resting on the pedal
+  ctx.save();
+  ctx.translate(foot.x, foot.y);
+  ctx.beginPath();
+  ctx.ellipse(5, -2, 12, 6, 0, 0, TAU);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.strokeStyle = shade;
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.restore();
+}
+
+function drawPelicanBody(bob, wob){
+  /* ---- tail feathers ---- */
+  ctx.beginPath();
+  ctx.moveTo(-74, -186+bob);
+  ctx.lineTo(-112, -200+bob);
+  ctx.lineTo(-98, -180+bob);
+  ctx.lineTo(-114, -166+bob);
+  ctx.lineTo(-78, -160+bob);
+  ctx.closePath();
+  ctx.fillStyle = '#E3ECF5';
+  ctx.fill();
+
+  /* ---- body ---- */
+  ctx.save();
+  ctx.translate(-30, -190 + bob);
+  ctx.rotate(-0.10);
+  const bg = ctx.createLinearGradient(0,-48,0,48);
+  bg.addColorStop(0,   '#FFFFFF');
+  bg.addColorStop(0.62,'#F4F9FD');
+  bg.addColorStop(1,   '#D2E0EE');
+  ctx.beginPath();
+  ctx.ellipse(0,0,60,46,0,0,TAU);
+  ctx.fillStyle = bg;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(160,185,210,0.55)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+
+  /* ---- wing reaching to the handlebar ---- */
+  drawLimb(-2, -196 + bob, 74, -170 + bob, 20, 8, '#FFFFFF', '#CBD9E8');
+  // feather detail
+  ctx.strokeStyle = 'rgba(180,200,220,0.75)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(14, -194 + bob);
+  ctx.quadraticCurveTo(38, -186 + bob, 56, -178 + bob);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(16, -186 + bob);
+  ctx.quadraticCurveTo(38, -180 + bob, 54, -173 + bob);
+  ctx.stroke();
+
+  /* ---- neck ---- */
+  ctx.beginPath();
+  ctx.moveTo(-2, -198 + bob);
+  ctx.quadraticCurveTo(22, -206 + bob, 30, -240 + bob);
+  ctx.lineWidth = 27;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.stroke();
+
+  /* ---- head ---- */
+  ctx.beginPath();
+  ctx.arc(34, -254 + bob, 19, 0, TAU);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(160,185,210,0.55)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  /* ---- pouch ---- */
+  ctx.beginPath();
+  ctx.moveTo(46, -250 + bob);
+  ctx.bezierCurveTo(50, -196 + bob + wob, 114, -190 + bob + wob, 146, -232 + bob);
+  ctx.lineTo(146, -238 + bob);
+  ctx.lineTo(46, -264 + bob);
+  ctx.closePath();
+  const pg = ctx.createLinearGradient(60, -230, 130, -200);
+  pg.addColorStop(0, '#FFD79A');
+  pg.addColorStop(1, '#FFB75E');
+  ctx.fillStyle = pg;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(200,120,20,0.45)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  /* ---- upper mandible ---- */
+  ctx.beginPath();
+  ctx.moveTo(42, -266 + bob);
+  ctx.quadraticCurveTo(102, -256 + bob, 148, -236 + bob);
+  ctx.lineTo(148, -228 + bob);
+  ctx.quadraticCurveTo(96, -240 + bob, 44, -250 + bob);
+  ctx.closePath();
+  ctx.fillStyle = '#FF9F1C';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(190,105,0,0.45)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // nostril line
+  ctx.strokeStyle = 'rgba(190,105,0,0.35)';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(62, -256 + bob);
+  ctx.lineTo(96, -246 + bob);
+  ctx.stroke();
+
+  /* ---- eye ---- */
+  const blink = state.blink > 0 ? state.blink : 1;
+  ctx.save();
+  ctx.translate(41, -262 + bob);
+  ctx.scale(1, Math.max(0.12, blink));
+  ctx.beginPath();
+  ctx.arc(0, 0, 6.2, 0, TAU);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(120,140,165,0.6)';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(1.8, 0, 3.2, 0, TAU);
+  ctx.fillStyle = '#232946';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(2.8, -1.2, 1.1, 0, TAU);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.restore();
+
+  /* ---- helmet ---- */
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(34, -256 + bob, 23, Math.PI*1.04, Math.PI*1.96);
+  ctx.closePath();
+  ctx.fillStyle = '#FFD166';
+  ctx.fill();
+  ctx.strokeStyle = '#D9A21B';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // stripe
+  ctx.beginPath();
+  ctx.arc(34, -256 + bob, 15, Math.PI*1.12, Math.PI*1.88);
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#E63946';
+  ctx.stroke();
+
+  // visor
+  ctx.beginPath();
+  ctx.moveTo(56, -261 + bob);
+  ctx.quadraticCurveTo(68, -259 + bob, 68, -252 + bob);
+  ctx.quadraticCurveTo(60, -255 + bob, 54, -256 + bob);
+  ctx.closePath();
+  ctx.fillStyle = '#E63946';
+  ctx.fill();
+  ctx.restore();
+}
+
+/* ---------------------------------------------------------------- */
+/*  Main loop                                                        */
+/* ---------------------------------------------------------------- */
+let lastTime = 0;
+
+function frame(now){
+  const dt = lastTime ? Math.min(0.048, (now - lastTime)/1000) : 0.016;
+  lastTime = now;
+
+  /* ---------- update ---------- */
+  const v = BASE_SPEED * state.speedMul;
+  state.worldX   += v * dt;
+  state.wheelAngle += (v / R) * dt;
+  state.crank    += (v / R) * 0.42 * dt;
+  state.time     += dt;
+
+  if(state.jumpT >= 0){
+    state.jumpT += dt / 0.9;
+    if(state.jumpT > 1) state.jumpT = -1;
+  }
+  if(state.bellT >= 0){
+    state.bellT += dt / 0.7;
+    if(state.bellT > 1) state.bellT = -1;
+  }
+
+  state.nightT += (state.nightTarget - state.nightT) * Math.min(1, dt*3.5);
+
+  // blinking
+  state.blinkTimer -= dt;
+  if(state.blinkTimer <= 0){
+    state.blink = 1;
+    state.blinkTimer = 2.4 + Math.random()*3.2;
+  }
+  if(state.blink > 0){
+    state.blink -= dt*7;
+    if(state.blink < 0) state.blink = 0;
+  }
+
+  // dust
+  if(v > 60 && Math.random() < 0.4){
+    dust.push({
+      x: bikeX - 100*bikeScale + (Math.random()-0.5)*20,
+      y: gy - 2,
+      vx: -(60 + Math.random()*110),
+      vy: -(15 + Math.random()*50),
+      life: 1,
+      r: 3 + Math.random()*6
+    });
+  }
+  for(let i=dust.length-1;i>=0;i--){
+    const d = dust[i];
+    d.x += d.vx*dt;
+    d.y += d.vy*dt;
+    d.vy += 34*dt;
+    d.life -= dt*1.35;
+    if(d.life <= 0) dust.splice(i,1);
+  }
+
+  // pings
+  for(let i=pings.length-1;i>=0;i--){
+    pings[i].life += dt*1.6;
+    if(pings[i].life >= 1) pings.splice(i,1);
+  }
+
+  /* ---------- palette ---------- */
+  const nt = state.nightT;
+  const pal = {
+    skyTop : mixC(DAY.skyTop,  NIGHT.skyTop,  nt),
+    skyBot : mixC(DAY.skyBot,  NIGHT.skyBot,  nt),
+    sun    : mixC(DAY.sun,     NIGHT.sun,     nt),
+    cloud  : mixC(DAY.cloud,   NIGHT.cloud,   nt),
+    hillFar: mixC(DAY.hillFar, NIGHT.hillFar, nt),
+    hillMid: mixC(DAY.hillMid, NIGHT.hillMid, nt),
+    grass  : mixC(DAY.grass,   NIGHT.grass,   nt),
+    roadTop: mixC(DAY.roadTop, NIGHT.roadTop, nt),
+    roadBot: mixC(DAY.roadBot, NIGHT.roadBot, nt),
+    dash   : mixC(DAY.dash,    NIGHT.dash,    nt)
+  };
+
+  /* ---------- sky ---------- */
+  const sky = ctx.createLinearGradient(0,0,0,gy);
+  sky.addColorStop(0, C(pal.skyTop));
+  sky.addColorStop(1, C(pal.skyBot));
+  ctx.fillStyle = sky;
+  ctx.fillRect(0,0,LW,LH);
+
+  /* ---------- stars ---------- */
+  if(nt > 0.02){
+    for(let i=0;i<stars.length;i++){
+      const s = stars[i];
+      const tw = 0.55 + 0.45*Math.sin(state.time*2 + s.p);
+      ctx.globalAlpha = nt * tw;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, TAU);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- sun / moon ---------- */
+  const sunX = LW*0.80, sunY = gy*0.22, sunR = 46;
+  // glow
+  const glow = ctx.createRadialGradient(sunX, sunY, sunR*0.4, sunX, sunY, sunR*4.2);
+  glow.addColorStop(0, C(pal.sun, 0.42));
+  glow.addColorStop(1, C(pal.sun, 0));
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(sunX, sunY, sunR*4.2, 0, TAU);
+  ctx.fill();
+
+  // rays (day)
+  if(nt < 0.98){
+    ctx.save();
+    ctx.translate(sunX, sunY);
+    ctx.rotate(state.time*0.25);
+    ctx.strokeStyle = C(pal.sun, 0.85*(1-nt));
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    for(let i=0;i<12;i++){
+      const a = i*TAU/12;
+      const r1 = sunR + 16;
+      const r2 = sunR + 16 + 22 + Math.sin(state.time*2 + i)*6;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a)*r1, Math.sin(a)*r1);
+      ctx.lineTo(Math.cos(a)*r2, Math.sin(a)*r2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // disc
+  ctx.beginPath();
+  ctx.arc(sunX, sunY, sunR, 0, TAU);
+  ctx.fillStyle = C(pal.sun);
+  ctx.fill();
+
+  // craters (night)
+  if(nt > 0.05){
+    ctx.globalAlpha = nt*0.35;
+    ctx.fillStyle = '#B9B79A';
+    ctx.beginPath(); ctx.arc(sunX-14, sunY-12, 9, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(sunX+12, sunY+6, 12, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(sunX-4, sunY+20, 6, 0, TAU); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- clouds ---------- */
+  for(let i=0;i<clouds.length;i++){
+    const c = clouds[i];
+    c.x -= v * c.drift * dt * 0.9;
+    const span = LW + 340;
+    if(c.x < -170) c.x += span;
+    if(c.x > LW + 170) c.x -= span;
+
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.scale(c.s, c.s);
+    ctx.globalAlpha = 0.92 - nt*0.35;
+    ctx.fillStyle = C(pal.cloud);
+    ctx.beginPath();
+    ctx.arc(-42, 6, 26, 0, TAU);
+    ctx.arc(-10, -8, 34, 0, TAU);
+    ctx.arc(28, 2, 28, 0, TAU);
+    ctx.arc(58, 10, 20, 0, TAU);
+    ctx.arc(6, 16, 30, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- hills ---------- */
+  drawHills(gy - 38, 44, 560, state.worldX*0.22, C(pal.hillFar));
+  drawHills(gy - 10, 30, 360, state.worldX*0.40, C(pal.hillMid));
+
+  /* ---------- grass strip ---------- */
+  ctx.fillStyle = C(pal.grass);
+  ctx.fillRect(0, gy-14, LW, 16);
+
+  // tufts along the edge
+  ctx.fillStyle = C(pal.grass);
+  const tuftPeriod = 46;
+  const tuftOff = -(state.worldX % tuftPeriod);
+  for(let x = tuftOff - tuftPeriod; x < LW + tuftPeriod; x += tuftPeriod){
+    const h = 6 + ((Math.sin(x*0.37)*0.5+0.5) * 7);
+    ctx.beginPath();
+    ctx.moveTo(x-6, gy-14);
+    ctx.lineTo(x, gy-14-h);
+    ctx.lineTo(x+6, gy-14);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  /* ---------- road ---------- */
+  const road = ctx.createLinearGradient(0, gy, 0, LH);
+  road.addColorStop(0, C(pal.roadTop));
+  road.addColorStop(1, C(pal.roadBot));
+  ctx.fillStyle = road;
+  ctx.fillRect(0, gy, LW, LH - gy);
+
+  // top edge highlight
+  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  ctx.fillRect(0, gy, LW, 3);
+
+  // lane dashes
+  const roadH = LH - gy;
+  const dashY = gy + roadH*0.52;
+  const dashLen = 74, gap = 62, period = dashLen + gap;
+  let off = -(state.worldX % period);
+  ctx.fillStyle = C(pal.dash);
+  for(let x = off - period; x < LW + period; x += period){
+    roundedRect(x, dashY - 4.5, dashLen, 9, 4.5);
+    ctx.fill();
+  }
+
+  // pebbles
+  ctx.fillStyle = 'rgba(0,0,0,0.13)';
+  for(let i=0;i<14;i++){
+    const px = ((i*137.5 - state.worldX*0.9) % (LW+120) + (LW+120)) % (LW+120) - 60;
+    const py = gy + 18 + ((i*97)%Math.max(20, roadH-30));
+    ctx.beginPath();
+    ctx.arc(px, py, 1.6 + (i%3), 0, TAU);
+    ctx.fill();
+  }
+
+  /* ---------- dust ---------- */
+  for(let i=0;i<dust.length;i++){
+    const d = dust[i];
+    ctx.globalAlpha = Math.max(0, d.life) * 0.45;
+    ctx.fillStyle = '#C9B79A';
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, d.r * (1.4 - d.life*0.4), 0, TAU);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  /* ---------- bike + pelican ---------- */
+  const jumpY = state.jumpT >= 0 ? -Math.sin(Math.PI*state.jumpT) * 130 : 0;
+  const tilt  = state.jumpT >= 0 ? Math.sin(Math.PI*state.jumpT) * 0.075 : 0;
+
+  // shadow
+  const shadowScale = state.jumpT >= 0 ? 1 - Math.sin(Math.PI*state.jumpT)*0.35 : 1;
+  ctx.save();
+  ctx.globalAlpha = 0.18 * shadowScale;
+  ctx.fillStyle = '#000000';
+  ctx.beginPath();
+  ctx.ellipse(bikeX, gy + 4, 130*bikeScale*shadowScale, 12*bikeScale, 0, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(bikeX, gy + jumpY);
+  ctx.scale(bikeScale, bikeScale);
+  ctx.rotate(tilt);
+
+  // wheels
+  drawWheel(P.rear.x,  P.rear.y,  state.wheelAngle);
+  drawWheel(P.front.x, P.front.y, state.wheelAngle);
+
+  const bob = Math.sin(state.crank*2) * 2.4;
+  const wob = Math.sin(state.crank*2 + 1.1) * 3;
+  const hip = { x:-34, y:-142 + bob };
+
+  // crank positions (must match drawFrame)
+  const pedalR = 24;
+  const ca = state.crank;
+  const p1 = { x: P.bb.x + Math.cos(ca)*pedalR,         y: P.bb.y + Math.sin(ca)*pedalR };
+  const p2 = { x: P.bb.x + Math.cos(ca+Math.PI)*pedalR, y: P.bb.y + Math.sin(ca+Math.PI)*pedalR };
+
+  // far leg (behind the frame)
+  drawLeg(hip, p2, '#E08B16', '#B06A0C');
+
+  // frame + drivetrain
+  drawFrame();
+
+  // pelican
+  drawPelicanBody(bob, wob);
+
+  // near leg (in front)
+  drawLeg(hip, p1, '#FFA62B', '#D07C0E');
+
+  ctx.restore();
+
+  /* ---------- DING pings ---------- */
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '800 30px system-ui,-apple-system,"Segoe UI",sans-serif';
+  for(let i=0;i<pings.length;i++){
+    const p = pings[i];
+    const t = p.life;
+    ctx.globalAlpha = Math.max(0, 1 - t);
+    const px = p.x + Math.sin(t*7)*8;
+    const py = p.y - t*70;
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = '#B8860B';
+    ctx.strokeText('DING!', px, py);
+    ctx.fillStyle = '#FFD166';
+    ctx.fillText('DING!', px, py);
+  }
+  ctx.restore();
+  ctx.globalAlpha = 1;
+
+  requestAnimationFrame(frame);
+}
+
+/* ---------------------------------------------------------------- */
+resize();
+requestAnimationFrame(frame);
+
+})();
+</script>
+</body>
+</html>

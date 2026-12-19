@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelican Pedal Parade</title>
+  <style>
+    :root {
+      --ink: #16324f;
+      --sky-top: #78d9ff;
+      --sky-bottom: #dff9ff;
+      --grass: #8bdc76;
+      --grass-dark: #52ba61;
+      --sun: #ffd166;
+      --coral: #ff7a8a;
+      --teal: #35c6c0;
+      --yellow: #ffd166;
+      --cream: #fff9ed;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--ink);
+      font-family: ui-rounded, "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
+      background: #e9fbff;
+    }
+
+    .app {
+      width: min(1100px, 100vw);
+      height: min(760px, 100vh);
+      min-height: 560px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(var(--sky-top), var(--sky-bottom) 63%, #b7efbc 63%);
+      box-shadow: 0 22px 60px rgba(39, 88, 124, .22);
+    }
+
+    .topbar {
+      position: absolute;
+      z-index: 20;
+      top: 22px;
+      left: 26px;
+      right: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    .title-card, .controls {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, .78);
+      border: 2px solid rgba(255,255,255,.8);
+      box-shadow: 0 10px 24px rgba(35, 92, 124, .13);
+      backdrop-filter: blur(10px);
+    }
+
+    .title-card {
+      padding: 12px 18px 13px;
+      border-radius: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.4vw, 2rem);
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      color: #39708d;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 13px;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      font-size: .8rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(22, 50, 79, .12);
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    button:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(22, 50, 79, .12); }
+    button:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(22, 50, 79, .12); }
+    button.primary { background: var(--coral); color: white; }
+
+    .speed {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .73rem;
+      font-weight: 900;
+      color: #39708d;
+      white-space: nowrap;
+    }
+
+    input[type="range"] { width: 78px; accent-color: var(--teal); cursor: pointer; }
+
+    svg { display: block; width: 100%; height: 100%; }
+
+    .cloud { animation: drift 28s linear infinite; }
+    .cloud.slow { animation-duration: 42s; animation-delay: -13s; }
+    .cloud.fast { animation-duration: 21s; animation-delay: -7s; }
+    @keyframes drift { from { transform: translateX(-90px); } to { transform: translateX(1190px); } }
+
+    .sun-ray { transform-box: fill-box; transform-origin: center; animation: sun-pulse 3.8s ease-in-out infinite; }
+    @keyframes sun-pulse { 0%,100% { transform: scale(.92) rotate(0deg); opacity: .72; } 50% { transform: scale(1.08) rotate(11deg); opacity: 1; } }
+
+    .flower { transform-box: fill-box; transform-origin: bottom center; animation: sway 3.2s ease-in-out infinite; }
+    .flower:nth-of-type(2n) { animation-delay: -.9s; animation-duration: 4.1s; }
+    .flower:nth-of-type(3n) { animation-delay: -1.8s; animation-duration: 3.5s; }
+    @keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+
+    .bird { animation: bird-bob 1.45s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes bird-bob { 0%,100% { transform: translateY(0) rotate(-.7deg); } 50% { transform: translateY(-5px) rotate(1deg); } }
+
+    .pelican-head { animation: head-nod 1.45s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 85%; }
+    @keyframes head-nod { 0%,100% { transform: rotate(-1deg); } 50% { transform: rotate(3deg); } }
+
+    .pedal-leg { animation: pedal 1.05s linear infinite; transform-box: fill-box; transform-origin: 0 0; }
+    .pedal-leg.back { animation-delay: -.525s; }
+    @keyframes pedal { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .wheel-spin { animation: wheel 1.05s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes wheel { to { transform: rotate(360deg); } }
+
+    .road-dash { animation: road 1.1s linear infinite; }
+    @keyframes road { from { transform: translateX(0); } to { transform: translateX(-94px); } }
+
+    .sparkle { animation: twinkle 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .sparkle:nth-child(2n) { animation-delay: -.6s; }
+    @keyframes twinkle { 0%,100% { transform: scale(.5) rotate(0deg); opacity: .15; } 50% { transform: scale(1.15) rotate(45deg); opacity: 1; } }
+
+    .speech { opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease; }
+    .speech.show { opacity: 1; transform: translateY(0); }
+
+    .hint {
+      position: absolute;
+      z-index: 10;
+      left: 50%;
+      bottom: 21px;
+      transform: translateX(-50%);
+      padding: 9px 16px;
+      border-radius: 999px;
+      color: #39708d;
+      background: rgba(255,255,255,.7);
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .02em;
+      box-shadow: 0 8px 18px rgba(35, 92, 124, .1);
+      white-space: nowrap;
+    }
+
+    .app.paused * { animation-play-state: paused !important; }
+
+    @media (max-width: 680px) {
+      .app { min-height: 100vh; }
+      .topbar { top: 14px; left: 14px; right: 14px; align-items: flex-start; }
+      .title-card { padding: 10px 13px; }
+      .subtitle { font-size: .62rem; }
+      .controls { flex-wrap: wrap; justify-content: flex-end; max-width: 185px; }
+      .speed { order: 3; width: 100%; justify-content: flex-end; }
+      .hint { bottom: 12px; font-size: .67rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" id="app" aria-label="An animated pelican riding a bicycle through a sunny meadow">
+    <div class="topbar">
+      <section class="title-card">
+        <h1>Pelican Pedal Parade</h1>
+        <div class="subtitle">Good vibes, big beak, tiny bicycle</div>
+      </section>
+      <section class="controls" aria-label="Animation controls">
+        <button class="primary" id="pauseBtn" type="button">❚❚ Pause</button>
+        <button id="honkBtn" type="button">📣 Honk!</button>
+        <label class="speed">Breeze <input id="speedRange" type="range" min=".55" max="1.7" step=".05" value="1" /></label>
+      </section>
+    </div>
+
+    <svg viewBox="0 0 1100 760" role="img" aria-labelledby="sceneTitle sceneDesc">
+      <title id="sceneTitle">A cheerful pelican riding a bicycle</title>
+      <desc id="sceneDesc">A colorful pelican pedals through a sunny green meadow with clouds, flowers, and a winding path.</desc>
+
+      <defs>
+        <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b9efb0" />
+          <stop offset="1" stop-color="#67c86c" />
+        </linearGradient>
+        <linearGradient id="path" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffe3a5" />
+          <stop offset="1" stop-color="#f2b979" />
+        </linearGradient>
+        <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%">
+          <feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#32636b" flood-opacity=".22" />
+        </filter>
+        <filter id="tinyShadow" x="-30%" y="-30%" width="160%" height="180%">
+          <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#32636b" flood-opacity=".2" />
+        </filter>
+      </defs>
+
+      <!-- Sky decorations -->
+      <g class="sun-ray" fill="none" stroke="#ffe39a" stroke-width="10" stroke-linecap="round" opacity=".8">
+        <path d="M939 105v-27M939 190v27M874 157h-27M1004 157h27M892 110l-19-19M986 204l19 19M986 110l19-19M892 204l-19 19" />
+      </g>
+      <circle cx="939" cy="157" r="45" fill="#ffd166" filter="url(#tinyShadow)" />
+      <circle cx="925" cy="143" r="9" fill="#ffe5a0" opacity=".7" />
+
+      <g class="cloud slow" fill="#fff" opacity=".88">
+        <ellipse cx="145" cy="156" rx="75" ry="28" />
+        <ellipse cx="103" cy="143" rx="43" ry="36" />
+        <ellipse cx="156" cy="128" rx="53" ry="48" />
+        <ellipse cx="207" cy="147" rx="45" ry="33" />
+      </g>
+      <g class="cloud fast" fill="#fff" opacity=".76">
+        <ellipse cx="495" cy="96" rx="70" ry="24" />
+        <ellipse cx="457" cy="82" rx="35" ry="31" />
+        <ellipse cx="506" cy="73" rx="46" ry="39" />
+        <ellipse cx="549" cy="90" rx="37" ry="27" />
+      </g>
+      <g class="cloud" fill="#fff" opacity=".8">
+        <ellipse cx="760" cy="255" rx="58" ry="22" />
+        <ellipse cx="729" cy="242" rx="33" ry="28" />
+        <ellipse cx="772" cy="231" rx="42" ry="36" />
+        <ellipse cx="813" cy="248" rx="31" ry="24" />
+      </g>
+
+      <!-- Meadow and distant hills -->
+      <path d="M0 435 Q140 350 280 425 Q410 305 565 408 Q714 302 860 407 Q980 335 1100 405V760H0Z" fill="#9fe69a" />
+      <path d="M0 510 Q135 403 287 504 Q431 393 575 490 Q721 383 895 487 Q1012 420 1100 474V760H0Z" fill="url(#meadow)" />
+      <path d="M0 620 C245 558 370 621 518 579 C699 528 849 585 1100 543 V760H0Z" fill="#57bf69" opacity=".6" />
+
+      <!-- Winding path -->
+      <path d="M347 760 C398 698 490 658 563 621 C647 579 708 537 691 477 C674 420 570 405 540 365 C507 321 555 288 620 257" fill="none" stroke="#d99d6d" stroke-width="158" stroke-linecap="round" opacity=".18" />
+      <path d="M347 760 C398 698 490 658 563 621 C647 579 708 537 691 477 C674 420 570 405 540 365 C507 321 555 288 620 257" fill="none" stroke="url(#path)" stroke-width="142" stroke-linecap="round" />
+      <g class="road-dash" fill="none" stroke="#f7cd8b" stroke-width="9" stroke-linecap="round" opacity=".85">
+        <path d="M386 736l30-20M438 694l31-18M492 659l30-18M555 627l29-18M615 588l29-23M658 543l27-25M676 488l-2-26M658 433l-22-20M604 396l-29-15M550 357l2-24M576 307l30-16" stroke-dasharray="18 76" />
+      </g>
+
+      <!-- Background flowers -->
+      <g class="flower" transform="translate(140 552)"><path d="M0 48Q4 17 0 0" stroke="#3d9b5a" stroke-width="5" fill="none"/><circle cx="0" cy="-4" r="10" fill="#ff7a8a"/><circle cx="-9" cy="-3" r="7" fill="#ffb4a9"/><circle cx="9" cy="-3" r="7" fill="#ffb4a9"/><circle cx="0" cy="-4" r="5" fill="#ffd166"/></g>
+      <g class="flower" transform="translate(885 566)"><path d="M0 45Q-4 20 0 0" stroke="#3d9b5a" stroke-width="5" fill="none"/><circle cx="0" cy="-5" r="10" fill="#7a88ff"/><circle cx="-9" cy="-4" r="7" fill="#aeb5ff"/><circle cx="9" cy="-4" r="7" fill="#aeb5ff"/><circle cx="0" cy="-5" r="5" fill="#ffd166"/></g>
+      <g class="flower" transform="translate(965 485)"><path d="M0 35Q3 13 0 0" stroke="#3d9b5a" stroke-width="4" fill="none"/><circle cx="0" cy="-4" r="8" fill="#ffd166"/><circle cx="-7" cy="-3" r="6" fill="#ff9e6d"/><circle cx="7" cy="-3" r="6" fill="#ff9e6d"/></g>
+      <g class="flower" transform="translate(205 700)"><path d="M0 52Q-4 20 0 0" stroke="#3d9b5a" stroke-width="5" fill="none"/><circle cx="0" cy="-4" r="11" fill="#ff9e6d"/><circle cx="-10" cy="-3" r="7" fill="#ffd166"/><circle cx="10" cy="-3" r="7" fill="#ffd166"/><circle cx="0" cy="-4" r="5" fill="#fff4c5"/></g>
+      <g class="flower" transform="translate(1015 704)"><path d="M0 45Q4 18 0 0" stroke="#3d9b5a" stroke-width="5" fill="none"/><circle cx="0" cy="-4" r="10" fill="#ff7a8a"/><circle cx="-9" cy="-3" r="7" fill="#ffb4a9"/><circle cx="9" cy="-3" r="7" fill="#ffb4a9"/><circle cx="0" cy="-4" r="5" fill="#ffd166"/></g>
+
+      <!-- Floating sparkles -->
+      <g fill="#fff7c7">
+        <path class="sparkle" d="M260 255l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" />
+        <path class="sparkle" d="M842 343l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" />
+        <path class="sparkle" d="M400 185l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" />
+      </g>
+
+      <!-- Speech bubble -->
+      <g class="speech" id="speech" transform="translate(675 280)">
+        <path d="M0 0h145a18 18 0 0 1 18 18v48a18 18 0 0 1-18 18H57l-27 24 4-24H18A18 18 0 0 1 0 66Z" fill="#fff" filter="url(#tinyShadow)" />
+        <text x="82" y="45" text-anchor="middle" fill="#ff6478" font-size="21" font-weight="900">HONK HONK!</text>
+      </g>
+
+      <!-- Pelican and bicycle -->
+      <g id="rider" class="bird" filter="url(#softShadow)">
+        <!-- bicycle -->
+        <g fill="none" stroke="#173b59" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="407" cy="568" r="82" fill="#bdeff0" fill-opacity=".35" stroke-width="8" />
+          <circle cx="690" cy="568" r="82" fill="#bdeff0" fill-opacity=".35" stroke-width="8" />
+          <g class="wheel-spin" stroke="#65cbd0" stroke-width="4" opacity=".9">
+            <path d="M407 486v164M325 568h164M349 510l116 116M465 510L349 626" />
+            <path d="M690 486v164M608 568h164M632 510l116 116M748 510L632 626" />
+          </g>
+          <path d="M407 568l112-116 71 116-183 0 112-116 72 0" stroke="#ff6f61" stroke-width="10" />
+          <path d="M519 452l-17-48M502 404h44M590 568l40-101M630 467h43" stroke-width="9" />
+          <path d="M519 452l-32 34M590 568l-13 29" stroke="#ffd166" stroke-width="9" />
+          <circle cx="519" cy="452" r="11" fill="#ffd166" stroke-width="5" />
+          <circle cx="590" cy="568" r="14" fill="#ff7a8a" stroke-width="5" />
+        </g>
+
+        <!-- pedal legs -->
+        <g stroke="#f18f57" stroke-width="15" stroke-linecap="round" fill="none">
+          <path class="pedal-leg" d="M555 431l-36 75" />
+          <path class="pedal-leg back" d="M555 431l28 76" />
+        </g>
+        <g fill="#ffcf70" stroke="#173b59" stroke-width="5">
+          <ellipse cx="516" cy="508" rx="26" ry="9" transform="rotate(-18 516 508)" />
+          <ellipse cx="584" cy="508" rx="26" ry="9" transform="rotate(17 584 508)" />
+        </g>
+
+        <!-- pelican body -->
+        <path d="M473 421 C448 389 458 330 502 314 C548 297 597 326 606 371 C613 407 588 440 551 447 C519 453 489 442 473 421Z" fill="#fff7ea" stroke="#173b59" stroke-width="7" />
+        <path d="M480 403 C465 386 468 353 492 337 C508 326 522 326 538 332 C516 356 515 393 534 425 C515 430 493 423 480 403Z" fill="#e7f3f2" />
+        <path d="M575 345 C596 363 594 395 572 418 C560 430 546 435 532 436 C519 408 522 365 547 338Z" fill="#d7eced" opacity=".88" />
+
+        <!-- tail -->
+        <path d="M477 407l-67 20 49 22 44-16Z" fill="#fff7ea" stroke="#173b59" stroke-width="7" />
+        <path d="M420 427l-29 11 34 10" fill="none" stroke="#d7eced" stroke-width="7" />
+
+        <!-- neck and head -->
+        <path d="M536 343 C533 314 542 276 568 252 C591 230 625 232 645 253 C666 275 658 313 638 331 C620 347 593 354 568 349Z" fill="#fff7ea" stroke="#173b59" stroke-width="7" />
+        <g class="pelican-head">
+          <path d="M590 244 C610 218 650 220 669 244 C686 266 675 299 649 309 C623 320 595 304 586 281 C580 266 582 254 590 244Z" fill="#fff7ea" stroke="#173b59" stroke-width="7" />
+          <path d="M646 282 C689 280 741 293 773 311 C786 319 783 333 767 335 C725 339 678 326 644 313Z" fill="#f5a34c" stroke="#173b59" stroke-width="7" />
+          <path d="M652 299 C692 300 732 311 763 320 C728 322 685 316 650 307Z" fill="#ffcb6b" />
+          <circle cx="644" cy="263" r="9" fill="#173b59" />
+          <circle cx="647" cy="260" r="3" fill="#fff" />
+          <path d="M602 245q13-19 30-17" fill="none" stroke="#d7eced" stroke-width="8" stroke-linecap="round" />
+        </g>
+
+        <!-- wing -->
+        <path d="M520 342 C486 337 470 365 480 393 C490 421 522 424 546 401 C558 389 564 372 553 358Z" fill="#8bd9d5" stroke="#173b59" stroke-width="7" />
+        <path d="M496 365q22 13 42 37M493 382q20 11 36 27" fill="none" stroke="#52bcb9" stroke-width="6" stroke-linecap="round" />
+        <!-- scarf -->
+        <path d="M552 322 Q582 338 616 323 L607 347 Q578 362 548 344Z" fill="#ff6f8a" stroke="#173b59" stroke-width="6" />
+        <path d="M606 343l39 33-39-5-18 26-5-41Z" fill="#ff6f8a" stroke="#173b59" stroke-width="6" />
+
+        <!-- handlebar grip -->
+        <path d="M630 467h43" stroke="#ff6f61" stroke-width="10" stroke-linecap="round" />
+      </g>
+    </svg>
+
+    <div class="hint">Tap <strong>Honk!</strong> to cheer on the ride · Adjust the breeze for extra pep</div>
+  </main>
+
+  <script>
+    const app = document.getElementById('app');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const honkBtn = document.getElementById('honkBtn');
+    const speedRange = document.getElementById('speedRange');
+    const speech = document.getElementById('speech');
+    let paused = false;
+    let honkTimer;
+
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused;
+      app.classList.toggle('paused', paused);
+      pauseBtn.textContent = paused ? '▶ Play' : '❚❚ Pause';
+      pauseBtn.setAttribute('aria-label', paused ? 'Resume animation' : 'Pause animation');
+    });
+
+    honkBtn.addEventListener('click', () => {
+      speech.classList.remove('show');
+      void speech.offsetWidth;
+      speech.classList.add('show');
+      clearTimeout(honkTimer);
+      honkTimer = setTimeout(() => speech.classList.remove('show'), 1600);
+    });
+
+    speedRange.addEventListener('input', () => {
+      const multiplier = Number(speedRange.value);
+      document.documentElement.style.setProperty('--ride-speed', multiplier);
+      document.querySelectorAll('.wheel-spin, .pedal-leg').forEach(el => {
+        el.style.animationDuration = `${1.05 / multiplier}s`;
+      });
+      document.querySelectorAll('.road-dash').forEach(el => {
+        el.style.animationDuration = `${1.1 / multiplier}s`;
+      });
+    });
+
+    // A gentle keyboard shortcut makes the scene feel like a tiny toy: space pauses, H honks.
+    window.addEventListener('keydown', (event) => {
+      if (event.code === 'Space') { event.preventDefault(); pauseBtn.click(); }
+      if (event.key.toLowerCase() === 'h') honkBtn.click();
+    });
+  </script>
+</body>
+</html>

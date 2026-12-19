@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9ce9f5">
+  <title>Pelican Pedal Club</title>
+  <style>
+    :root { font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif; color: #183b4a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #a8ebf5; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .scene { --pace: 1; position: relative; min-height: 680px; height: 100svh; max-height: 1000px; overflow: hidden; isolation: isolate; background: linear-gradient(#7bd8f3 0%, #baf2ef 64%, #d9f6d8 100%); transition: background 1s; }
+    .scene.sunset { background: linear-gradient(#6d8bc7 0%, #f2a9a1 53%, #ffdaaa 100%); }
+    .scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; background: radial-gradient(circle at 54% 43%, transparent 32%, rgba(23,82,109,.1) 100%); }
+    .art { position: absolute; left: 50%; top: 50%; width: max(100%, 940px); height: 100%; transform: translate(-50%, -50%); overflow: visible; }
+    .sun-glow { fill: #fff7ad; opacity: .42; }
+    .sun-core { fill: #ffe36d; }
+    .sun-rays { transform-origin: 1000px 136px; animation: sun-turn 50s linear infinite; }
+    .sunset .sun-glow { fill: #ff9d90; }
+    .sunset .sun-core { fill: #ffb967; }
+    .sunset .sun-rays { opacity: .35; }
+    .cloud { animation: cloud-drift calc(32s / var(--pace)) linear infinite; }
+    .cloud.c2 { animation-duration: calc(42s / var(--pace)); animation-delay: -19s; }
+    .cloud.c3 { animation-duration: calc(37s / var(--pace)); animation-delay: -10s; }
+    .far-hill { fill: #8bd7b1; }
+    .near-hill { fill: #5ab995; }
+    .sunset .far-hill { fill: #b4b9a3; }
+    .sunset .near-hill { fill: #839b8e; }
+    .landscape { animation: scenery-drift calc(17s / var(--pace)) linear infinite; }
+    .landscape.secondary { animation-delay: calc(-8.5s / var(--pace)); }
+    .road { fill: #e9b887; }
+    .road-top { fill: #fff0bf; }
+    .road-marks { animation: markings calc(1.25s / var(--pace)) linear infinite; }
+    .sunset .road { fill: #bd8d85; }
+    .rider-bike { filter: drop-shadow(0 10px 1px rgba(35,91,88,.13)); }
+    .pelican { transform-origin: 520px 380px; }
+    .wing { transform-origin: 493px 350px; animation: wing-sway calc(.8s / var(--pace)) ease-in-out infinite alternate; }
+    .scarf-tail { transform-origin: 589px 302px; animation: scarf-wave calc(.5s / var(--pace)) ease-in-out infinite alternate; }
+    .wheel-rim { fill: #fff2d8; stroke: #203e50; stroke-width: 14; }
+    .wheel-inner { fill: none; stroke: #ffffff; stroke-width: 4; opacity: .8; }
+    .wheel-spokes { stroke: #7097a5; stroke-width: 3; stroke-linecap: round; }
+    .wheel-hub { fill: #ffcc54; stroke: #203e50; stroke-width: 5; }
+    .frame { fill: none; stroke: #ed6659; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    .frame-highlight { fill: none; stroke: #ffad79; stroke-width: 4; stroke-linecap: round; }
+    .bike-metal { fill: none; stroke: #203e50; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+    .bubble { position: absolute; left: 72%; top: 18%; z-index: 5; transform: rotate(8deg) scale(0); transform-origin: 0 100%; background: #fffdf0; border: 3px solid #183b4a; border-radius: 25px 25px 25px 5px; padding: 14px 22px; font-size: clamp(20px, 3vw, 33px); font-weight: 1000; box-shadow: 5px 6px 0 #183b4a24; pointer-events: none; }
+    .bubble.show { animation: pop 1.3s both; }
+    .masthead { position: absolute; z-index: 5; top: clamp(26px, 5vw, 64px); left: clamp(22px, 6vw, 90px); max-width: 460px; pointer-events: none; }
+    .eyebrow { display: inline-block; padding: 8px 13px; border-radius: 20px; font-size: 12px; font-weight: 900; letter-spacing: .17em; background: #fff4c8; box-shadow: 3px 4px 0 #1c57602a; }
+    h1 { font-size: clamp(42px, 6vw, 84px); line-height: .94; letter-spacing: -.065em; margin: 20px 0 12px; color: #173b4b; text-shadow: 4px 4px 0 #fff6d7; }
+    .masthead p { margin: 0; font-size: clamp(14px, 1.4vw, 18px); font-weight: 700; max-width: 340px; line-height: 1.45; }
+    .top-note { position: absolute; right: clamp(20px, 5vw, 68px); top: clamp(28px, 5vw, 62px); z-index: 5; padding: 10px 15px; border-radius: 99px; background: #ffffffb7; font-size: 13px; font-weight: 900; letter-spacing: .06em; backdrop-filter: blur(10px); box-shadow: 0 4px 0 #366a6c20; }
+    .controls { position: absolute; z-index: 6; left: 50%; bottom: clamp(18px, 4vh, 36px); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 10px; border: 2px solid #ffffffbd; border-radius: 26px; background: #fffdf2ed; box-shadow: 0 15px 0 #244f5624, 0 23px 28px #1b556126; backdrop-filter: blur(12px); max-width: calc(100% - 28px); }
+    .control { min-height: 51px; border: 0; border-radius: 17px; padding: 0 20px; background: #e6f4e7; color: #1c4652; font-weight: 900; white-space: nowrap; transition: transform .16s, background .16s; }
+    .control:hover { transform: translateY(-3px); background: #d5efdf; }
+    .control:active { transform: translateY(2px); }
+    .control.primary { background: #f96e5f; color: white; box-shadow: inset 0 -4px 0 #ce544c; }
+    .control.primary:hover { background: #e95e52; }
+    .speed-control { display: flex; flex-direction: column; gap: 5px; min-width: 170px; padding: 0 14px; font-size: 13px; font-weight: 900; }
+    .speed-control span { display: flex; justify-content: space-between; }
+    .speed-control output { color: #d85d4e; }
+    input[type="range"] { width: 100%; accent-color: #f76d5e; cursor: pointer; }
+    .spark { position: absolute; z-index: 7; pointer-events: none; font-size: 26px; animation: sparkle .85s ease-out forwards; }
+    .paused .art * { animation-play-state: paused !important; }
+    .paused .art { filter: saturate(.83); }
+    .control:focus-visible, input:focus-visible { outline: 3px solid #174d66; outline-offset: 4px; }
+    @keyframes cloud-drift { from { transform: translateX(-180px); } to { transform: translateX(1450px); } }
+    @keyframes scenery-drift { from { transform: translateX(1200px); } to { transform: translateX(-1200px); } }
+    @keyframes markings { from { transform: translateX(0); } to { transform: translateX(-200px); } }
+    @keyframes sun-turn { to { transform: rotate(360deg); } }
+    @keyframes wing-sway { to { transform: rotate(-9deg); } }
+    @keyframes scarf-wave { to { transform: rotate(10deg); } }
+    @keyframes pop { 0% { transform: rotate(8deg) scale(0); } 15%, 75% { transform: rotate(8deg) scale(1); } 100% { transform: rotate(8deg) scale(0); } }
+    @keyframes sparkle { from { transform: translate(-50%, -50%) scale(.5) rotate(0); opacity: 1; } to { transform: translate(-50%, -135px) scale(1.5) rotate(45deg); opacity: 0; } }
+    @media (max-width: 700px) {
+      .scene { min-height: 650px; }
+      .art { width: 940px; }
+      .masthead { top: 25px; left: 22px; max-width: 240px; }
+      h1 { font-size: clamp(43px, 10vw, 66px); margin: 13px 0 8px; }
+      .masthead p { max-width: 215px; font-size: 13px; }
+      .top-note { right: 16px; top: 28px; font-size: 10px; padding: 8px 10px; }
+      .controls { bottom: 18px; gap: 5px; flex-wrap: wrap; justify-content: center; width: min(420px, calc(100% - 22px)); border-radius: 21px; padding: 8px; }
+      .control { min-height: 42px; padding: 0 12px; font-size: 13px; border-radius: 13px; }
+      .speed-control { order: 5; width: 100%; padding: 7px 12px 3px; }
+      .bubble { left: 68%; top: 32%; }
+    }
+    @media (prefers-reduced-motion: reduce) { .art * { animation-duration: 1ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="scene" id="scene">
+    <svg class="art" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="art-title art-desc">
+      <title id="art-title">A cheerful pelican riding a coral bicycle</title>
+      <desc id="art-desc">An animated pelican pedals along a sunny country lane with spinning wheels, rolling hills, flowers, and drifting clouds.</desc>
+      <defs>
+        <pattern id="grass" width="34" height="24" patternUnits="userSpaceOnUse"><path d="M2 21l5-9 4 8m13 1 5-7 3 7" fill="none" stroke="#5cb987" stroke-width="2" opacity=".6"/></pattern>
+        <g id="cloud-shape" fill="#fffef4"><ellipse cx="0" cy="15" rx="64" ry="22"/><circle cx="-27" cy="-2" r="27"/><circle cx="5" cy="-13" r="37"/><circle cx="43" cy="3" r="23"/></g>
+        <g id="tree"><path d="M0 110V30" stroke="#7f684b" stroke-width="15" stroke-linecap="round"/><circle cy="20" r="40" fill="#338e72"/><circle cx="-28" cy="32" r="29" fill="#3fa67e"/><circle cx="25" cy="37" r="30" fill="#52b783"/><circle cx="-14" cy="0" r="19" fill="#61c78d" opacity=".55"/></g>
+        <g id="flower"><path d="M0 0v-24" stroke="#2b9b72" stroke-width="3"/><ellipse cx="-8" cy="-10" rx="7" ry="3" transform="rotate(24 -8 -10)" fill="#3fa474"/><circle cy="-28" r="7" fill="#fff2be"/><circle cx="-8" cy="-28" r="5" fill="#fff5cb"/><circle cx="8" cy="-28" r="5" fill="#fff5cb"/><circle cy="-36" r="5" fill="#fff5cb"/><circle cy="-28" r="4" fill="#f69a67"/></g>
+        <g id="wheel-art"><circle r="95" class="wheel-rim"/><circle r="80" class="wheel-inner"/><g class="wheel-spokes"><path d="M0-78V78M-78 0H78M-55-55 55 55M55-55-55 55M-30-72 30 72M30-72-30 72M-72-30 72 30M-72 30 72-30"/></g><circle r="13" class="wheel-hub"/></g>
+      </defs>
+
+      <g class="sun-rays" stroke="#fff5aa" stroke-width="7" stroke-linecap="round"><path d="M1000 41V26m0 220v-15M895 136h-16m242 0h-16M927 63l-13-13m172 172-13-13m13-159-13 13M927 209l-13 13"/></g>
+      <circle class="sun-glow" cx="1000" cy="136" r="96"/><circle class="sun-core" cx="1000" cy="136" r="63"/>
+      <g class="cloud c1"><g transform="translate(50 150)"><use href="#cloud-shape"/></g></g>
+      <g class="cloud c2"><g transform="translate(330 105) scale(.65)"><use href="#cloud-shape"/></g></g>
+      <g class="cloud c3"><g transform="translate(-300 212) scale(.85)"><use href="#cloud-shape"/></g></g>
+      <path class="far-hill" d="M0 427 Q160 340 295 407T585 393T890 381T1200 402V720H0Z"/>
+      <path class="near-hill" d="M0 482 Q170 416 358 470T704 446T1200 460V720H0Z"/>
+      <path fill="#80cfa0" d="M0 503 Q230 478 510 501T1200 492V720H0Z"/>
+      <path fill="url(#grass)" d="M0 505H1200V675H0Z"/>
+      <g class="landscape" opacity=".85"><use href="#tree" transform="translate(170 465) scale(.8)"/><use href="#tree" transform="translate(560 460) scale(.64)"/><use href="#tree" transform="translate(925 460) scale(.9)"/><use href="#tree" transform="translate(1370 465) scale(.77)"/></g>
+      <g class="landscape secondary" opacity=".9"><use href="#tree" transform="translate(115 455) scale(.57)"/><use href="#tree" transform="translate(810 475) scale(.72)"/><use href="#tree" transform="translate(1290 480) scale(.62)"/></g>
+      <path class="road-top" d="M0 612Q600 597 1200 612v108H0Z"/>
+      <path class="road" d="M0 630Q600 615 1200 630v90H0Z"/>
+      <g class="road-marks" fill="#fff3ce" opacity=".9"><rect x="-140" y="683" width="108" height="7" rx="4"/><rect x="60" y="683" width="108" height="7" rx="4"/><rect x="260" y="683" width="108" height="7" rx="4"/><rect x="460" y="683" width="108" height="7" rx="4"/><rect x="660" y="683" width="108" height="7" rx="4"/><rect x="860" y="683" width="108" height="7" rx="4"/><rect x="1060" y="683" width="108" height="7" rx="4"/><rect x="1260" y="683" width="108" height="7" rx="4"/></g>
+      <g class="landscape" opacity=".95"><use href="#flower" transform="translate(90 615) scale(1.1)"/><use href="#flower" transform="translate(300 614) scale(.75)"/><use href="#flower" transform="translate(980 616) scale(.9)"/><use href="#flower" transform="translate(1190 613) scale(1.2)"/><use href="#flower" transform="translate(1400 613) scale(.85)"/></g>
+      <g class="landscape secondary" opacity=".9"><use href="#flower" transform="translate(150 614) scale(.8)"/><use href="#flower" transform="translate(820 614) scale(1.1)"/><use href="#flower" transform="translate(1340 615) scale(.85)"/></g>
+
+      <g id="rider-bike" class="rider-bike">
+        <ellipse cx="580" cy="644" rx="305" ry="19" fill="#6b826e" opacity=".24"/>
+        <g transform="translate(400 550)"><g id="back-wheel"><use href="#wheel-art"/></g></g>
+        <g transform="translate(755 550)"><g id="front-wheel"><use href="#wheel-art"/></g></g>
+        <path class="bike-metal" d="M676 427 755 550M519 422v-30m146 37 18-37 27-5m-39 40 34-4"/>
+        <path class="frame" d="M400 550 520 424 550 542 400 550M520 424 676 427 550 542"/>
+        <path class="frame-highlight" d="M407 543 519 430 544 528M529 425 666 429"/>
+        <path d="M479 408q32-11 79 1l-4 15h-76q-10 0 1-16" fill="#203e50"/>
+        <path d="M674 391q5-17 29-20l6 10q-20 4-21 17" fill="none" stroke="#203e50" stroke-width="11" stroke-linecap="round"/>
+        <path d="M710 368q18-11 28-1" fill="none" stroke="#203e50" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="550" cy="542" r="23" fill="#ffca59" stroke="#203e50" stroke-width="7"/>
+        <g id="crank" transform="translate(550 542)"><path d="M-39 0h78" stroke="#203e50" stroke-width="8" stroke-linecap="round"/><circle cx="-39" r="8" fill="#ffbd4f" stroke="#203e50" stroke-width="4"/><circle cx="39" r="8" fill="#ffbd4f" stroke="#203e50" stroke-width="4"/></g>
+        <g id="pelican" class="pelican">
+          <path d="M454 333q-30 4-42 35 26 2 39-9" fill="#fff5dd" stroke="#26495b" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M448 348q-21 13-17 34 28-5 35-21" fill="#fff8e9" stroke="#26495b" stroke-width="5"/>
+          <path d="M470 346q-20 22-9 39 24-10 28-31" fill="#f9e7c4" stroke="#26495b" stroke-width="5"/>
+          <path d="M453 310c19-28 72-37 103-11 31 26 19 89-20 110-40 20-86-5-96-43-5-21 0-41 13-56Z" fill="#fff9eb" stroke="#26495b" stroke-width="6"/>
+          <path d="M467 331q32-24 62 3 4 24-14 43-28 11-49-12-12-16 1-34" fill="#e8f3e5" stroke="#26495b" stroke-width="5" class="wing"/>
+          <path d="M477 358q18 15 34 4" fill="none" stroke="#bdd8cd" stroke-width="4" stroke-linecap="round"/>
+          <path d="M547 349c28-8 34-37 36-76 2-49 10-77 48-86 30-7 51 13 50 40-1 27-18 41-45 41-21 0-20 16-22 54-2 37-22 59-55 60" fill="#fff9eb" stroke="#26495b" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M609 177q23-31 47-2l6 14-52-1Z" fill="#ed705d" stroke="#26495b" stroke-width="5"/>
+          <path d="M616 174q-3-23 10-28m7 28q5-23 18-25" fill="none" stroke="#26495b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M605 198q16-14 47-10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+          <circle cx="649" cy="212" r="7" fill="#223e4c"/><circle cx="652" cy="209" r="2.5" fill="white"/>
+          <path d="M674 224q66-6 164 19-81 24-157 14Z" fill="#ffc95d" stroke="#26495b" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M684 253q10 72 75 78 53 4 78-88-61 17-153 10Z" fill="#f7a950" stroke="#26495b" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M701 268q19 34 66 38" fill="none" stroke="#ffce74" stroke-width="6" stroke-linecap="round"/>
+          <path d="M689 250q65 7 139-5" fill="none" stroke="#e88c41" stroke-width="5" stroke-linecap="round"/>
+          <path d="M567 288q17 7 29 5l15 12-18 10-14-10-13-1Z" fill="#ed685d" stroke="#26495b" stroke-width="4"/>
+          <g class="scarf-tail"><path d="M589 301q4 16-8 25 22-2 32-17Z" fill="#ef675b" stroke="#26495b" stroke-width="4"/></g>
+          <path d="M508 345q28-4 62 22 38 20 90 9l23-4" fill="none" stroke="#26495b" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M508 345q28-4 62 22 38 20 90 9l23-4" fill="none" stroke="#fff9eb" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="686" cy="370" rx="14" ry="11" fill="#fff9eb" stroke="#26495b" stroke-width="4"/>
+        </g>
+        <g id="legs" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path id="leg-back" stroke="#26495b" stroke-width="19"/>
+          <path id="leg-back-inner" stroke="#f1dfb9" stroke-width="12"/>
+          <path id="leg-front" stroke="#26495b" stroke-width="20"/>
+          <path id="leg-front-inner" stroke="#fff8e9" stroke-width="13"/>
+          <g id="shoe-back"><ellipse rx="24" ry="11" fill="#ed6758" stroke="#26495b" stroke-width="4"/></g>
+          <g id="shoe-front"><ellipse rx="25" ry="12" fill="#f9a454" stroke="#26495b" stroke-width="4"/></g>
+        </g>
+        <path d="M535 401q14 9 22 2" fill="none" stroke="#efcba5" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <header class="masthead"><span class="eyebrow">✦ THE GREAT OUTDOORS CLUB ✦</span><h1>Pelican<br>Pedal Club.</h1><p>One happy bird. Two speedy wheels. A whole lot of sunshine.</p></header>
+    <div class="top-note" id="time-label">☀️ SUNNY SIDE UP</div>
+    <div class="bubble" id="bubble" aria-hidden="true">HONK! ♫</div>
+    <div class="controls" aria-label="Animation controls">
+      <button class="control primary" id="pause" type="button" aria-label="Pause animation">⏸ Pause</button>
+      <button class="control" id="bell" type="button" aria-label="Honk the pelican's bell">🔔 Honk!</button>
+      <button class="control" id="sunset" type="button" aria-pressed="false">🌅 Sunset</button>
+      <label class="speed-control" for="speed"><span><span>Pedal speed</span><output id="speed-output">1.0×</output></span><input id="speed" type="range" min="0.4" max="2.5" step="0.1" value="1" aria-label="Pedal speed"></label>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const scene = document.getElementById('scene');
+      const speedInput = document.getElementById('speed');
+      const speedOutput = document.getElementById('speed-output');
+      const pauseButton = document.getElementById('pause');
+      const sunsetButton = document.getElementById('sunset');
+      const bubble = document.getElementById('bubble');
+      const frontWheel = document.getElementById('front-wheel');
+      const backWheel = document.getElementById('back-wheel');
+      const crank = document.getElementById('crank');
+      const pelican = document.getElementById('pelican');
+      const legs = [
+        { outer: document.getElementById('leg-front'), inner: document.getElementById('leg-front-inner'), shoe: document.getElementById('shoe-front'), hip: {x: 512, y: 389}, offset: 0 },
+        { outer: document.getElementById('leg-back'), inner: document.getElementById('leg-back-inner'), shoe: document.getElementById('shoe-back'), hip: {x: 493, y: 389}, offset: Math.PI }
+      ];
+      let speed = 1, phase = 0, paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches, last = 0, audioContext, bubbleTimer;
+      function syncPause() {
+        scene.classList.toggle('paused', paused);
+        pauseButton.textContent = paused ? '▶ Ride' : '⏸ Pause';
+        pauseButton.setAttribute('aria-label', paused ? 'Resume animation' : 'Pause animation');
+      }
+      function draw() {
+        const angle = phase * 180 / Math.PI;
+        frontWheel.setAttribute('transform', `rotate(${angle})`);
+        backWheel.setAttribute('transform', `rotate(${angle})`);
+        crank.setAttribute('transform', `translate(550 542) rotate(${angle})`);
+        const bob = Math.sin(phase * 2) * 3;
+        pelican.setAttribute('transform', `translate(0 ${bob.toFixed(2)})`);
+        for (const leg of legs) {
+          const a = phase + leg.offset;
+          const footX = 550 + Math.cos(a) * 39;
+          const footY = 542 + Math.sin(a) * 39;
+          const kneeX = (leg.hip.x + footX) / 2 + 23 + Math.cos(a) * 11;
+          const kneeY = (leg.hip.y + bob + footY) / 2 + 5;
+          const path = `M${leg.hip.x} ${(leg.hip.y + bob).toFixed(2)} L${kneeX.toFixed(2)} ${kneeY.toFixed(2)} L${footX.toFixed(2)} ${footY.toFixed(2)}`;
+          leg.outer.setAttribute('d', path);
+          leg.inner.setAttribute('d', path);
+          leg.shoe.setAttribute('transform', `translate(${footX.toFixed(2)} ${footY.toFixed(2)}) rotate(${Math.sin(a) * 8})`);
+        }
+      }
+      function tick(now) {
+        if (!last) last = now;
+        const dt = Math.min(now - last, 64);
+        last = now;
+        if (!paused) { phase += dt / 1000 * speed * Math.PI * 2 / .9; draw(); }
+        requestAnimationFrame(tick);
+      }
+      function honk() {
+        bubble.classList.remove('show');
+        void bubble.offsetWidth;
+        bubble.classList.add('show');
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 1300);
+        try {
+          audioContext ??= new (window.AudioContext || window.webkitAudioContext)();
+          if (audioContext.state === 'suspended') audioContext.resume();
+          const start = audioContext.currentTime;
+          [0, .18].forEach((delay, i) => {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(i ? 460 : 390, start + delay);
+            osc.frequency.exponentialRampToValueAtTime(i ? 350 : 290, start + delay + .23);
+            gain.gain.setValueAtTime(.0001, start + delay);
+            gain.gain.exponentialRampToValueAtTime(.10, start + delay + .025);
+            gain.gain.exponentialRampToValueAtTime(.0001, start + delay + .26);
+            osc.connect(gain).connect(audioContext.destination);
+            osc.start(start + delay);
+            osc.stop(start + delay + .27);
+          });
+        } catch (_) { /* The visual honk still works if audio is unavailable. */ }
+      }
+      speedInput.addEventListener('input', () => {
+        speed = Number(speedInput.value);
+        speedOutput.value = `${speed.toFixed(1)}×`;
+        scene.style.setProperty('--pace', speed);
+      });
+      pauseButton.addEventListener('click', () => { paused = !paused; syncPause(); });
+      document.getElementById('bell').addEventListener('click', honk);
+      sunsetButton.addEventListener('click', () => {
+        const isSunset = scene.classList.toggle('sunset');
+        sunsetButton.textContent = isSunset ? '☀️ Daytime' : '🌅 Sunset';
+        sunsetButton.setAttribute('aria-pressed', isSunset);
+        document.getElementById('time-label').textContent = isSunset ? '🌇 GOLDEN HOUR' : '☀️ SUNNY SIDE UP';
+      });
+      scene.addEventListener('pointerdown', event => {
+        if (event.target.closest('.controls')) return;
+        const spark = document.createElement('span');
+        spark.className = 'spark';
+        spark.textContent = ['✦', '✳', '✿', '★'][Math.floor(Math.random() * 4)];
+        spark.style.color = ['#ffe16d', '#f7796c', '#ffffff', '#f7bd68'][Math.floor(Math.random() * 4)];
+        const bounds = scene.getBoundingClientRect();
+        spark.style.left = `${event.clientX - bounds.left}px`;
+        spark.style.top = `${event.clientY - bounds.top}px`;
+        scene.append(spark);
+        setTimeout(() => spark.remove(), 850);
+        const art = document.querySelector('.art').getBoundingClientRect();
+        if ((event.clientX - art.left) / art.width > .48 && (event.clientX - art.left) / art.width < .74 && (event.clientY - art.top) / art.height < .55) honk();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.target.matches('input, button')) return;
+        if (event.code === 'Space') { event.preventDefault(); pauseButton.click(); }
+        if (event.key.toLowerCase() === 'b') honk();
+      });
+      syncPause(); draw(); requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

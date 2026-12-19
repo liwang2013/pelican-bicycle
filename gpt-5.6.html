@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelican Bicycle Adventure</title>
+  <style>
+    :root{
+      --sky1:#7fd8ff;
+      --sky2:#d8f6ff;
+      --sun:#ffd84d;
+      --grass1:#78d66f;
+      --grass2:#45b85a;
+      --road:#6f7a86;
+      --road-edge:#c8d0d7;
+      --bike:#ff4f74;
+      --bike-dark:#d62e59;
+      --pelican:#fffdf5;
+      --pelican-shadow:#e8edf1;
+      --beak:#ffb23f;
+      --beak-dark:#ef8e1e;
+      --ink:#243447;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      overflow: hidden;
+      font-family: ui-rounded, "SF Pro Rounded", "Trebuchet MS", system-ui, sans-serif;
+      background: #8ad9ff;
+      color: var(--ink);
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+    }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      min-height: 560px;
+      overflow: hidden;
+      background:
+        linear-gradient(to bottom, var(--sky1) 0%, var(--sky2) 63%, #b8ef9c 63%, #75d36d 100%);
+      cursor: default;
+      user-select: none;
+      isolation: isolate;
+    }
+
+    /* Sky */
+    .sun {
+      position: absolute;
+      top: 7vh;
+      right: 8vw;
+      width: 100px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--sun);
+      box-shadow: 0 0 0 14px rgba(255,216,77,.18), 0 0 55px rgba(255,216,77,.65);
+      animation: sunPulse 3s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes sunPulse {
+      50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(255,216,77,.12), 0 0 70px rgba(255,216,77,.7); }
+    }
+
+    .cloud {
+      position: absolute;
+      width: 150px;
+      height: 45px;
+      background: rgba(255,255,255,.92);
+      border-radius: 999px;
+      filter: drop-shadow(0 7px 8px rgba(60,120,150,.12));
+      animation: cloudDrift linear infinite;
+      z-index: 1;
+    }
+
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .cloud::before { width: 72px; height: 72px; left: 27px; bottom: 8px; }
+    .cloud::after  { width: 58px; height: 58px; right: 25px; bottom: 7px; }
+
+    .cloud.c1 { top: 13vh; left: -190px; animation-duration: 24s; transform: scale(.9); }
+    .cloud.c2 { top: 27vh; left: -260px; animation-duration: 32s; animation-delay: -9s; transform: scale(.65); }
+    .cloud.c3 { top: 7vh; left: -230px; animation-duration: 38s; animation-delay: -18s; transform: scale(.55); }
+
+    @keyframes cloudDrift {
+      from { translate: 0 0; }
+      to   { translate: calc(100vw + 500px) 0; }
+    }
+
+    /* Hills */
+    .hill {
+      position: absolute;
+      bottom: 24vh;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      transform-origin: bottom center;
+      z-index: 0;
+    }
+
+    .hill.h1 {
+      left: -8vw; width: 48vw; height: 29vh;
+      background: #83d578;
+    }
+    .hill.h2 {
+      left: 26vw; width: 50vw; height: 35vh;
+      background: #6fc96f;
+    }
+    .hill.h3 {
+      right: -12vw; width: 50vw; height: 27vh;
+      background: #59bd68;
+    }
+
+    /* Moving scenery */
+    .tree-track, .flower-track {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      animation: sceneryMove var(--speed, 7s) linear infinite;
+    }
+
+    @keyframes sceneryMove {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50vw); }
+    }
+
+    .tree {
+      position: absolute;
+      bottom: 23vh;
+      width: 70px;
+      height: 135px;
+    }
+    .tree .trunk {
+      position: absolute;
+      left: 31px; bottom: 0;
+      width: 15px; height: 65px;
+      border-radius: 8px;
+      background: #8b5b35;
+    }
+    .tree .crown {
+      position: absolute;
+      left: 0; top: 0;
+      width: 70px; height: 80px;
+      border-radius: 48% 52% 46% 54%;
+      background: #38a956;
+      box-shadow: -19px 20px 0 -8px #45b85a, 20px 24px 0 -10px #2f984b;
+    }
+
+    .tree.t1 { left: 6vw; transform: scale(.85); }
+    .tree.t2 { left: 43vw; transform: scale(.65); }
+    .tree.t3 { left: 76vw; transform: scale(.9); }
+    .tree.t4 { left: 111vw; transform: scale(.7); }
+
+    .flower {
+      position: absolute;
+      bottom: 18vh;
+      width: 28px;
+      height: 50px;
+    }
+    .flower::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      bottom: 0;
+      width: 4px;
+      height: 30px;
+      border-radius: 2px;
+      background: #318c43;
+    }
+    .flower::after {
+      content: "✿";
+      position: absolute;
+      left: 0; top: -2px;
+      font-size: 29px;
+      line-height: 1;
+      color: var(--flower, #ff5b8e);
+      text-shadow: 0 1px 0 rgba(255,255,255,.4);
+    }
+
+    .f1 { left: 11vw; --flower:#ff5b8e; }
+    .f2 { left: 25vw; --flower:#ffd24a; transform: scale(.8); }
+    .f3 { left: 51vw; --flower:#8c6cff; transform: scale(.9); }
+    .f4 { left: 68vw; --flower:#ff8c3a; transform: scale(.75); }
+    .f5 { left: 91vw; --flower:#ff5b8e; }
+    .f6 { left: 118vw; --flower:#ffd24a; transform: scale(.8); }
+
+    /* Road */
+    .road {
+      position: absolute;
+      left: -10vw;
+      bottom: -3vh;
+      width: 120vw;
+      height: 29vh;
+      background: linear-gradient(to bottom, #838e99 0%, var(--road) 30%, #66717e 100%);
+      clip-path: polygon(0 18%,100% 0,100% 100%,0 100%);
+      z-index: 3;
+      box-shadow: inset 0 10px 0 var(--road-edge);
+    }
+
+    .road-line {
+      position: absolute;
+      left: -20vw;
+      bottom: 7vh;
+      width: 150vw;
+      height: 12px;
+      z-index: 4;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,.88) 0 88px,
+        transparent 88px 145px
+      );
+      transform: rotate(-1deg);
+      animation: roadMove 1.2s linear infinite;
+    }
+
+    @keyframes roadMove {
+      to { background-position-x: -145px; }
+    }
+
+    /* Main cyclist */
+    .rider-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: 8vh;
+      width: 500px;
+      height: 380px;
+      transform: translateX(-50%);
+      z-index: 10;
+      filter: drop-shadow(0 15px 10px rgba(0,0,0,.16));
+      transition: transform .2s ease;
+    }
+
+    .rider {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 80%;
+      animation: bob .85s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%,100% { transform: translateY(0) rotate(-.7deg); }
+      50%     { transform: translateY(-6px) rotate(.7deg); }
+    }
+
+    .wheel {
+      position: absolute;
+      bottom: 5px;
+      width: 155px;
+      aspect-ratio: 1;
+      border: 10px solid #26323c;
+      border-radius: 50%;
+      background:
+        repeating-conic-gradient(from 0deg, transparent 0 14deg, rgba(36,52,71,.45) 14deg 16deg);
+      box-shadow: inset 0 0 0 4px #dfe7ec, 0 4px 0 rgba(0,0,0,.12);
+      animation: spin var(--wheelSpeed, .72s) linear infinite;
+    }
+    .wheel::before {
+      content:"";
+      position:absolute;
+      left:50%; top:50%;
+      width:25px; height:25px;
+      translate:-50% -50%;
+      border-radius:50%;
+      background:#f1f6f8;
+      border:5px solid #26323c;
+      box-shadow: 0 0 0 8px rgba(255,255,255,.18);
+    }
+
+    .wheel.back { left: 55px; }
+    .wheel.front { right: 30px; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .frame {
+      position: absolute;
+      left: 132px;
+      bottom: 76px;
+      width: 190px;
+      height: 110px;
+    }
+
+    .tube {
+      position:absolute;
+      height:12px;
+      background:var(--bike);
+      border-radius:999px;
+      transform-origin:left center;
+      box-shadow: inset 0 -3px 0 var(--bike-dark);
+    }
+    .tube.a { width:137px; left:0; top:79px; transform:rotate(-58deg); }
+    .tube.b { width:132px; left:55px; top:8px; transform:rotate(59deg); }
+    .tube.c { width:145px; left:0; top:78px; transform:rotate(0deg); }
+    .tube.d { width:124px; left:58px; top:8px; transform:rotate(116deg); }
+    .tube.e { width:118px; left:139px; top:80px; transform:rotate(-69deg); }
+
+    .seat {
+      position:absolute;
+      left: 178px;
+      bottom: 188px;
+      width: 64px;
+      height: 15px;
+      border-radius: 60% 60% 45% 45%;
+      background:#3c2b2e;
+      transform:rotate(-4deg);
+    }
+    .seat-post {
+      position:absolute;
+      left: 205px;
+      bottom: 104px;
+      width: 8px;
+      height: 88px;
+      border-radius:5px;
+      background:#3d4852;
+      transform:rotate(3deg);
+      transform-origin:bottom center;
+    }
+
+    .handlebar-stem {
+      position:absolute;
+      left: 331px;
+      bottom: 104px;
+      width: 8px;
+      height: 105px;
+      background:#414c57;
+      border-radius:4px;
+      transform:rotate(-12deg);
+      transform-origin:bottom center;
+    }
+    .handlebar {
+      position:absolute;
+      left: 320px;
+      bottom: 205px;
+      width: 74px;
+      height: 10px;
+      border-radius:999px;
+      background:#414c57;
+      transform:rotate(9deg);
+    }
+
+    .crank {
+      position:absolute;
+      left: 216px;
+      bottom: 92px;
+      width: 54px; height:54px;
+      border-radius:50%;
+      border: 8px solid #35424d;
+      background:#f6d75f;
+      animation: spin .72s linear infinite;
+      z-index:5;
+    }
+    .crank::before {
+      content:"";
+      position:absolute;
+      left:50%; top:50%;
+      width:65px; height:6px;
+      background:#35424d;
+      border-radius:5px;
+      translate:-50% -50%;
+    }
+    .pedal {
+      position:absolute;
+      width:28px; height:8px;
+      background:#252f39;
+      border-radius:4px;
+      top:23px;
+    }
+    .pedal.p1 { left:-22px; }
+    .pedal.p2 { right:-22px; }
+
+    /* Pelican */
+    .pelican {
+      position:absolute;
+      left: 147px;
+      bottom: 155px;
+      width: 180px;
+      height: 190px;
+      z-index:8;
+      transform-origin: 58% 88%;
+      animation: pelicanBounce .72s ease-in-out infinite;
+    }
+
+    @keyframes pelicanBounce {
+      50% { transform: translateY(-4px) rotate(1.2deg); }
+    }
+
+    .body {
+      position:absolute;
+      left:37px;
+      bottom:8px;
+      width:118px;
+      height:120px;
+      background:var(--pelican);
+      border:4px solid rgba(36,52,71,.12);
+      border-radius:55% 45% 52% 48% / 48% 52% 48% 52%;
+      transform:rotate(-8deg);
+      box-shadow: inset -15px -11px 0 var(--pelican-shadow);
+    }
+
+    .wing {
+      position:absolute;
+      left:52px;
+      bottom:37px;
+      width:83px;
+      height:70px;
+      background:#dce6ec;
+      border:4px solid rgba(36,52,71,.10);
+      border-radius:64% 36% 63% 37% / 56% 53% 47% 44%;
+      transform-origin: 24% 55%;
+      transform:rotate(5deg);
+      animation: wingFlap 1.25s ease-in-out infinite;
+    }
+
+    @keyframes wingFlap {
+      0%,100% { transform: rotate(4deg); }
+      50%     { transform: rotate(-11deg) translateY(-3px); }
+    }
+
+    .neck {
+      position:absolute;
+      left:92px;
+      top:38px;
+      width:51px;
+      height:90px;
+      background:var(--pelican);
+      border-radius:45% 55% 42% 58%;
+      transform:rotate(-9deg);
+      box-shadow: inset -8px 0 0 var(--pelican-shadow);
+    }
+
+    .head {
+      position:absolute;
+      left:78px;
+      top:4px;
+      width:82px;
+      height:74px;
+      border-radius:51% 49% 48% 52%;
+      background:var(--pelican);
+      border:4px solid rgba(36,52,71,.10);
+      box-shadow: inset -8px -5px 0 var(--pelican-shadow);
+    }
+
+    .eye {
+      position:absolute;
+      width:13px; height:13px;
+      border-radius:50%;
+      background:var(--ink);
+      left:128px;
+      top:28px;
+      z-index:4;
+    }
+    .eye::after {
+      content:"";
+      position:absolute;
+      width:4px; height:4px;
+      left:2px; top:2px;
+      border-radius:50%;
+      background:white;
+    }
+
+    .beak {
+      position:absolute;
+      left:137px;
+      top:38px;
+      width:103px;
+      height:31px;
+      background:var(--beak);
+      border:4px solid rgba(36,52,71,.10);
+      border-left:none;
+      border-radius:0 65% 55% 0 / 0 55% 45% 0;
+      transform:rotate(5deg);
+      transform-origin:left center;
+      z-index:2;
+    }
+    .beak::after {
+      content:"";
+      position:absolute;
+      left:3px; top:14px;
+      width:86px; height:20px;
+      background:var(--beak-dark);
+      border-radius:0 0 60% 38%;
+      opacity:.8;
+    }
+
+    .smile {
+      position:absolute;
+      left:174px;
+      top:55px;
+      width:31px;
+      height:12px;
+      border-bottom:3px solid rgba(102,60,25,.6);
+      border-radius:0 0 50% 50%;
+      z-index:4;
+      transform:rotate(5deg);
+    }
+
+    .leg {
+      position:absolute;
+      width:11px;
+      height:83px;
+      background:#e98d34;
+      border-radius:8px;
+      transform-origin: top center;
+      z-index:2;
+    }
+    .leg.l1 { left:84px; bottom:-49px; animation: legPedalA .72s linear infinite; }
+    .leg.l2 { left:115px; bottom:-44px; animation: legPedalB .72s linear infinite; }
+
+    @keyframes legPedalA {
+      0%   { transform: rotate(23deg); height:78px; }
+      25%  { transform: rotate(-8deg); height:62px; }
+      50%  { transform: rotate(-25deg); height:77px; }
+      75%  { transform: rotate(6deg); height:63px; }
+      100% { transform: rotate(23deg); height:78px; }
+    }
+    @keyframes legPedalB {
+      0%   { transform: rotate(-25deg); height:77px; }
+      25%  { transform: rotate(6deg); height:63px; }
+      50%  { transform: rotate(23deg); height:78px; }
+      75%  { transform: rotate(-8deg); height:62px; }
+      100% { transform: rotate(-25deg); height:77px; }
+    }
+
+    .foot {
+      position:absolute;
+      width:31px; height:10px;
+      border-radius:999px;
+      background:#f1a44e;
+      bottom:-5px;
+      left:-3px;
+    }
+
+    .arm {
+      position:absolute;
+      width:15px;
+      height:92px;
+      background:linear-gradient(#f7f9f5,#e5eaed);
+      border-radius:999px;
+      transform-origin:top center;
+      z-index:5;
+    }
+    .arm.a1 { left:126px; bottom:63px; transform:rotate(-53deg); }
+    .arm.a2 { left:104px; bottom:68px; transform:rotate(-39deg); }
+
+    .feather {
+      position:absolute;
+      top:-12px;
+      width:13px;
+      height:32px;
+      background:#eef3f6;
+      border-radius:90% 0 90% 0;
+      transform-origin:bottom center;
+    }
+    .feather.fea1 { left:92px; transform:rotate(-21deg); }
+    .feather.fea2 { left:108px; transform:rotate(2deg); height:35px; }
+    .feather.fea3 { left:123px; transform:rotate(21deg); }
+
+    .scarf {
+      position:absolute;
+      left:84px;
+      top:72px;
+      width:74px;
+      height:15px;
+      border-radius:999px;
+      background:#4e74ff;
+      z-index:6;
+      transform:rotate(-5deg);
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,.1);
+    }
+    .scarf-tail {
+      position:absolute;
+      left:70px;
+      top:80px;
+      width:70px;
+      height:17px;
+      border-radius:999px;
+      background:#4e74ff;
+      transform-origin:right center;
+      animation: scarfWave .7s ease-in-out infinite alternate;
+    }
+    .scarf-tail::after {
+      content:"";
+      position:absolute;
+      left:-15px; top:1px;
+      width:28px; height:15px;
+      background:#4e74ff;
+      clip-path:polygon(100% 0,0 20%,22% 50%,0 80%,100% 100%);
+    }
+
+    @keyframes scarfWave {
+      from { transform:rotate(5deg); }
+      to   { transform:rotate(-10deg) translateY(-5px); }
+    }
+
+    /* UI */
+    .title-card {
+      position:absolute;
+      left:28px;
+      top:24px;
+      z-index:20;
+      padding:14px 18px;
+      border-radius:20px;
+      background:rgba(255,255,255,.73);
+      backdrop-filter: blur(12px);
+      border:1px solid rgba(255,255,255,.7);
+      box-shadow:0 9px 28px rgba(52,103,135,.15);
+      max-width:min(420px, calc(100vw - 56px));
+    }
+    .title-card h1 {
+      margin:0;
+      font-size:clamp(22px,3vw,38px);
+      line-height:1;
+      color:#24435c;
+    }
+    .title-card p {
+      margin:8px 0 0;
+      font-size:14px;
+      color:#44657c;
+    }
+
+    .controls {
+      position:absolute;
+      right:24px;
+      bottom:24px;
+      z-index:20;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    button {
+      appearance:none;
+      border:none;
+      border-radius:999px;
+      padding:12px 17px;
+      font:inherit;
+      font-weight:800;
+      color:#243447;
+      background:rgba(255,255,255,.88);
+      box-shadow:0 8px 22px rgba(37,68,89,.18);
+      cursor:pointer;
+      transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    button:hover { transform:translateY(-2px); box-shadow:0 11px 26px rgba(37,68,89,.22); }
+    button:active { transform:translateY(1px) scale(.98); }
+    button.primary { background:#ffdf58; }
+
+    .speed-badge {
+      position:absolute;
+      left:26px;
+      bottom:23px;
+      z-index:20;
+      padding:10px 15px;
+      border-radius:999px;
+      background:rgba(255,255,255,.82);
+      font-weight:800;
+      box-shadow:0 8px 22px rgba(37,68,89,.14);
+    }
+
+    .sparkle {
+      position:absolute;
+      z-index:15;
+      pointer-events:none;
+      font-size:24px;
+      animation:sparklePop .8s ease-out forwards;
+    }
+    @keyframes sparklePop {
+      from { transform:translate(-50%,-50%) scale(.2) rotate(0); opacity:1; }
+      to   { transform:translate(-50%,-110px) scale(1.25) rotate(160deg); opacity:0; }
+    }
+
+    .hop .rider-wrap {
+      animation: hop .72s cubic-bezier(.25,.75,.35,1);
+    }
+    @keyframes hop {
+      0%,100% { transform:translateX(-50%) translateY(0) rotate(0); }
+      42% { transform:translateX(-50%) translateY(-110px) rotate(-5deg); }
+      66% { transform:translateX(-50%) translateY(-52px) rotate(3deg); }
+    }
+
+    .paused * {
+      animation-play-state: paused !important;
+    }
+
+    @media (max-width: 760px) {
+      .scene { min-height:520px; }
+      .rider-wrap {
+        left:50%;
+        bottom:10vh;
+        transform:translateX(-50%) scale(.74);
+      }
+      .hop .rider-wrap {
+        animation-name:hopMobile;
+      }
+      @keyframes hopMobile {
+        0%,100% { transform:translateX(-50%) scale(.74) translateY(0); }
+        50% { transform:translateX(-50%) scale(.74) translateY(-120px) rotate(-5deg); }
+      }
+      .title-card p { display:none; }
+      .title-card { padding:12px 15px; }
+      .speed-badge { bottom:82px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene" id="scene" aria-label="Animated pelican riding a bicycle">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+
+    <div class="hill h1"></div>
+    <div class="hill h2"></div>
+    <div class="hill h3"></div>
+
+    <div class="tree-track">
+      <div class="tree t1"><div class="crown"></div><div class="trunk"></div></div>
+      <div class="tree t2"><div class="crown"></div><div class="trunk"></div></div>
+      <div class="tree t3"><div class="crown"></div><div class="trunk"></div></div>
+      <div class="tree t4"><div class="crown"></div><div class="trunk"></div></div>
+    </div>
+
+    <div class="flower-track">
+      <div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div>
+      <div class="flower f4"></div><div class="flower f5"></div><div class="flower f6"></div>
+    </div>
+
+    <div class="road"></div>
+    <div class="road-line"></div>
+
+    <section class="rider-wrap" id="riderWrap">
+      <div class="rider">
+        <div class="wheel back"></div>
+        <div class="wheel front"></div>
+
+        <div class="seat-post"></div>
+        <div class="seat"></div>
+
+        <div class="frame">
+          <div class="tube a"></div>
+          <div class="tube b"></div>
+          <div class="tube c"></div>
+          <div class="tube d"></div>
+          <div class="tube e"></div>
+        </div>
+
+        <div class="handlebar-stem"></div>
+        <div class="handlebar"></div>
+
+        <div class="crank">
+          <div class="pedal p1"></div>
+          <div class="pedal p2"></div>
+        </div>
+
+        <div class="pelican">
+          <div class="feather fea1"></div>
+          <div class="feather fea2"></div>
+          <div class="feather fea3"></div>
+          <div class="body"></div>
+          <div class="wing"></div>
+          <div class="neck"></div>
+          <div class="head"></div>
+          <div class="eye"></div>
+          <div class="beak"></div>
+          <div class="smile"></div>
+          <div class="scarf"></div>
+          <div class="scarf-tail"></div>
+          <div class="arm a1"></div>
+          <div class="arm a2"></div>
+          <div class="leg l1"><div class="foot"></div></div>
+          <div class="leg l2"><div class="foot"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="title-card">
+      <h1>Pelican Pedal Parade 🐦🚲</h1>
+      <p>Click anywhere for sparkles. Use the controls to speed up, slow down, or make our pelican hop!</p>
+    </div>
+
+    <div class="speed-badge" id="speedBadge">Speed: 1.0×</div>
+
+    <div class="controls">
+      <button id="slowerBtn" aria-label="Slow down">🐢 Slower</button>
+      <button id="pauseBtn" class="primary" aria-label="Pause animation">⏸ Pause</button>
+      <button id="fasterBtn" aria-label="Speed up">⚡ Faster</button>
+      <button id="hopBtn" aria-label="Make the pelican hop">🎈 Hop!</button>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const scene = document.getElementById('scene');
+      const speedBadge = document.getElementById('speedBadge');
+      const slowerBtn = document.getElementById('slowerBtn');
+      const fasterBtn = document.getElementById('fasterBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const hopBtn = document.getElementById('hopBtn');
+
+      let speed = 1;
+      let paused = false;
+      let hopTimer;
+
+      const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+
+      function applySpeed() {
+        const sceneryDuration = 7 / speed;
+        const wheelDuration = 0.72 / speed;
+        const roadDuration = 1.2 / speed;
+        const pedalDuration = 0.72 / speed;
+
+        document.documentElement.style.setProperty('--speed', sceneryDuration + 's');
+        document.documentElement.style.setProperty('--wheelSpeed', wheelDuration + 's');
+
+        document.querySelector('.road-line').style.animationDuration = roadDuration + 's';
+        document.querySelector('.crank').style.animationDuration = pedalDuration + 's';
+        document.querySelectorAll('.leg').forEach(el => el.style.animationDuration = pedalDuration + 's');
+        document.querySelector('.pelican').style.animationDuration = pedalDuration + 's');
+
+        speedBadge.textContent = 'Speed: ' + speed.toFixed(1) + '×';
+      }
+
+      function sparkle(x, y) {
+        const icons = ['✨','⭐','🌼','💛','🫧'];
+        const s = document.createElement('span');
+        s.className = 'sparkle';
+        s.textContent = icons[Math.floor(Math.random() * icons.length)];
+        s.style.left = x + 'px';
+        s.style.top = y + 'px';
+        s.style.fontSize = (18 + Math.random() * 20) + 'px';
+        scene.appendChild(s);
+        s.addEventListener('animationend', () => s.remove());
+      }
+
+      function hop() {
+        scene.classList.remove('hop');
+        void scene.offsetWidth;
+        scene.classList.add('hop');
+        clearTimeout(hopTimer);
+        hopTimer = setTimeout(() => scene.classList.remove('hop'), 760);
+
+        const rect = document.getElementById('riderWrap').getBoundingClientRect();
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => sparkle(
+            rect.left + rect.width * (.3 + Math.random() * .4),
+            rect.top + rect.height * (.25 + Math.random() * .35)
+          ), i * 70);
+        }
+      }
+
+      slowerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        speed = clamp(speed - 0.2, 0.4, 2.4);
+        applySpeed();
+      });
+
+      fasterBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        speed = clamp(speed + 0.2, 0.4, 2.4);
+        applySpeed();
+      });
+
+      pauseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        paused = !paused;
+        scene.classList.toggle('paused', paused);
+        pauseBtn.textContent = paused ? '▶ Play' : '⏸ Pause';
+        pauseBtn.setAttribute('aria-label', paused ? 'Resume animation' : 'Pause animation');
+      });
+
+      hopBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!paused) hop();
+      });
+
+      scene.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => sparkle(
+            e.clientX + (Math.random() - .5) * 90,
+            e.clientY + (Math.random() - .5) * 55
+          ), i * 55);
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (!paused) hop();
+        }
+        if (e.key === 'ArrowRight') {
+          speed = clamp(speed + 0.2, 0.4, 2.4);
+          applySpeed();
+        }
+        if (e.key === 'ArrowLeft') {
+          speed = clamp(speed - 0.2, 0.4, 2.4);
+          applySpeed();
+        }
+      });
+
+      applySpeed();
+    })();
+  </script>
+</body>
+</html>

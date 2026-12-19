@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pip's Pelican Pedal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff4db;color:#173c48;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;padding:20px}
+main{width:min(1100px,100%)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 14px}h1{font-size:clamp(23px,4vw,42px);letter-spacing:-.055em;margin:0;line-height:1.1} .tag{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#38746e;margin-bottom:5px}.badge{border:1px solid #b8d4ba;border-radius:30px;padding:8px 13px;background:#e4f5d9;font-weight:700;font-size:13px;white-space:nowrap}
+.stage{overflow:hidden;border-radius:26px;border:3px solid #fff;box-shadow:0 12px 35px #715b3926;position:relative;background:#a2e4ef}svg{display:block;width:100%;height:auto}.controls{margin-top:14px;padding:14px;background:#fffdf5;border:1px solid #e7d8bb;border-radius:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 4px 12px #715b3910}
+button{font:inherit;font-weight:750;color:#20434a;background:#edf5e6;border:1px solid #c8d8bb;border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px}button:hover{filter:brightness(.96)}button:focus-visible,input:focus-visible{outline:3px solid #e97e36;outline-offset:3px}#play{background:#175d60;color:white;border-color:#175d60;min-width:100px}.speed{display:flex;align-items:center;gap:9px;flex:1;min-width:175px;font-size:14px;font-weight:700;padding:0 4px}input{width:100%;min-width:55px;accent-color:#167875}output{min-width:38px}footer{font-size:13px;color:#526b65;margin:12px 5px;text-align:center}.ring{opacity:0;pointer-events:none}.ring.active{animation:ring .8s ease-out} @keyframes ring{0%{opacity:1}100%{opacity:0}} .spark{pointer-events:none}
+@media(max-width:520px){body{padding:10px}.badge{display:none}.controls{gap:7px;padding:9px}button{padding:8px 11px}.speed{flex-basis:100%;order:2}.stage{border-radius:17px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="tag">A little seaside ride</div><h1>Pip's Pelican Pedal</h1></div><div class="badge" id="mood">☀ Sunshine cruise</div></header>
+<div class="stage">
+<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A happy pelican pedals a coral bicycle along a sunny coastal path">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop id="skyTop" stop-color="#75d4ed"/><stop id="skyBottom" offset="1" stop-color="#fff1c7"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#63cbd3"/><stop offset="1" stop-color="#249eaa"/></linearGradient>
+ <linearGradient id="path" x2="0" y2="1"><stop stop-color="#f6cf86"/><stop offset="1" stop-color="#e9a960"/></linearGradient>
+ <linearGradient id="feathers" x2=".7" y2="1"><stop stop-color="#fffef2"/><stop offset="1" stop-color="#d3e6d9"/></linearGradient>
+ <linearGradient id="bill" x2="0" y2="1"><stop stop-color="#ffd367"/><stop offset="1" stop-color="#ed8847"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+ <g id="cloud" fill="#fffdf1"><path d="M0 23 Q-5 10 11 8 Q18 -11 35 1 Q49 -10 61 8 Q79 5 82 23Z"/></g>
+ <g id="palm"><path d="M0 0 Q10 -37 0 -77" fill="none" stroke="#a26537" stroke-width="9" stroke-linecap="round"/><path d="M1 -75 Q-20 -94 -40 -69 Q-15 -77 0 -73 M0 -76 Q-8 -103 -29 -99 Q-15 -86 0 -73 M0 -76 Q14 -105 35 -91 Q13 -85 0 -73 M0 -76 Q31 -92 44 -66 Q19 -76 0 -73" fill="#318e68" stroke="#287c60" stroke-width="2" stroke-linejoin="round"/></g>
+ <g id="flower"><path d="M0 0 Q-3 -12 0 -21 M-1 -5 Q-12 -13 -10 -7 Q-7 -2 -1 -3" fill="#5da35c" stroke="#4a9857" stroke-width="2"/><g fill="currentColor"><ellipse cy="-26" rx="4" ry="6"/><ellipse cy="-16" rx="4" ry="6"/><ellipse cx="5" cy="-21" rx="6" ry="4"/><ellipse cx="-5" cy="-21" rx="6" ry="4"/></g><circle cy="-21" r="3.5" fill="#ffcf52"/></g>
+ <g id="wheel"><circle r="48" fill="#f5dca5" fill-opacity=".24" stroke="#254852" stroke-width="8"/><circle r="42" fill="none" stroke="#faf1d7" stroke-width="2"/><g stroke="#66838a" stroke-width="1.5" id="spokes"></g><path d="M-29 -30 A42 42 0 0 1 1 -42" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/><circle r="5" fill="#f9cc69" stroke="#254852" stroke-width="2"/></g>
+</defs>
+<rect width="1000" height="560" fill="url(#sky)"/>
+<g id="sun" transform="translate(845 84)"><circle r="52" fill="#fff4ad" opacity=".38"/><circle r="36" fill="#ffe17d"/><g stroke="#ffe493" stroke-width="4" stroke-linecap="round" id="rays"></g></g>
+<g id="clouds"></g>
+<g id="distant" fill="none" stroke="#527f89" stroke-width="2.5" stroke-linecap="round"><path d="M110 109 q7 -7 14 0 q7 -7 14 0 M165 91 q5 -5 10 0 q5 -5 10 0"/></g>
+<g id="hills"></g>
+<rect y="257" width="1000" height="102" fill="url(#sea)"/>
+<g id="ripples" stroke="#d2f4dc" stroke-width="2" stroke-linecap="round" opacity=".8"></g>
+<g id="shore"></g>
+<path d="M0 348 Q250 331 500 350 T1000 347 V405 H0Z" fill="#88c76f"/>
+<g id="plants"></g>
+<path d="M0 399 Q250 394 500 400 T1000 398 V560 H0Z" fill="url(#path)"/>
+<path d="M0 401 Q250 396 500 402 T1000 400" fill="none" stroke="#fff0b5" stroke-width="5"/>
+<g id="grain" fill="#b57743" opacity=".45"></g>
+<path d="M0 517 Q250 509 500 519 T1000 516 V560 H0Z" fill="#77b85e"/>
+<g id="frontPlants"></g>
+<ellipse cx="495" cy="478" rx="164" ry="9" fill="#795e42" opacity=".3" filter="url(#shadow)"/>
+<g id="bike" stroke-linecap="round" stroke-linejoin="round">
+ <g transform="translate(402 425)"><g id="rearWheel"><use href="#wheel"/></g></g>
+ <g transform="translate(594 425)"><g id="frontWheel"><use href="#wheel"/></g></g>
+ <path d="M402 425 L459 352 L488 425 Z M459 352 L553 360 L488 425 M553 360 L594 425" fill="none" stroke="#254852" stroke-width="11"/>
+ <path d="M402 425 L459 352 L488 425 Z M459 352 L553 360 L488 425 M553 360 L594 425" fill="none" stroke="#f16e55" stroke-width="7"/>
+ <path d="M548 350 L553 360 M548 350 L543 337 Q540 330 554 329 L565 329 M459 352 L455 343" fill="none" stroke="#31515a" stroke-width="6"/>
+ <path d="M444 341 Q457 338 472 343" stroke="#633f3b" stroke-width="8" fill="none"/>
+ <path d="M402 425 L486 411 Q503 413 504 426 Q502 439 488 440 L402 430Z" fill="none" stroke="#5a6860" stroke-width="2"/>
+ <circle cx="488" cy="425" r="15" fill="#f8c966" stroke="#31515a" stroke-width="3"/>
+ <g id="farLeg"><path id="farShin" fill="none" stroke="#cb7940" stroke-width="7"/><path id="farFoot" fill="#e68a44" stroke="#a76135" stroke-width="2"/></g>
+ <g id="crank"><path d="M-19 0 H19" stroke="#31515a" stroke-width="4"/><path d="M-19 -6 V6 M19 -6 V6" stroke="#31515a" stroke-width="4"/></g>
+ <g id="bird">
+  <path d="M429 302 Q404 288 393 278 Q399 301 416 315 Q399 311 392 309 Q402 328 438 331Z" fill="#e0e9d9" stroke="#526e6b" stroke-width="2.5"/>
+  <path d="M425 302 Q435 277 475 277 Q494 273 493 246 Q488 224 500 211 Q512 197 530 206 Q548 215 541 238 Q538 249 522 255 Q511 269 511 290 Q526 314 505 336 Q484 354 447 343 Q418 336 425 302Z" fill="url(#feathers)" stroke="#526e6b" stroke-width="2.8"/>
+  <path d="M502 211 Q493 199 498 191 Q506 201 513 203 Q508 192 514 187 Q520 200 526 205" fill="#fffbed" stroke="#526e6b" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M525 231 Q546 227 586 241 Q593 245 587 250 Q562 251 535 262 Q521 258 520 246Z" fill="url(#bill)" stroke="#a95e39" stroke-width="2.5"/>
+  <path d="M527 245 Q552 252 583 246" fill="none" stroke="#b86d3d" stroke-width="2"/>
+  <circle cx="522" cy="224" r="9" fill="#fffef5"/><circle cx="525" cy="225" r="5.5" fill="#253f48"/><circle cx="527" cy="223" r="1.8" fill="white"/>
+  <path d="M513 211 Q522 207 530 213" stroke="#526e6b" stroke-width="2.5" fill="none"/>
+  <ellipse cx="511" cy="240" rx="7" ry="4" fill="#f6ae89" opacity=".8"/>
+  <path d="M461 288 Q438 289 432 312 Q445 337 479 326 Q500 318 507 297 Q493 299 478 292Z" fill="#a9c8bb" stroke="#526e6b" stroke-width="2.5"/>
+  <path d="M440 313 Q457 319 476 310 M449 322 Q465 324 480 315" stroke="#779c8e" stroke-width="2" fill="none"/>
+  <path d="M501 297 Q518 310 536 332" fill="none" stroke="#526e6b" stroke-width="13"/>
+  <path d="M501 297 Q518 310 536 332" fill="none" stroke="#d6e5d4" stroke-width="8"/>
+  <path d="M533 328 Q540 324 546 330 L546 336 Q540 340 534 336Z" fill="#f6b650" stroke="#a95e39" stroke-width="2"/>
+ </g>
+ <g><path id="nearShin" fill="none" stroke="#a96436" stroke-width="10"/><path id="nearLegColor" fill="none" stroke="#ef9c49" stroke-width="6"/><path id="nearFoot" fill="#f5a14c" stroke="#a96436" stroke-width="2"/></g>
+ <g transform="translate(554 326)"><path d="M-8 0 Q-8 -12 0 -12 Q8 -12 8 0Z" fill="#ffce59" stroke="#986c36" stroke-width="2"/><path d="M-9 1 H9" stroke="#986c36" stroke-width="2"/></g>
+</g>
+<g id="ring" class="ring" transform="translate(570 298)"><path d="M0 0 Q12 -11 24 0 M5 7 Q12 1 19 7" fill="none" stroke="#d88436" stroke-width="3" stroke-linecap="round"/><text x="30" y="-1" fill="#a35725" font-weight="900" font-size="17">Ding!</text></g>
+</svg>
+</div>
+<div class="controls">
+<button id="play" type="button">Ⅱ Pause</button>
+<button id="bell" type="button">♢ Ring bell</button>
+<button id="sunset" type="button" aria-pressed="false">☾ Sunset</button>
+<label class="speed">Speed <input id="speed" type="range" min=".5" max="2" step=".25" value="1"><output id="rate">1×</output></label>
+</div>
+<footer>Adjust the pace, ring Pip's bell, or watch the sun set. Space toggles the ride.</footer>
+</main>
+<script>
+const ns='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+function node(tag,attrs,parent){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.appendChild(el);return el}
+function use(parent,id,x,y,s=1,extra={}){return node('use',{href:'#'+id,transform:`translate(${x} ${y}) scale(${s})`,...extra},parent)}
+let seed=83491;function random(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+for(let i=0;i<16;i++){let a=i*Math.PI/8;node('line',{x1:0,y1:-45,x2:0,y2:i%2?-50:-57,transform:`rotate(${i*22.5})`},$('rays'))}
+for(let i=0;i<20;i++)node('line',{x1:0,y1:6,x2:0,y2:40,transform:`rotate(${i*18})`},$('spokes'));
+// Repeating scenery tiles travel at different speeds.
+const layers=[];
+function tile(id,width,rate,draw){let root=$(id);let g=node('g',{},root);draw(g);let copy=g.cloneNode(true);copy.setAttribute('transform',`translate(${width} 0)`);root.appendChild(copy);layers.push({root,width,rate})}
+tile('clouds',1200,8,g=>{[[45,67,1.1],[300,116,.7],[530,53,1.2],[930,131,.8]].forEach(([x,y,s])=>use(g,'cloud',x,y,s))});
+tile('hills',1000,13,g=>{node('path',{d:'M0 245 Q75 201 149 225 Q246 151 343 211 Q439 251 534 211 Q628 174 714 226 Q849 169 1000 245 V270 H0Z',fill:'#96c9a6'},g);node('path',{d:'M0 251 Q130 216 250 247 Q370 207 493 248 Q655 215 785 247 Q907 223 1000 251 V266 H0Z',fill:'#65aa98'},g)});
+tile('ripples',1000,22,g=>{for(let i=0;i<42;i++){let x=random()*970,y=262+random()*76;node('path',{d:`M${x} ${y} q10 -3 ${12+random()*24} 0`,fill:'none'},g)}});
+tile('shore',1000,27,g=>{node('path',{d:'M0 346 Q115 315 240 335 Q390 353 530 331 Q697 310 815 334 Q920 356 1000 346 V368 H0Z',fill:'#b6d77b'},g);[[85,338,.65],[116,337,.48],[451,336,.7],[765,338,.8]].forEach(([x,y,s])=>use(g,'palm',x,y,s))});
+tile('plants',1000,65,g=>{for(let i=0;i<55;i++){let x=i*19+random()*8,y=366+random()*31;use(g,'flower',x,y,.35+random()*.42,{color:['#f27878','#fff3be','#ad85dc','#f6a83e'][i%4]})}});
+tile('grain',1000,125,g=>{for(let i=0;i<115;i++){let x=random()*990,y=407+random()*105;node('ellipse',{cx:x,cy:y,rx:1+random()*4,ry:.6+random()*1.1},g)}});
+tile('frontPlants',1000,155,g=>{for(let i=0;i<36;i++){let x=i*28,y=540+random()*24;use(g,'flower',x,y,.45+random()*.5,{color:['#f58578','#fff1b0','#b58be2'][i%3]})}});
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+let playing=!media.matches, speed=1, phase=0, distance=0, last=0, sunset=false;
+function pedal(side,a){const cx=488,cy=425,r=19;let px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);let hx=side==='near'?471:482,hy=side==='near'?333:333;
+// Two-segment leg with forward knee bend.
+let dx=px-hx,dy=py-hy,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,L=55,M=53;
+let along=(L*L-M*M+d*d)/(2*d),bend=Math.sqrt(Math.max(0,L*L-along*along));
+let kx=hx+ux*along+uy*bend,ky=hy+uy*along-ux*bend;
+let path=`M${hx} ${hy} Q${kx-2} ${ky} ${kx} ${ky} L${px} ${py}`;
+$(side+'Shin').setAttribute('d',path);if(side==='near')$('nearLegColor').setAttribute('d',path);
+$(side+'Foot').setAttribute('d',`M${px-5} ${py-5} Q${px+2} ${py-7} ${px+5} ${py-2} L${px+13} ${py+1} Q${px+15} ${py+5} ${px+8} ${py+5} H${px-7}Z`);
+}
+function render(){let deg=phase*180/Math.PI; $('rearWheel').setAttribute('transform',`rotate(${deg*(125/48/4.1)})`);$('frontWheel').setAttribute('transform',`rotate(${deg*(125/48/4.1)})`);$('crank').setAttribute('transform',`translate(488 425) rotate(${deg})`);pedal('near',phase);pedal('far',phase+Math.PI);$('bird').setAttribute('transform',`translate(0 ${1.8*Math.sin(phase*2)})`);for(const l of layers)l.root.setAttribute('transform',`translate(${-(distance*l.rate)%l.width} 0)`)}
+function frame(t){let dt=last?Math.min((t-last)/1000,.05):0;last=t;if(playing){phase+=dt*4.1*speed;distance+=dt*speed;render()}requestAnimationFrame(frame)}
+function updatePlay(){ $('play').textContent=playing?'Ⅱ Pause':'▶ Ride';$('play').setAttribute('aria-pressed',String(!playing)) }
+function toggle(){playing=!playing;updatePlay()}
+$('play').onclick=toggle;$('speed').oninput=e=>{speed=Number(e.target.value);$('rate').textContent=speed+'×'};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!['INPUT','BUTTON'].includes(document.activeElement.tagName)){e.preventDefault();toggle()}});
+$('sunset').onclick=()=>{sunset=!sunset;$('skyTop').setAttribute('stop-color',sunset?'#a99cda':'#75d4ed');$('skyBottom').setAttribute('stop-color',sunset?'#ffbd87':'#fff1c7');$('sun').setAttribute('transform',sunset?'translate(845 150)':'translate(845 84)');$('sunset').textContent=sunset?'☀ Daylight':'☾ Sunset';$('sunset').setAttribute('aria-pressed',String(sunset));$('mood').textContent=sunset?'☾ Golden hour':'☀ Sunshine cruise'};
+let audioCtx;
+$('bell').onclick=()=>{let ring=$('ring');ring.classList.remove('active');void ring.getBoundingClientRect();ring.classList.add('active');try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audioCtx=audioCtx||new Audio();if(audioCtx.state==='suspended')audioCtx.resume();let now=audioCtx.currentTime;[0,.13].forEach(delay=>{[950,1425,2100].forEach((f,i)=>{let o=audioCtx.createOscillator(),v=audioCtx.createGain();o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(.0001,now+delay);v.gain.exponentialRampToValueAtTime(.075/(i+1),now+delay+.008);v.gain.exponentialRampToValueAtTime(.0001,now+delay+.55);o.connect(v);v.connect(audioCtx.destination);o.start(now+delay);o.stop(now+delay+.57)})})}catch(e){}};
+media.addEventListener('change',e=>{if(e.matches){playing=false;updatePlay()}});
+updatePlay();render();requestAnimationFrame(frame);
+</script>
+</body>
+</html>

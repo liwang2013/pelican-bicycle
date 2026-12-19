@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8efd8">
+<title>Pelican Promenade</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#203d3a;--paper:#fbf3dc;--red:#b44936}
+body{margin:0;background:#f3ecd8;color:var(--ink);min-height:100svh;display:grid;place-items:center;padding:clamp(10px,3.3vw,48px);font-family:Arial,Helvetica,sans-serif}
+main{width:min(1450px,100%);border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--paper);box-shadow:5px 6px 0 #203d3a}
+.scene{height:clamp(445px,68vh,760px);position:relative;overflow:hidden;background:#abe1d8;isolation:isolate}
+canvas{width:100%;height:100%;display:block}
+header{position:absolute;top:clamp(24px,4vw,64px);left:clamp(20px,4.1vw,70px);pointer-events:none}
+.club{display:flex;align-items:center;gap:10px;font:800 clamp(9px,.88vw,13px)/1.1 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+.club svg{width:34px;height:22px}
+h1{margin:16px 0 0;font:900 clamp(52px,6.8vw,103px)/.86 Georgia,'Times New Roman',serif;letter-spacing:-.073em;color:#183d39}
+h1 em{font-weight:700;color:#ac4837}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.085;mix-blend-mode:multiply}
+footer{display:flex;align-items:center;gap:clamp(14px,2.4vw,40px);min-height:90px;padding:17px clamp(16px,3vw,52px);border-top:2px solid var(--ink)}
+button{cursor:pointer;touch-action:manipulation;color:var(--ink);font:700 14px/1 Arial,sans-serif}
+button:focus-visible{outline:3px solid #1d7371;outline-offset:4px}
+button:active{transform:translateY(2px)}
+.action{display:flex;align-items:center;justify-content:center;gap:9px;border:1.7px solid var(--ink);border-radius:99px;padding:0 19px;height:44px;background:#ffcd73;box-shadow:0 2px 0 var(--ink)}
+.action:hover{filter:brightness(1.04)}
+.action svg{width:20px;height:20px}
+#play{margin-left:auto;background:var(--ink);color:#fff5dd}
+.pace{display:flex;align-items:center;gap:12px}
+.label{font-size:10px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+.segment{display:flex;padding:3px;border:1px solid #8c9987;border-radius:99px;gap:2px}
+.segment button{border:0;padding:9px 13px;background:transparent;border-radius:99px;font-size:13px}
+.segment button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.segment button:hover:not([aria-pressed=true]){background:#e9e4cc}
+.k{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;border:1px solid currentColor;border-radius:4px;font:10px monospace;opacity:.7}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px){body{padding:12px}main{border-radius:12px;box-shadow:3px 4px 0 var(--ink)}.scene{height:clamp(430px,66svh,630px)}header{top:23px;left:21px}h1{font-size:clamp(42px,10vw,63px);margin-top:7px}.club{font-size:9px}.club svg{width:25px}.k{display:none}footer{flex-wrap:wrap;gap:13px;padding:14px 16px}.pace{order:3;width:100%;justify-content:center;border-top:1px solid #d3d1ba;padding-top:12px}.action{height:39px}}
+</style>
+</head>
+<body>
+<main>
+<section class="scene" aria-labelledby="title">
+<canvas id="art" role="img" aria-label="A white pelican in a captain’s cap pedals a red bicycle past a striped lighthouse on a sunny coastal promenade."></canvas>
+<header><div class="club"><svg viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 13q4-5 8 0t8 0t8 0t8 0M2 18q4-5 8 0t8 0t8 0t8 0"/><path d="M11 8a7 7 0 0 1 14 0" fill="#f7bf60"/></svg>Seaside Cycling Club</div><h1 id="title">Pelican<br><em>Promenade</em></h1></header>
+<div class="grain" aria-hidden="true"></div>
+</section>
+<footer aria-label="Ride controls">
+<button class="action" id="bell" title="Ring bell (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16h16M6 15a6 6 0 0 1 12 0M12 9V7m-2 12h5m4-8 2-2M3 9l2 1"/></svg>Ring bell <span class="k" aria-hidden="true">B</span></button>
+<div class="pace"><span class="label" id="pace-label">Ride pace</span><div class="segment" role="group" aria-labelledby="pace-label"><button data-speed=".57" aria-pressed="false">Amble</button><button data-speed="1" aria-pressed="true">Cruise</button><button data-speed="1.7" aria-pressed="false">Dash</button></div></div>
+<button class="action" id="play"><span id="symbol" aria-hidden="true"></span><span id="playtext"></span></button>
+</footer><span id="notice" class="sr" role="status"></span>
+</main>
+<script>
+'use strict';
+const canvas=document.querySelector('#art'), c=canvas.getContext('2d');
+const ink='#253f3c', cream='#fff7dc', coral='#da5845', gold='#f7b94f', sea='#59bdb4', mint='#a8dfd3';
+const tau=Math.PI*2;
+let W,H,scale,mobile,riderX,riderY,riderSize,travel=0,clock=0,speed=1,target=1,last=0,ding=0,sound;
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pathCache=new Map();
+function shape(d,fill,stroke=null,width=2){
+ let p=pathCache.get(d);if(!p){p=new Path2D(d);pathCache.set(d,p)}
+ if(fill){c.fillStyle=fill;c.fill(p)}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke(p)}
+}
+function line(points,color,width=2){c.beginPath();c.moveTo(...points[0]);for(let i=1;i<points.length;i++)c.lineTo(...points[i]);c.lineWidth=width;c.strokeStyle=color;c.stroke()}
+function oval(x,y,rx,ry,color,edge=null,w=2){c.beginPath();c.ellipse(x,y,rx,ry,0,0,tau);if(color){c.fillStyle=color;c.fill()}if(edge){c.strokeStyle=edge;c.lineWidth=w;c.stroke()}}
+function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function group(x,y,s,fn){c.save();c.translate(x,y);c.scale(s,s);fn();c.restore()}
+function mod(x,n){return ((x%n)+n)%n}
+function cloud(x,y,s){group(x,y,s,()=>shape('M0 0 Q3 -9 18 -9 Q19 -26 38 -24 Q51 -46 71 -34 Q82 -32 86 -18 Q107 -23 112 -7 Q130 -10 137 0Z','#f8f2d7'))}
+function gull(x,y,s){group(x,y,s,()=>shape('M-13 -3Q-5 -7 0 1Q6 -7 14 -6',null,'#47746a',2))}
+function lighthouse(x){group(x,317,.92,()=>{
+ shape('M-165 17Q-137 11 -109 10L-80 2 -59 4 -40 -8 -22 -10 -8 -7 11 -14 37 -10 49 -3 72 -2 86 8 132 14 161 20Z','#659585');
+ shape('M-14 -12L-8 -94H9L17 -11Z',cream,ink,2);shape('M-11 -63L12 -71 14 -53 -12 -45Z',coral);
+ rect(-10,-109,21,15,ink);rect(-6,-106,5,10,gold);rect(2,-106,5,10,gold);
+ shape('M-16 -110L0 -122 17 -110Z',coral,ink);line([[0,-122],[0,-128]],ink,2);
+ line([[-13,-92],[14,-92]],ink,4);rect(-4,-30,6,16,'#49716b');
+ shape('M24 -9V-27H52V-7Z',cream,ink,1.5);shape('M20 -27L29 -38H49L57 -27Z',coral,ink,1.5);rect(36,-23,6,9,ink);
+})}
+function boat(x,y,s,red){group(x,y,s,()=>{
+ shape('M-1 -49L-23 -5H-1Z',cream);shape('M4 -38L21 -6H4Z',red?coral:'#e3b35e');
+ line([[1,-51],[1,0]],'#476a63',1.6);shape('M-26 -2H26L18 5H-18Z',ink);line([[-30,9],[-7,9]],'#c1e3cf',2)
+})}
+function flower(x,y,s,paint){group(x,y,s,()=>{line([[0,0],[-2,-12],[0,-23]],'#376a56',2);shape('M-1 -8Q-16 -20 -12 -8Q-6 -4 -1 -4 M-1 -13Q9 -25 11 -18Q11 -13 -1 -10','#458a63');for(let j=0;j<5;j++){const a=j*tau/5;oval(Math.cos(a)*4,-23+Math.sin(a)*4,3.7,3.7,paint)}oval(0,-23,2.5,2.5,'#9b5b33')})}
+function scenery(){
+ rect(0,0,W,H,mint);
+ const sx=mobile?W*.84:W*.81;
+ oval(sx,91,45,45,'#ffcf65');
+ for(let i=0;i<11;i++){const a=i*tau/11+.2;line([[sx+Math.cos(a)*53,91+Math.sin(a)*53],[sx+Math.cos(a)*59,91+Math.sin(a)*59]],'#e9ae51',2.2)}
+ for(let i=0;i<Math.ceil(W/285)+1;i++){const x=mod(i*285+163-travel*.037,W+230)-150;cloud(x,52+(i%3)*47,.65+(i%3)*.17)}
+ gull(sx-105,123,.8);gull(sx-128,111,.53);gull(W*.44,100,.6);
+ rect(0,320,W,80,sea);
+ for(let i=0;i<Math.ceil(W/300)+1;i++){let x=i*300-mod(travel*.025,300);group(x,320,1,()=>shape('M-1 1V-5Q28 -5 52 -16Q73 -28 102 -18Q126 -28 150 -20Q184 -6 208 -9Q245 -17 270 -8L300 -5V1Z','#8cb7a4'))}
+ lighthouse(W*(mobile?.83:.89)-12*Math.sin(travel/1500));
+ boat(mod(W*.23-travel*.08,W+120)-50,353+Math.sin(clock*1.4)*1.4,.7,true);
+ boat(mod(W*.73-travel*.045,W+120)-50,332+Math.sin(clock)*1.1,.43,false);
+ for(let i=0;i<43;i++){const y=327+(i*19%65),x=mod(i*137-travel*(.08+(y-320)/440),W+60)-35;line([[x,y],[x+5+(i*5%21),y]],i%3?'#98d7c6':'#e5efcf',i%3?1.8:2.5)}
+ // Beach grass and the rope fence pass at different speeds.
+ rect(0,388,W,28,'#91b678');
+ for(let i=0;i<Math.ceil(W/74)+2;i++){const x=i*74-mod(travel*.57,74)-10;group(x,393,1,()=>shape('M-13 0Q-17 -13 -20 -18Q-10 -16 -6 -7Q-8 -19 -2 -25Q1 -14 0 -6Q7 -17 15 -18L7 -6 20 -9 14 1Z','#719e70'))}
+ for(let i=-1;i<=Math.ceil(W/120)+1;i++){const x=i*120-mod(travel*.72,120);group(x,400,1,()=>{
+ shape('M0 -22Q60 1 120 -22',null,'#57766a',2.8);shape('M-3 5L-4 -26Q0 -30 4 -26L4 5Z','#ead4a1','#607868',1.5)
+ })}
+ rect(0,405,W,H-405,'#e9c68e');rect(0,405,W,5,'#eedba5');rect(0,410,W,2,'#c5aa7d');
+ for(let i=0;i<85;i++){const x=mod(i*117-travel,W+88)-44,y=417+i*47%111;line([[x,y],[x+2+i%10,y]],i%4?'#cfae7b':'#f8e1b1',1.6)}
+}
+function foreground(){
+ for(let i=-1;i<=Math.ceil(W/130)+1;i++){const x=i*130-mod(travel*1.11,130);group(x,552,1,()=>{shape('M0 -7Q20 -23 45 -14Q68 -33 94 -15Q113 -21 130 -7V25H0Z','#85a968');flower(74,-16,.7,'#fff1c3');flower(91,-10,.52,'#e5885d')})}
+}
+function wheel(x,y,angle){
+ group(x,y,1,()=>{oval(0,0,57,57,cream,ink,6);oval(0,0,49.5,49.5,'#e7c68f',ink,2);
+ c.save();c.rotate(angle);for(let j=0;j<16;j++){let a=tau*j/16;line([[0,0],[49*Math.cos(a),49*Math.sin(a)]],'#738277',1.4)}
+ line([[24,-34],[33,-25]],gold,4);c.restore();oval(0,0,5,5,'#f8d48b',ink,2)
+ })}
+function tube(coords,color,width){line(coords,ink,width+3.5);line(coords,color,width)}
+function leg(phase,bob,far){
+ const px=9+20*Math.cos(phase), py=-52+20*Math.sin(phase),hx=-10+(far?-11:0),hy=-135+bob;
+ const dx=px-hx,dy=py-hy,dist=Math.hypot(dx,dy),bend=Math.sqrt(Math.max(0,59*59-dist*dist/4));
+ const kx=(hx+px)/2+dy/dist*bend,ky=(hy+py)/2-dx/dist*bend;
+ tube([[hx,hy],[kx,ky],[px-4,py-4]],far?'#c9834e':'#f2aa56',6);
+ line([[9,-52],[px,py]],ink,4);line([[px-11,py+3],[px+14,py+3]],ink,5);
+ group(px,py,1,()=>shape('M-9 -9Q-4 -9 0 -5L13 -5 9 -2 17 -1Q15 3 -6 1Q-11 0 -9 -9Z',far?'#d39854':gold,ink,1.7))
+}
+function bird(bob){
+ group(0,bob,1,()=>{
+ // Tail, striped jersey, white neck and captain's cap.
+ shape('M-34 -156Q-77 -157 -98 -187Q-76 -178 -67 -181L-91 -201Q-55 -196 -35 -179Z','#f7efd5',ink,3);
+ const body='M-66 -182Q-53 -200 -28 -204Q-4 -207 0 -231L36 -223Q34 -199 23 -171Q16 -142 -11 -139Q-50 -137 -66 -166Z';
+ shape(body,'#fdf3d8',ink,3);c.save();c.clip(pathCache.get(body));
+ for(let j=0;j<5;j++){group(0,j*15,1,()=>shape('M-79 -205Q-25 -175 44 -193L45 -185Q-17 -165 -79 -196Z','#266b6a'))}
+ c.restore();shape(body,null,ink,3);
+ shape('M-32 -202Q-5 -214 -2 -239Q-1 -255 -10 -268Q-21 -290 -5 -306Q10 -324 35 -312Q53 -304 50 -284L39 -262Q35 -251 34 -235Q31 -211 15 -196Q-2 -180 -27 -188Q-33 -189 -39 -193L-28 -194Z',cream,ink,3);
+ shape('M8 -258Q24 -241 10 -215Q24 -224 27 -242Q29 -251 24 -261Z','#e3dfc8');
+ // Beak pouch is a separate curved lobe below the long upper bill.
+ shape('M29 -278Q76 -273 135 -262Q131 -249 111 -248Q104 -224 80 -224Q54 -222 40 -247Q30 -262 29 -278Z','#f29b69',ink,3);
+ shape('M48 -257Q60 -234 81 -233Q96 -232 104 -241',null,'#ca7250',2);
+ shape('M31 -286Q66 -286 111 -275Q139 -268 141 -261Q138 -256 130 -257Q84 -263 35 -271Q28 -275 31 -286Z','#ffbf52',ink,3);
+ shape('M46 -282Q88 -280 111 -272',null,'#ffe09a',2);oval(43,-280,3,1.4,ink);
+ oval(20,-291,8,8.6,'#fffbed',ink,2);oval(23,-290,3.8,4.3,ink);oval(24,-292,1.25,1.35,'white');
+ shape('M8 -302Q14 -307 22 -304',null,ink,2.4);
+ group(4,-310,1,()=>{c.rotate(-.12);shape('M-20 3Q-43 -4 -30 -15Q-27 -23 -14 -22Q-4 -34 15 -26Q31 -26 36 -15Q40 -6 20 -2Z',cream,ink,3);
+ shape('M-20 -2Q0 -7 27 -12L31 -3Q14 6 -17 7Z','#24494b',ink,2.5);
+ shape('M14 1Q39 -6 49 -3Q47 5 20 9Z',ink);oval(5,-3,4.2,4.2,gold,ink,1.5)});
+ // Red neckerchief with wind-blown ends.
+ group(-7,-207,1,()=>{c.rotate(Math.sin(clock*6)*.065);shape('M0 -6Q-19 -12 -35 -6Q-49 -1 -64 -8L-55 2 -64 7Q-44 12 -25 4Q-9 0 0 6Z',coral,ink,2.5);shape('M-4 -2Q-24 4 -38 18L-31 17 -32 25Q-13 18 1 4Z','#e97150',ink,2)});
+ shape('M-10 -213Q7 -210 28 -220L26 -211Q13 -201 -6 -202Z',coral,ink,2);
+ // Forward wing rests on the handlebar.
+ shape('M-43 -188Q-29 -199 -11 -187Q1 -179 17 -176Q34 -173 51 -171Q57 -168 48 -165L38 -165Q49 -161 40 -158Q29 -158 19 -161Q23 -156 14 -157Q-1 -160 -14 -165Q-43 -167 -46 -179Q-48 -184 -43 -188Z',cream,ink,3);
+ shape('M-34 -182Q-22 -176 -12 -176 M-18 -182Q-8 -177 2 -176',null,'#b3bdac',1.8)
+ })
+}
+function cyclist(){
+ const phase=travel/81,a=travel/60,bob=Math.sin(phase*2)*2;
+ group(riderX,riderY,riderSize,()=>{
+ oval(5,0,153,7,'#ccaa76');
+ wheel(-90,-59,a);wheel(103,-59,a);
+ shape('M-151 -62Q-150 -105 -110 -119Q-73 -132 -45 -103 M48 -89Q71 -128 112 -121Q146 -117 158 -90',null,ink,6);
+ shape('M-151 -62Q-150 -105 -110 -119Q-73 -132 -45 -103 M48 -89Q71 -128 112 -121Q146 -117 158 -90',null,coral,3);
+ leg(phase+Math.PI,bob,true);
+ tube([[-90,-59],[-34,-126],[9,-52],[-90,-59]],coral,6);
+ tube([[9,-52],[72,-127],[67,-146]],coral,8);
+ tube([[-34,-126],[68,-139]],coral,7);
+ tube([[103,-59],[72,-127]],'#e9694d',7);
+ tube([[-34,-126],[-41,-142]],'#83a59a',5);
+ shape('M-62 -145Q-63 -153 -53 -151Q-38 -146 -23 -149Q-12 -151 -13 -144Q-25 -138 -47 -138Q-58 -138 -62 -145Z','#865347',ink,3);
+ tube([[68,-139],[63,-162],[48,-170],[38,-168]],'#9ebfb0',5);
+ line([[38,-168],[50,-170]],ink,8);
+ oval(65,-169,7,5,gold,ink,2);line([[58,-165],[72,-165]],ink,2);
+ shape('M-90 -65L7 -65Q25 -64 24 -50Q22 -39 8 -39L-91 -54Q-99 -58 -90 -65Z','#9fc7af',ink,2);
+ shape('M-79 -59L-8 -55',null,'#639887',2);oval(9,-52,11,11,'#ebd7a5',ink,2);
+ leg(phase,bob,false);bird(bob);
+ if(ding>0){c.save();c.globalAlpha=Math.min(1,ding*4);group(118,-170-(1-ding)*21,1,()=>{
+ c.rotate(-.11);shape('M-32 -21Q-22 -38 18 -34Q48 -31 46 -12Q42 7 -12 4L-30 13 -27 1Q-45 -6 -32 -21Z',cream,ink,2);
+ c.fillStyle=ink;c.textAlign='center';c.font='italic bold 22px Georgia';c.fillText('Ding!',4,-9)
+ });c.restore()}
+ })
+}
+function resize(){
+ const box=canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(box.width*ratio);canvas.height=Math.round(box.height*ratio);
+ H=555;scale=box.height/H;W=box.width/scale;mobile=box.width<700;
+ riderSize=Math.min(mobile?.88:1.12,W/(mobile?385:840));riderX=W*(mobile?.48:.565);riderY=478;
+ c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);c.lineJoin='round';c.lineCap='round';draw()
+}
+function draw(){scenery();cyclist();foreground()}
+function frame(now){
+ const dt=last?Math.min((now-last)/1000,.05):0;last=now;
+ if(!paused){speed+=(target-speed)*(1-Math.exp(-dt*4));clock+=dt*speed;travel+=dt*speed*145}
+ if(!paused||ding>0){ding=Math.max(0,ding-dt*1.35);draw()}
+ requestAnimationFrame(frame)
+}
+function toggle(){paused=!paused;updatePlay()}
+function updatePlay(){document.querySelector('#symbol').textContent=paused?'▶':'Ⅱ';document.querySelector('#playtext').textContent=paused?'Resume ride':'Pause ride';document.querySelector('#play').title=(paused?'Resume':'Pause')+' ride (Space)'}
+function ring(){
+ ding=1;draw();document.querySelector('#notice').textContent='Ding!';
+ try{const Audio=window.AudioContext||window.webkitAudioContext;sound??=new Audio();if(sound.state==='suspended')sound.resume().catch(()=>{});
+ for(const [delay,freq,amp] of [[0,1480,.13],[0,2955,.045],[.115,1840,.09],[.115,3650,.025]]){
+ let o=sound.createOscillator(),g=sound.createGain(),t=sound.currentTime+delay;o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.65);o.connect(g);g.connect(sound.destination);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+.67)}
+ }catch{}
+}
+document.querySelector('#play').onclick=toggle;document.querySelector('#bell').onclick=ring;
+for(const btn of document.querySelectorAll('[data-speed]'))btn.onclick=()=>{
+ target=Number(btn.dataset.speed);document.querySelectorAll('[data-speed]').forEach(b=>b.setAttribute('aria-pressed',String(btn===b)))
+};
+document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key.toLowerCase()==='b'){e.preventDefault();ring()}else if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
+// A tiny repeating ink texture keeps the poster entirely self-contained.
+const tile=document.createElement('canvas');tile.width=tile.height=160;const tc=tile.getContext('2d'),data=tc.createImageData(160,160);
+let seed=12345;for(let i=0;i<data.data.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let v=seed>>>24;data.data[i]=data.data[i+1]=data.data[i+2]=v;data.data[i+3]=160}tc.putImageData(data,0,0);document.querySelector('.grain').style.backgroundImage='url('+tile.toDataURL()+')';
+updatePlay();resize();new ResizeObserver(resize).observe(canvas);document.addEventListener('visibilitychange',()=>{last=0});requestAnimationFrame(frame);
+</script></body></html>
