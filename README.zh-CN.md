@@ -203,10 +203,6 @@ GPT-6 Astra 和 GPT-6 Sol 的两个点几乎重合。它们的生成用时只差
 | [DeepSeek V4.1 Flash 1017 (开启搜索)](deepseek-v4.1-flash-1017-search-on.html) | [2026-10-17][flash] | 2 分 40 秒 | 31.1 | Canvas |
 | [Muse Spark 1.3](muse-spark-1.3.html) | [2026-09-02][muse] | 4 分 13 秒 | 36.7 | SVG |
 
-Gemini 4 Argon 的日期取自 Google 首次限量发布的公告。Argon 和 Gemini 3.8 Flash 的界面文字均已从中文译为英文，表中列出的是翻译后的文件大小。
-
-两次 DeepSeek 测试使用的都是 1017 版本，一次关闭搜索，另一次开启搜索。
-
 <a name="run-locally"></a>
 
 ## 本地运行

@@ -191,10 +191,6 @@ Release dates link to official announcements. HTML size excludes screenshots (1 
 | [DeepSeek V4.1 Flash 1017 (search on)](deepseek-v4.1-flash-1017-search-on.html) | [2026-10-17][flash] | 2m 40s | 31.1 | Canvas |
 | [Muse Spark 1.3](muse-spark-1.3.html) | [2026-09-02][muse] | 4m 13s | 36.7 | SVG |
 
-The Gemini 4 Argon date marks its initial limited rollout. For Argon and Gemini 3.8 Flash, the file sizes reflect the English translations of the original Chinese interfaces.
-
-Both DeepSeek runs use the same 1017 release with different search settings.
-
 <!-- Excluded run, retained for reference because the HTML was removed
 GPT-5.6, 2026-07-09, 1m 28s, 25.3 KB, HTML/CSS
 -->
