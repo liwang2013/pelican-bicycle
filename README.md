@@ -151,9 +151,9 @@ GPT-6 Astra and GPT-6 Sol nearly overlap. Their runs finished two seconds apart 
 
 ## Model comparison
 
-Use ↑ or ↓ in any column to view all 21 runs in ascending or descending order. Release dates link to official announcements. HTML size excludes screenshots (1 KB = 1,000 bytes).
+Release dates link to official announcements. HTML size excludes screenshots (1 KB = 1,000 bytes).
 
-| Model [↑](comparison.md#model-ascending) [↓](comparison.md#model-descending) | Release date [↑](comparison.md#release-date-ascending) [↓](comparison.md#release-date-descending) | Generation time [↑](comparison.md#generation-time-ascending) [↓](comparison.md#generation-time-descending) | HTML size (KB) [↑](comparison.md#html-size-ascending) [↓](comparison.md#html-size-descending) | Renderer [↑](comparison.md#renderer-ascending) [↓](comparison.md#renderer-descending) |
+| Model | Release date | Generation time | HTML size (KB) | Renderer |
 | :--- | :--- | ---: | ---: | :--- |
 | [GPT-6.3 Astra](gpt-6.3-astra.html) | [2026-12-11][models] | 7m 24s | 28.2 | Canvas |
 | [GPT-6.2 Astra](gpt-6.2-astra.html) | [2026-11-17][models] | 3m 12s | 16.9 | Canvas |
