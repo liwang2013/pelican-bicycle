@@ -92,6 +92,9 @@
 <text x="198" y="92" text-anchor="end" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini Helium</text>
 <text x="265" y="113" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 4 Hydrogen</text>
 <text x="277" y="211" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 4 Neon</text>
+<path d="M307.33 343.63 L333 310 H347" stroke="#087e69" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="354" y="316" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 4 Argon</text>
+<text x="274" y="251" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 3.8 Flash</text>
 <text x="998" y="269" text-anchor="end" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Opus 5.5</text>
 <text x="547" y="517" text-anchor="start" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Sonnet 5.5</text>
 <path d="M403.33 539.22 L441 554 H455" stroke="#bb491c" opacity=".68" stroke-width="1.5" fill="none"/>
@@ -114,6 +117,8 @@
 <circle cx="204.67" cy="103.54" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini Helium · 1 分 41 秒，75.3 KB</title></circle>
 <circle cx="260.67" cy="204.64" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini 4 Neon · 2 分 23 秒，61.8 KB</title></circle>
 <circle cx="248.67" cy="106.97" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini 4 Hydrogen · 2 分 14 秒，74.8 KB</title></circle>
+<circle cx="307.33" cy="343.63" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini 4 Argon · 2 分 58 秒，43.2 KB</title></circle>
+<circle cx="258.00" cy="245.37" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini 3.8 Flash · 2 分 21 秒，56.4 KB</title></circle>
 <circle cx="335.33" cy="439.41" r="6.7" fill="#7b42b4" stroke="white" stroke-width="1.6"><title>DeepSeek V4.1 Flash 1017 (关闭搜索) · 3 分 19 秒，30.5 KB</title></circle>
 <circle cx="283.33" cy="434.92" r="6.7" fill="#7b42b4" stroke="white" stroke-width="1.6"><title>DeepSeek V4.1 Flash 1017 (开启搜索) · 2 分 40 秒，31.1 KB</title></circle>
 <circle cx="407.33" cy="393.02" r="6.7" fill="#b52a6b" stroke="white" stroke-width="1.6"><title>Muse Spark 1.3 · 4 分 13 秒，36.7 KB</title></circle>

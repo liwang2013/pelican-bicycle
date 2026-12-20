@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-给不同的大语言模型同一条提示词，让它们做一段鹈鹕骑自行车的交互动画。这里收录了 OpenAI GPT、Anthropic Claude、Google Gemini、DeepSeek 和 Meta Muse Spark 生成的 21 个作品，用来对比各模型的前端代码生成能力。
+给不同的大语言模型同一条提示词，让它们做一段鹈鹕骑自行车的交互动画。这里收录了 OpenAI GPT、Anthropic Claude、Google Gemini、DeepSeek 和 Meta Muse Spark 生成的 23 个作品，用来对比各模型的前端代码生成能力。
 
 每个作品都把 HTML、CSS 和 JavaScript 写在同一个文件里。你可以比较生成用时和文件大小，也可以打开动画，看看不同模型如何用 SVG、HTML5 Canvas 或 CSS 表现骑行动作。车轮转起来时，鹈鹕的脚能一直踩在踏板上吗？
 
@@ -125,6 +125,16 @@
       <a href="gemini-4-hydrogen.html">Gemini 4 Hydrogen</a> (2026-11-12)
     </td>
   </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://liwang2013.github.io/pelican-bicycle/gemini-4-argon.html"><img src="screenshots/gemini-4-argon.png" alt="Gemini 4 Argon 动画预览"></a><br>
+      <a href="gemini-4-argon.html">Gemini 4 Argon</a> (2026-09-30)
+    </td>
+    <td align="center" width="33%">
+      <a href="https://liwang2013.github.io/pelican-bicycle/gemini-3.8-flash.html"><img src="screenshots/gemini-3.8-flash.png" alt="Gemini 3.8 Flash 动画预览"></a><br>
+      <a href="gemini-3.8-flash.html">Gemini 3.8 Flash</a> (2026-09-02)
+    </td>
+  </tr>
 </table>
 
 ### DeepSeek
@@ -157,7 +167,7 @@
 
 ## 生成用时与 HTML 文件大小
 
-![21 个作品的散点图。横轴表示生成用时（分钟），纵轴表示 HTML 文件大小（KB），颜色区分模型系列。](task-time-vs-size.zh-CN.svg)
+![23 个作品的散点图。横轴表示生成用时（分钟），纵轴表示 HTML 文件大小（KB），颜色区分模型系列。](task-time-vs-size.zh-CN.svg)
 
 GPT-6 Astra 和 GPT-6 Sol 的两个点几乎重合。它们的生成用时只差 2 秒，文件大小相差 338 字节。
 
@@ -187,9 +197,13 @@ GPT-6 Astra 和 GPT-6 Sol 的两个点几乎重合。它们的生成用时只差
 | [Gemini Helium](gemini-4-helium.html) | [2026-12-18][helium] | 1 分 41 秒 | 75.3 | SVG |
 | [Gemini 4 Neon](gemini-4-neon.html) | [2026-11-18][neon] | 2 分 23 秒 | 61.8 | Canvas |
 | [Gemini 4 Hydrogen](gemini-4-hydrogen.html) | [2026-11-12][hydrogen] | 2 分 14 秒 | 74.8 | SVG |
+| [Gemini 4 Argon](gemini-4-argon.html) | [2026-09-30][argon] | 2 分 58 秒 | 43.2 | SVG |
+| [Gemini 3.8 Flash](gemini-3.8-flash.html) | [2026-09-02][flash38] | 2 分 21 秒 | 56.4 | SVG |
 | [DeepSeek V4.1 Flash 1017 (关闭搜索)](deepseek-v4.1-flash-1017-search-off.html) | [2026-10-17][flash] | 3 分 19 秒 | 30.5 | Canvas |
 | [DeepSeek V4.1 Flash 1017 (开启搜索)](deepseek-v4.1-flash-1017-search-on.html) | [2026-10-17][flash] | 2 分 40 秒 | 31.1 | Canvas |
 | [Muse Spark 1.3](muse-spark-1.3.html) | [2026-09-02][muse] | 4 分 13 秒 | 36.7 | SVG |
+
+Gemini 4 Argon 的日期取自 Google 首次限量发布的公告。Argon 和 Gemini 3.8 Flash 的界面文字均已从中文译为英文，表中列出的是翻译后的文件大小。
 
 两次 DeepSeek 测试使用的都是 1017 版本，一次关闭搜索，另一次开启搜索。
 
@@ -210,6 +224,8 @@ GPT-6 Astra 和 GPT-6 Sol 的两个点几乎重合。它们的生成用时只差
 [helium]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
 [neon]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
 [hydrogen]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-Hydrogen/
+[argon]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/
+[flash38]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/
 [haiku55]: https://www.anthropic.com/claude-haiku-5-5
 [opus55]: https://www.anthropic.com/claude-opus-5-5
 [sonnet55]: https://www.anthropic.com/claude-sonnet-5-5

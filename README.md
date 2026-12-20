@@ -4,7 +4,7 @@
 
 This visual **LLM benchmark** compares front-end code generation across OpenAI GPT, Anthropic Claude, Google Gemini, DeepSeek, and Meta Muse Spark. Each model gets the same prompt to create an interactive HTML animation of a pelican riding a bicycle.
 
-Explore 21 single-file animations built with HTML, CSS, and JavaScript. Compare generation times and file sizes, then open the SVG, HTML5 Canvas, and CSS animations to see which ones keep the pelican’s feet on the pedals as the wheels spin.
+Explore 23 single-file animations built with HTML, CSS, and JavaScript. Compare generation times and file sizes, then open the SVG, HTML5 Canvas, and CSS animations to see which ones keep the pelican’s feet on the pedals as the wheels spin.
 
 [Time vs. size](#generation-time-vs-html-size) · [Compare models](#model-comparison) · [Run locally](#run-locally)
 
@@ -117,6 +117,16 @@ Click a screenshot to play the animation in your browser. On GitHub, click the m
       <a href="gemini-4-hydrogen.html">Gemini 4 Hydrogen</a> (2026-11-12)
     </td>
   </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://liwang2013.github.io/pelican-bicycle/gemini-4-argon.html"><img src="screenshots/gemini-4-argon.png" alt="Gemini 4 Argon preview"></a><br>
+      <a href="gemini-4-argon.html">Gemini 4 Argon</a> (2026-09-30)
+    </td>
+    <td align="center" width="33%">
+      <a href="https://liwang2013.github.io/pelican-bicycle/gemini-3.8-flash.html"><img src="screenshots/gemini-3.8-flash.png" alt="Gemini 3.8 Flash preview"></a><br>
+      <a href="gemini-3.8-flash.html">Gemini 3.8 Flash</a> (2026-09-02)
+    </td>
+  </tr>
 </table>
 
 ### DeepSeek
@@ -147,7 +157,7 @@ Click a screenshot to play the animation in your browser. On GitHub, click the m
 
 ## Generation time vs. HTML size
 
-![Scatter plot of generation time in minutes and HTML size in KB for all 21 runs, grouped by model family.](task-time-vs-size.svg)
+![Scatter plot of generation time in minutes and HTML size in KB for all 23 runs, grouped by model family.](task-time-vs-size.svg)
 
 GPT-6 Astra and GPT-6 Sol nearly overlap. Their runs finished two seconds apart and produced files that differ by 338 bytes.
 
@@ -175,9 +185,13 @@ Release dates link to official announcements. HTML size excludes screenshots (1 
 | [Gemini Helium](gemini-4-helium.html) | [2026-12-18][helium] | 1m 41s | 75.3 | SVG |
 | [Gemini 4 Neon](gemini-4-neon.html) | [2026-11-18][neon] | 2m 23s | 61.8 | Canvas |
 | [Gemini 4 Hydrogen](gemini-4-hydrogen.html) | [2026-11-12][hydrogen] | 2m 14s | 74.8 | SVG |
+| [Gemini 4 Argon](gemini-4-argon.html) | [2026-09-30][argon] | 2m 58s | 43.2 | SVG |
+| [Gemini 3.8 Flash](gemini-3.8-flash.html) | [2026-09-02][flash38] | 2m 21s | 56.4 | SVG |
 | [DeepSeek V4.1 Flash 1017 (search off)](deepseek-v4.1-flash-1017-search-off.html) | [2026-10-17][flash] | 3m 19s | 30.5 | Canvas |
 | [DeepSeek V4.1 Flash 1017 (search on)](deepseek-v4.1-flash-1017-search-on.html) | [2026-10-17][flash] | 2m 40s | 31.1 | Canvas |
 | [Muse Spark 1.3](muse-spark-1.3.html) | [2026-09-02][muse] | 4m 13s | 36.7 | SVG |
+
+The Gemini 4 Argon date marks its initial limited rollout. For Argon and Gemini 3.8 Flash, the file sizes reflect the English translations of the original Chinese interfaces.
 
 Both DeepSeek runs use the same 1017 release with different search settings.
 
@@ -189,7 +203,7 @@ GPT-5.6, 2026-07-09, 1m 28s, 25.3 KB, HTML/CSS
 
 Download or clone this repository and open any `.html` file in a browser. No build step or local server is needed. Try the controls on each page to see how the ride changes.
 
-The gallery shows the original files in Chrome at 960 × 860, about two seconds after loading, with network access disabled. Claude Sonnet 5.5 uses a fallback font when offline.
+The gallery shows the animations in Chrome at 960 × 860, about two seconds after loading, with network access disabled. Claude Sonnet 5.5 uses a fallback font when offline.
 
 [models]: https://help.openai.com/en/articles/9624314-model-release-notes
 [sol61]: https://openai.com/index/introducing-gpt-6-1-sol/
@@ -200,6 +214,8 @@ The gallery shows the original files in Chrome at 960 × 860, about two seconds 
 [helium]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
 [neon]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
 [hydrogen]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-Hydrogen/
+[argon]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/
+[flash38]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/
 [haiku55]: https://www.anthropic.com/claude-haiku-5-5
 [opus55]: https://www.anthropic.com/claude-opus-5-5
 [sonnet55]: https://www.anthropic.com/claude-sonnet-5-5
