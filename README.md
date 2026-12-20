@@ -1,5 +1,7 @@
 # Pelican Riding a Bicycle
 
+**English** · [简体中文](README.zh-CN.md)
+
 This visual **LLM benchmark** compares front-end code generation across OpenAI GPT, Anthropic Claude, Google Gemini, DeepSeek, and Meta Muse Spark. Each model gets the same prompt to create an interactive HTML animation of a pelican riding a bicycle.
 
 Explore 21 single-file animations built with HTML, CSS, and JavaScript. Compare generation times and file sizes, then open the SVG, HTML5 Canvas, and CSS animations to see which ones keep the pelican’s feet on the pedals as the wheels spin.
