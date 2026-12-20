@@ -12,7 +12,7 @@ Explore 21 single-file animations built with HTML, CSS, and JavaScript. Compare 
 
 ## Gallery
 
-Click a screenshot to enlarge it or a model name to view its HTML.
+Click a screenshot to play the animation in your browser. On GitHub, click the model name to view its HTML source.
 
 [GPT](#gpt-openai) · [Claude](#claude-anthropic) · [Gemini](#gemini-google) · [DeepSeek](#deepseek) · [Muse](#muse-meta)
 
@@ -21,53 +21,53 @@ Click a screenshot to enlarge it or a model name to view its HTML.
 <table>
   <tr>
     <td align="center" width="33%">
-      <a href="screenshots/gpt-6.3-astra.png"><img src="screenshots/gpt-6.3-astra.png" alt="GPT-6.3 Astra preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gpt-6.3-astra.html"><img src="screenshots/gpt-6.3-astra.png" alt="GPT-6.3 Astra preview"></a><br>
       <a href="gpt-6.3-astra.html">GPT-6.3 Astra</a> (2026-12-11)
     </td>
     <td align="center" width="33%">
-      <a href="screenshots/gpt-6.2-astra.png"><img src="screenshots/gpt-6.2-astra.png" alt="GPT-6.2 Astra preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gpt-6.2-astra.html"><img src="screenshots/gpt-6.2-astra.png" alt="GPT-6.2 Astra preview"></a><br>
       <a href="gpt-6.2-astra.html">GPT-6.2 Astra</a> (2026-11-17)
     </td>
     <td align="center" width="33%">
-      <a href="screenshots/gpt-6.2-sol.png"><img src="screenshots/gpt-6.2-sol.png" alt="GPT-6.2 Sol preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gpt-6.2-sol.html"><img src="screenshots/gpt-6.2-sol.png" alt="GPT-6.2 Sol preview"></a><br>
       <a href="gpt-6.2-sol.html">GPT-6.2 Sol</a> (2026-11-17)
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <a href="screenshots/gpt-6.1-sol.png"><img src="screenshots/gpt-6.1-sol.png" alt="GPT-6.1 Sol preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gpt-6.1-sol.html"><img src="screenshots/gpt-6.1-sol.png" alt="GPT-6.1 Sol preview"></a><br>
       <a href="gpt-6.1-sol.html">GPT-6.1 Sol</a> (2026-09-29)
     </td>
     <td align="center" width="33%">
-      <a href="screenshots/gpt-6.1-terra.png"><img src="screenshots/gpt-6.1-terra.png" alt="GPT-6.1 Terra preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gpt-6.1-terra.html"><img src="screenshots/gpt-6.1-terra.png" alt="GPT-6.1 Terra preview"></a><br>
       <a href="gpt-6.1-terra.html">GPT-6.1 Terra</a> (2026-10-26)
     </td>
     <td align="center" width="33%">
-      <a href="screenshots/gpt-6-astra.png"><img src="screenshots/gpt-6-astra.png" alt="GPT-6 Astra preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gpt-6-astra.html"><img src="screenshots/gpt-6-astra.png" alt="GPT-6 Astra preview"></a><br>
       <a href="gpt-6-astra.html">GPT-6 Astra</a> (2026-09-03)
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <a href="screenshots/gpt-6-sol.png"><img src="screenshots/gpt-6-sol.png" alt="GPT-6 Sol preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gpt-6-sol.html"><img src="screenshots/gpt-6-sol.png" alt="GPT-6 Sol preview"></a><br>
       <a href="gpt-6-sol.html">GPT-6 Sol</a> (2026-09-22)
     </td>
     <td align="center" width="33%">
-      <a href="screenshots/gpt-6-luna.png"><img src="screenshots/gpt-6-luna.png" alt="GPT-6 Luna preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gpt-6-luna.html"><img src="screenshots/gpt-6-luna.png" alt="GPT-6 Luna preview"></a><br>
       <a href="gpt-6-luna.html">GPT-6 Luna</a> (2026-09-22)
     </td>
     <td align="center" width="33%">
-      <a href="screenshots/gpt-5.6-sol.png"><img src="screenshots/gpt-5.6-sol.png" alt="GPT-5.6 Sol preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gpt-5.6-sol.html"><img src="screenshots/gpt-5.6-sol.png" alt="GPT-5.6 Sol preview"></a><br>
       <a href="gpt-5.6-sol.html">GPT-5.6 Sol</a> (2026-07-09)
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <a href="screenshots/gpt-5.6-terra.png"><img src="screenshots/gpt-5.6-terra.png" alt="GPT-5.6 Terra preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gpt-5.6-terra.html"><img src="screenshots/gpt-5.6-terra.png" alt="GPT-5.6 Terra preview"></a><br>
       <a href="gpt-5.6-terra.html">GPT-5.6 Terra</a> (2026-07-09)
     </td>
     <td align="center" width="33%">
-      <a href="screenshots/gpt-5.6-luna.png"><img src="screenshots/gpt-5.6-luna.png" alt="GPT-5.6 Luna preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gpt-5.6-luna.html"><img src="screenshots/gpt-5.6-luna.png" alt="GPT-5.6 Luna preview"></a><br>
       <a href="gpt-5.6-luna.html">GPT-5.6 Luna</a> (2026-07-09)
     </td>
   </tr>
@@ -78,21 +78,21 @@ Click a screenshot to enlarge it or a model name to view its HTML.
 <table>
   <tr>
     <td align="center" width="33%">
-      <a href="screenshots/claude-opus-5.5.png"><img src="screenshots/claude-opus-5.5.png" alt="Claude Opus 5.5 preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/claude-opus-5.5.html"><img src="screenshots/claude-opus-5.5.png" alt="Claude Opus 5.5 preview"></a><br>
       <a href="claude-opus-5.5.html">Claude Opus 5.5</a> (2026-09-22)
     </td>
     <td align="center" width="33%">
-      <a href="screenshots/claude-sonnet-5.5.png"><img src="screenshots/claude-sonnet-5.5.png" alt="Claude Sonnet 5.5 preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/claude-sonnet-5.5.html"><img src="screenshots/claude-sonnet-5.5.png" alt="Claude Sonnet 5.5 preview"></a><br>
       <a href="claude-sonnet-5.5.html">Claude Sonnet 5.5</a> (2026-09-28)
     </td>
     <td align="center" width="33%">
-      <a href="screenshots/claude-haiku-5.5.png"><img src="screenshots/claude-haiku-5.5.png" alt="Claude Haiku 5.5 preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/claude-haiku-5.5.html"><img src="screenshots/claude-haiku-5.5.png" alt="Claude Haiku 5.5 preview"></a><br>
       <a href="claude-haiku-5.5.html">Claude Haiku 5.5</a> (2026-10-07)
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <a href="screenshots/claude-sonnet-5.png"><img src="screenshots/claude-sonnet-5.png" alt="Claude Sonnet 5 preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/claude-sonnet-5.html"><img src="screenshots/claude-sonnet-5.png" alt="Claude Sonnet 5 preview"></a><br>
       <a href="claude-sonnet-5.html">Claude Sonnet 5</a> (2026-06-30)
     </td>
   </tr>
@@ -103,15 +103,15 @@ Click a screenshot to enlarge it or a model name to view its HTML.
 <table>
   <tr>
     <td align="center" width="33%">
-      <a href="screenshots/gemini-4-helium.png"><img src="screenshots/gemini-4-helium.png" alt="Gemini Helium preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gemini-4-helium.html"><img src="screenshots/gemini-4-helium.png" alt="Gemini Helium preview"></a><br>
       <a href="gemini-4-helium.html">Gemini Helium</a> (2026-12-18)
     </td>
     <td align="center" width="33%">
-      <a href="screenshots/gemini-4-neon.png"><img src="screenshots/gemini-4-neon.png" alt="Gemini 4 Neon preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gemini-4-neon.html"><img src="screenshots/gemini-4-neon.png" alt="Gemini 4 Neon preview"></a><br>
       <a href="gemini-4-neon.html">Gemini 4 Neon</a> (2026-11-18)
     </td>
     <td align="center" width="33%">
-      <a href="screenshots/gemini-4-hydrogen.png"><img src="screenshots/gemini-4-hydrogen.png" alt="Gemini 4 Hydrogen preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/gemini-4-hydrogen.html"><img src="screenshots/gemini-4-hydrogen.png" alt="Gemini 4 Hydrogen preview"></a><br>
       <a href="gemini-4-hydrogen.html">Gemini 4 Hydrogen</a> (2026-11-12)
     </td>
   </tr>
@@ -122,11 +122,11 @@ Click a screenshot to enlarge it or a model name to view its HTML.
 <table>
   <tr>
     <td align="center">
-      <a href="screenshots/deepseek-v4.1-flash-1017-search-off.png"><img width="280" src="screenshots/deepseek-v4.1-flash-1017-search-off.png" alt="DeepSeek V4.1 Flash 1017 (search off) preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/deepseek-v4.1-flash-1017-search-off.html"><img width="280" src="screenshots/deepseek-v4.1-flash-1017-search-off.png" alt="DeepSeek V4.1 Flash 1017 (search off) preview"></a><br>
       <a href="deepseek-v4.1-flash-1017-search-off.html">DeepSeek V4.1 Flash · search off</a> (2026-10-17)
     </td>
     <td align="center">
-      <a href="screenshots/deepseek-v4.1-flash-1017-search-on.png"><img width="280" src="screenshots/deepseek-v4.1-flash-1017-search-on.png" alt="DeepSeek V4.1 Flash 1017 (search on) preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/deepseek-v4.1-flash-1017-search-on.html"><img width="280" src="screenshots/deepseek-v4.1-flash-1017-search-on.png" alt="DeepSeek V4.1 Flash 1017 (search on) preview"></a><br>
       <a href="deepseek-v4.1-flash-1017-search-on.html">DeepSeek V4.1 Flash · search on</a> (2026-10-17)
     </td>
   </tr>
@@ -137,7 +137,7 @@ Click a screenshot to enlarge it or a model name to view its HTML.
 <table>
   <tr>
     <td align="center">
-      <a href="screenshots/muse-spark-1.3.png"><img width="280" src="screenshots/muse-spark-1.3.png" alt="Muse Spark 1.3 preview"></a><br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/muse-spark-1.3.html"><img width="280" src="screenshots/muse-spark-1.3.png" alt="Muse Spark 1.3 preview"></a><br>
       <a href="muse-spark-1.3.html">Muse Spark 1.3</a> (2026-09-02)
     </td>
   </tr>
