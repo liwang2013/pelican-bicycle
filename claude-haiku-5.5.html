@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedal Pelican</title>
+<meta name="claude:search" content="Interactive animated scene of a cheerful pelican pedaling a bicycle along a sunny seaside path. Hold to pedal faster, tap the pelican to honk. Colorful flat illustration with spinning wheels, drifting clouds, rolling hills and trees.">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; }
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #b5ecff;
+  color: #1d3b4f;
+  font-family: "Trebuchet MS", "Avenir Next", Verdana, system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.wrap { width: 100%; max-width: 880px; }
+h1 { margin: 0 0 2px; font-size: clamp(24px, 4.5vw, 36px); letter-spacing: -0.01em; }
+.sub { margin: 0 0 14px; opacity: .85; line-height: 1.45; }
+#stage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(29, 59, 79, .28);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  outline: none;
+}
+#stage:focus-visible { outline: 4px solid #ff5d8f; outline-offset: 4px; }
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+.pill {
+  background: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  box-shadow: 0 4px 0 rgba(29, 59, 79, .18);
+}
+.btn { cursor: pointer; }
+.btn:hover { background: #ffe08a; }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(29, 59, 79, .18); }
+.btn:focus-visible { outline: 3px solid #ff5d8f; outline-offset: 3px; }
+#rays { transform-origin: 668px 92px; animation: spin 26s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#pouch { transform-box: fill-box; transform-origin: 50% 0; transition: transform .15s ease; }
+#stage.honking #pouch { transform: scale(1.25, 1.3); }
+@media (prefers-reduced-motion: reduce) { #rays { animation: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Pedal Pelican</h1>
+  <p class="sub">Hold the scene (or press Space) to pedal faster. Tap the pelican or press H for a honk.</p>
+
+  <svg id="stage" viewBox="0 0 800 500" role="img" aria-label="A pelican pedaling a bicycle along a sunny seaside path" tabindex="0">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3fc1f2"/>
+        <stop offset="0.6" stop-color="#a9e9ff"/>
+        <stop offset="1" stop-color="#fff0c4"/>
+      </linearGradient>
+      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f8d08f"/>
+        <stop offset="1" stop-color="#eaa65a"/>
+      </linearGradient>
+    </defs>
+
+    <rect width="800" height="500" fill="url(#sky)"/>
+
+    <g id="sun">
+      <circle cx="668" cy="92" r="38" fill="#ffd23f"/>
+      <g id="rays" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"></g>
+    </g>
+
+    <g id="bunting"></g>
+    <g id="clouds" class="layer"></g>
+    <g id="far" class="layer"></g>
+    <g id="near" class="layer"></g>
+    <g id="flowers" class="layer"></g>
+
+    <rect y="402" width="800" height="98" fill="url(#road)"/>
+    <rect y="400" width="800" height="5" fill="#e39a45"/>
+    <g id="dashes" class="layer"></g>
+
+    <g id="rig">
+      <g id="wheels"></g>
+
+      <!-- far leg and pedal, behind the bike frame -->
+      <g id="farLeg" fill="none" stroke="#e08a00" stroke-width="10" stroke-linecap="round">
+        <path id="fThigh"/>
+        <path id="fShin"/>
+      </g>
+      <ellipse id="fFoot" rx="12" ry="5" fill="#e08a00"/>
+      <rect id="fPedal" width="14" height="5" rx="2" fill="#1d3b4f"/>
+
+      <!-- frame -->
+      <path fill="none" stroke="#1d3b4f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"
+            d="M262 342 L330 342 M262 342 L298 222 M330 342 L298 222 M298 222 L448 226 M330 342 L448 226 M448 226 L482 342 M448 226 L458 204 M458 204 Q472 188 486 200"/>
+      <rect x="284" y="208" width="34" height="9" rx="4.5" fill="#1d3b4f"/>
+
+      <!-- chainring and chain -->
+      <circle cx="330" cy="342" r="20" fill="none" stroke="#ffb703" stroke-width="4"/>
+      <g id="ring" transform="translate(330 342)">
+        <path d="M0 0 V-14 M0 0 L12 7 M0 0 L-12 7" stroke="#ffb703" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <path d="M330 322 L262 330 M330 362 L262 354" stroke="#1d3b4f" stroke-width="2.5"/>
+
+      <!-- pelican: tail, body, neck -->
+      <path d="M300 206 L256 188 L266 214 Z" fill="#dfeef3"/>
+      <path d="M300 212 Q334 190 368 160" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round"/>
+      <ellipse cx="330" cy="200" rx="46" ry="26" transform="rotate(-34 330 200)" fill="#fff"/>
+      <path d="M292 226 Q332 214 360 180" fill="none" stroke="#f0e4c8" stroke-width="6" stroke-linecap="round"/>
+      <path d="M368 160 Q392 134 402 112" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+
+      <!-- head and bill (tap to honk) -->
+      <g id="head" style="cursor:pointer">
+        <path d="M388 88 Q378 70 392 60 Q396 76 406 80 Z" fill="#ffd166"/>
+        <circle cx="408" cy="102" r="24" fill="#fff"/>
+        <circle cx="414" cy="114" r="5" fill="#ffb3c6" opacity=".8"/>
+        <circle cx="418" cy="96" r="5.5" fill="#1d3b4f"/>
+        <circle cx="419.8" cy="94.2" r="1.7" fill="#fff"/>
+        <path d="M426 96 Q462 100 496 118 Q460 116 428 112 Z" fill="#ffc53d" stroke="#e08a00" stroke-width="1.5" stroke-linejoin="round"/>
+        <path id="pouch" d="M428 110 Q460 118 474 132 Q462 152 440 144 Q424 132 428 110 Z" fill="#ff9f1c"/>
+      </g>
+
+      <!-- near leg and pedal, in front -->
+      <g id="nearLeg" fill="none" stroke="#ffb703" stroke-width="11" stroke-linecap="round">
+        <path id="nThigh"/>
+        <path id="nShin"/>
+      </g>
+      <ellipse id="nFoot" rx="13" ry="5.5" fill="#ffb703"/>
+      <rect id="nPedal" width="14" height="5" rx="2" fill="#1d3b4f"/>
+      <path id="crankA" fill="none" stroke="#1d3b4f" stroke-width="5" stroke-linecap="round"/>
+      <path id="crankB" fill="none" stroke="#1d3b4f" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- wings reaching for the handlebar -->
+      <path id="wingOuter" fill="none" stroke="#e6d3a3" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="wingInner" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <text id="honkText" x="502" y="80" font-size="34" font-weight="900" fill="#ff5d8f" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke" opacity="0" transform="rotate(-8 502 80)">HONK!</text>
+  </svg>
+
+  <div class="hud">
+    <span class="pill" id="speed">0 km/h</span>
+    <button class="pill btn" id="honkBtn" type="button">Honk</button>
+    <span class="pill" id="honkCount">Honks: 0</span>
+  </div>
+</main>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const el = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  const W = 800;
+  const wrap = (x, m) => ((x % m) + m) % m;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Tuning
+  const MAX_SPEED = 420;
+  const IDLE_SPEED = reduceMotion ? 0 : 55;
+  const WHEEL_R = 60;
+  const GEAR = 2.2;          // wheel turns per crank turn
+  const CRANK_R = 22;
+  const BB = { x: 330, y: 342 };
+  const HIP = { x: 300, y: 218 };
+  const SHOULDER = { x: 368, y: 160 };
+  const GRIP = { x: 484, y: 198 };
+  const THIGH = 74, SHIN = 74, UPPER = 62, FORE = 66;
+
+  const state = { v: IDLE_SPEED, dist: 0, holding: false, honkT: 0, honks: 0 };
+  const stage = $('stage');
+  const rig = $('rig');
+  const speedEl = $('speed');
+  let shownKmh = -1;
+
+  // Sun rays
+  const rays = $('rays');
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6;
+    el('line', {
+      x1: 668 + Math.cos(a) * 50, y1: 92 + Math.sin(a) * 50,
+      x2: 668 + Math.cos(a) * 68, y2: 92 + Math.sin(a) * 68
+    }, rays);
+  }
+
+  // Bunting strung across the top
+  const rope = x => 26 + 44 * Math.sin(Math.PI * (x % 400) / 400);
+  const bunt = $('bunting');
+  const ropePts = [];
+  for (let x = 0; x <= W; x += 10) ropePts.push(`${x},${rope(x).toFixed(1)}`);
+  el('polyline', { points: ropePts.join(' '), fill: 'none', stroke: '#1d3b4f', 'stroke-width': 2 }, bunt);
+  const flagCols = ['#ff5d8f', '#ffd23f', '#2ec4b6', '#9b5de5'];
+  for (let x = 24, i = 0; x < W; x += 52, i++) {
+    const y = rope(x);
+    el('polygon', { points: `${x - 13},${y} ${x + 13},${y} ${x},${y + 24}`, fill: flagCols[i % 4] }, bunt);
+  }
+
+  // Scrolling layers: each tile is 800 wide and drawn twice so the loop is seamless
+  const tiled = (parent, build) => [0, W].forEach(x => build(el('g', { transform: `translate(${x} 0)` }, parent)));
+
+  const CLOUDS = [[70, 70, 1], [260, 46, 1.2], [470, 92, 0.9], [640, 60, 1.1]];
+  tiled($('clouds'), g => CLOUDS.forEach(([x, y, s]) => {
+    const c = el('g', { transform: `translate(${x} ${y}) scale(${s})`, fill: '#fff', opacity: 0.95 }, g);
+    el('circle', { cx: 0, cy: 0, r: 18 }, c);
+    el('circle', { cx: 22, cy: -8, r: 24 }, c);
+    el('circle', { cx: 48, cy: 0, r: 18 }, c);
+    el('rect', { x: -18, y: 0, width: 66, height: 18, rx: 9 }, c);
+  }));
+
+  tiled($('far'), g => {
+    el('path', { d: 'M0 300 Q100 214 200 290 T400 300 T600 288 T800 300 V402 H0 Z', fill: '#8fdcb0' }, g);
+  });
+
+  tiled($('near'), g => {
+    el('path', { d: 'M0 332 Q150 282 300 326 T600 320 T800 332 V402 H0 Z', fill: '#9be27f' }, g);
+    [[90, 332, 1], [330, 326, 1.2], [560, 330, 0.9], [720, 334, 1.1]].forEach(([x, y, s]) => {
+      const t = el('g', { transform: `translate(${x} ${y}) scale(${s})` }, g);
+      el('rect', { x: -4, y: -42, width: 8, height: 44, rx: 3, fill: '#9a6b3f' }, t);
+      el('circle', { cx: 0, cy: -60, r: 26, fill: '#2fa86a' }, t);
+      el('circle', { cx: -15, cy: -46, r: 17, fill: '#2fa86a' }, t);
+      el('circle', { cx: 15, cy: -46, r: 17, fill: '#2fa86a' }, t);
+    });
+  });
+
+  const FLOWER = ['#ff5d8f', '#ffd23f', '#ffffff', '#9b5de5'];
+  tiled($('flowers'), g => {
+    for (let i = 0; i < 18; i++) {
+      const x = (i * 47 + 13) % W;
+      const y = 374 + (i * 29) % 20;
+      el('circle', { cx: x, cy: y, r: 4, fill: FLOWER[i % FLOWER.length] }, g);
+      el('circle', { cx: x, cy: y, r: 1.5, fill: '#ffd23f' }, g);
+    }
+  });
+
+  tiled($('dashes'), g => {
+    for (let k = 0; k < 5; k++) {
+      el('rect', { x: 20 + k * 160, y: 430, width: 70, height: 7, rx: 3.5, fill: '#e39a45' }, g);
+      el('rect', { x: 100 + k * 160, y: 462, width: 40, height: 6, rx: 3, fill: '#e39a45' }, g);
+    }
+  });
+
+  // Wheels: outer group positions the hub, inner group spins
+  function wheelAt(x) {
+    const outer = el('g', { transform: `translate(${x} 342)` }, $('wheels'));
+    const spin = el('g', {}, outer);
+    el('circle', { r: 60, fill: 'none', stroke: '#1d3b4f', 'stroke-width': 8 }, spin);
+    el('circle', { r: 55, fill: 'none', stroke: '#ff7aa2', 'stroke-width': 3 }, spin);
+    el('path', {
+      d: 'M0 0 H55 M0 0 H-55 M0 0 V55 M0 0 V-55 M0 0 L39 39 M0 0 L-39 -39 M0 0 L-39 39 M0 0 L39 -39',
+      fill: 'none', stroke: '#1d3b4f', 'stroke-opacity': 0.45, 'stroke-width': 1.4
+    }, spin);
+    el('circle', { cx: 0, cy: -55, r: 5, fill: '#ff5d8f' }, spin);
+    el('circle', { r: 6, fill: '#ffd23f' }, spin);
+    return spin;
+  }
+  const rearSpin = wheelAt(262);
+  const frontSpin = wheelAt(482);
+
+  // Two-bone inverse kinematics. `pick` chooses which side the joint bends toward.
+  function ik(a, b, l1, l2, pick) {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const raw = Math.hypot(dx, dy) || 1e-6;
+    const ux = dx / raw, uy = dy / raw;
+    const d = Math.min(Math.max(raw, Math.abs(l1 - l2) + 0.5), l1 + l2 - 0.5);
+    const along = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, l1 * l1 - along * along));
+    const p = pick({ x: -uy, y: ux }, { x: uy, y: -ux });
+    return { x: a.x + ux * along + p.x * h, y: a.y + uy * along + p.y * h };
+  }
+
+  // Wing reaches the handlebar with the elbow bent downward (set once; the grip doesn't move)
+  const elbow = ik(SHOULDER, GRIP, UPPER, FORE, (a, b) => (a.y > b.y ? a : b));
+  const wingD = `M${SHOULDER.x} ${SHOULDER.y} L${elbow.x.toFixed(1)} ${elbow.y.toFixed(1)} L${GRIP.x} ${GRIP.y}`;
+  $('wingOuter').setAttribute('d', wingD);
+  $('wingInner').setAttribute('d', wingD);
+
+  function setLeg(prefix, pedal) {
+    const ankle = { x: pedal.x, y: pedal.y - 10 };
+    const knee = ik(HIP, ankle, THIGH, SHIN, (a, b) => (a.x > b.x ? a : b)); // knees point forward
+    const kx = knee.x.toFixed(1), ky = knee.y.toFixed(1);
+    $(prefix + 'Thigh').setAttribute('d', `M${HIP.x} ${HIP.y} L${kx} ${ky}`);
+    $(prefix + 'Shin').setAttribute('d', `M${kx} ${ky} L${ankle.x.toFixed(1)} ${ankle.y.toFixed(1)}`);
+  }
+
+  function setPedal(rectId, footId, p) {
+    const r = $(rectId);
+    r.setAttribute('x', (p.x - 7).toFixed(1));
+    r.setAttribute('y', (p.y - 2.5).toFixed(1));
+    const f = $(footId);
+    f.setAttribute('cx', (p.x + 4).toFixed(1));
+    f.setAttribute('cy', (p.y - 6).toFixed(1));
+  }
+
+  // Honk
+  function honk() {
+    state.honkT = 0.7;
+    state.honks += 1;
+    $('honkCount').textContent = `Honks: ${state.honks}`;
+  }
+  $('head').addEventListener('pointerdown', e => { e.stopPropagation(); honk(); });
+  $('honkBtn').addEventListener('click', honk);
+
+  // Pedal control: hold the scene to accelerate, release to coast back to a gentle roll
+  stage.addEventListener('pointerdown', e => {
+    state.holding = true;
+    stage.setPointerCapture(e.pointerId);
+  });
+  const release = () => { state.holding = false; };
+  stage.addEventListener('pointerup', release);
+  stage.addEventListener('pointercancel', release);
+  stage.addEventListener('lostpointercapture', release);
+
+  addEventListener('keydown', e => {
+    if ((e.code === 'Space' && e.target.tagName !== 'BUTTON') || e.code === 'ArrowRight') {
+      e.preventDefault();
+      state.holding = true;
+    }
+    if (e.code === 'KeyH') honk();
+  });
+  addEventListener('keyup', e => {
+    if (e.code === 'Space' || e.code === 'ArrowRight') state.holding = false;
+  });
+
+  // Animation loop
+  let last = performance.now();
+  let time = 0;
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    time += dt;
+
+    // Speed eases toward the target
+    const target = state.holding ? MAX_SPEED : IDLE_SPEED;
+    const step = (state.holding ? 260 : 110) * dt;
+    const diff = target - state.v;
+    state.v += Math.sign(diff) * Math.min(Math.abs(diff), step);
+    state.dist += state.v * dt;
+
+    // Drivetrain: wheel turns follow distance, crank follows the wheel through the gear ratio
+    const wheelAng = state.dist / WHEEL_R;
+    const crankAng = wheelAng / GEAR;
+    const toDeg = r => (r * 180 / Math.PI).toFixed(2);
+    rearSpin.setAttribute('transform', `rotate(${toDeg(wheelAng)})`);
+    frontSpin.setAttribute('transform', `rotate(${toDeg(wheelAng)})`);
+    $('ring').setAttribute('transform', `translate(${BB.x} ${BB.y}) rotate(${toDeg(crankAng)})`);
+
+    // Pedals sit on opposite sides of the crank
+    const pA = { x: BB.x + CRANK_R * Math.cos(crankAng), y: BB.y + CRANK_R * Math.sin(crankAng) };
+    const pB = { x: BB.x - CRANK_R * Math.cos(crankAng), y: BB.y - CRANK_R * Math.sin(crankAng) };
+    $('crankA').setAttribute('d', `M${BB.x} ${BB.y} L${pA.x.toFixed(1)} ${pA.y.toFixed(1)}`);
+    $('crankB').setAttribute('d', `M${BB.x} ${BB.y} L${pB.x.toFixed(1)} ${pB.y.toFixed(1)}`);
+    setPedal('nPedal', 'nFoot', pA);
+    setPedal('fPedal', 'fFoot', pB);
+    setLeg('n', pA);
+    setLeg('f', pB);
+
+    // Gentle bounce with each pedal stroke
+    const bob = -Math.abs(Math.sin(crankAng * 2)) * 1.6;
+    rig.setAttribute('transform', `translate(0 ${bob.toFixed(2)})`);
+
+    // Parallax: far hills slowest, road and flowers fastest
+    const setLayer = (id, off) => $(id).setAttribute('transform', `translate(${(-wrap(off, W)).toFixed(2)} 0)`);
+    setLayer('clouds', state.dist * 0.05 + time * 6);
+    setLayer('far', state.dist * 0.2);
+    setLayer('near', state.dist * 0.45);
+    setLayer('flowers', state.dist);
+    setLayer('dashes', state.dist);
+
+    // Honk feedback
+    if (state.honkT > 0) state.honkT -= dt;
+    const honking = state.honkT > 0;
+    stage.classList.toggle('honking', honking);
+    $('honkText').setAttribute('opacity', honking ? 1 : 0);
+
+    // Speedometer
+    const kmh = Math.round(state.v / MAX_SPEED * 32);
+    if (kmh !== shownKmh) {
+      shownKmh = kmh;
+      speedEl.textContent = `${kmh} km/h`;
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
