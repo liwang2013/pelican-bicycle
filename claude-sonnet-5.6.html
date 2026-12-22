@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelican on a Bicycle</title>
+<style>
+:root{--sky1:#5cc8f2;--sky2:#d8f6ff;--sea:#168fb5;--hill:#63c174;--road:#57606f;--sand:#ffd98a;--orb:#ffe14d;--ink:#173a4e}
+body.sunset{--sky1:#7a5bb5;--sky2:#ffb37a;--sea:#8a5f9e;--hill:#47806a;--road:#4d4660;--sand:#f2aa72;--orb:#ff7a45}
+body.night{--sky1:#0d1b46;--sky2:#35508c;--sea:#173864;--hill:#1f5650;--road:#2b3149;--sand:#8f86a0;--orb:#f4f1d0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:var(--ink);color:#fff;font-family:ui-rounded,"Nunito","Trebuchet MS",sans-serif}
+h1{margin:0;font-size:clamp(1.5rem,4vw,2.4rem);color:#ffd166}
+svg{width:100%;max-width:1000px;border-radius:24px;cursor:pointer;touch-action:manipulation}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:10px 18px;background:#ffd166;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #c9942b}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #c9942b}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+input{accent-color:#ff8c42;vertical-align:middle}
+p{margin:0;opacity:.8;text-align:center}
+.star{display:none}body.night .star{display:inline}
+</style>
+</head>
+<body>
+<h1>Percy the pedaling pelican</h1>
+<svg id="scene" viewBox="0 0 900 500" role="img" aria-label="A pelican riding a red bicycle along the seaside">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+<rect width="900" height="500" fill="url(#sky)"/>
+<g id="stars" class="star" fill="#fff"></g>
+<circle cx="760" cy="85" r="44" style="fill:var(--orb)"/>
+<g id="clouds"></g>
+<rect y="290" width="900" height="100" style="fill:var(--sea)"/>
+<g id="waves" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"></g>
+<g id="hills"></g>
+<rect y="385" width="900" height="115" style="fill:var(--sand)"/>
+<g id="props"></g>
+<rect y="418" width="900" height="56" style="fill:var(--road)"/>
+<g id="stripes" fill="#fff"></g>
+<ellipse id="shadow" cx="445" cy="434" rx="180" ry="9" opacity=".25"/>
+
+<g id="rider" stroke-linecap="round" stroke-linejoin="round">
+  <g id="farLeg"></g>
+  <g id="wheels"></g>
+  <path d="M330 360L430 365L400 282ZM400 282L522 280L430 365M516 260L530 295L560 360" fill="none" stroke="#ef3e4a" stroke-width="10"/>
+  <path d="M400 282L395 262M516 260L510 240Q530 225 552 242" fill="none" stroke="#263645" stroke-width="7"/>
+  <path d="M370 262Q395 253 425 263" stroke="#263645" stroke-width="12" fill="none"/>
+  <circle cx="430" cy="365" r="17" fill="#ffd166" stroke="#263645" stroke-width="4"/>
+  <g id="bird">
+    <path d="M335 205L270 185L300 215L265 225L340 245Z" fill="#dfe8ef" stroke="#263645" stroke-width="3"/>
+    <ellipse cx="395" cy="218" rx="82" ry="53" fill="#fff" stroke="#263645" stroke-width="3" transform="rotate(-12 395 218)"/>
+    <path d="M430 185C500 180 430 135 468 112L505 135C480 160 525 190 455 232Z" fill="#fff" stroke="#263645" stroke-width="3"/>
+    <path id="scarf" fill="#ff5d8f" stroke="#263645" stroke-width="2"/>
+    <path d="M444 179Q470 195 492 177" fill="none" stroke="#ff5d8f" stroke-width="14"/>
+    <g id="jaw"><path d="M502 130L628 157Q570 210 510 158Z" fill="#ffad33" stroke="#263645" stroke-width="3"/></g>
+    <path d="M498 107L630 150Q638 165 623 160L500 134Z" fill="#ffd23f" stroke="#263645" stroke-width="3"/>
+    <circle cx="488" cy="117" r="27" fill="#fff" stroke="#263645" stroke-width="3"/>
+    <g id="eye"><circle cx="495" cy="112" r="7" fill="#263645"/><circle cx="497" cy="109" r="2.5" fill="#fff"/></g>
+    <path d="M459 108Q462 70 498 74Q520 79 517 98Q490 90 459 108Z" fill="#2ec4b6" stroke="#263645" stroke-width="3"/>
+  </g>
+  <g id="nearLeg"></g>
+  <path id="wing" fill="#eef4f8" stroke="#263645" stroke-width="3"/>
+</g>
+<g id="fish" style="display:none"><path d="M-20 0Q0-18 22 0Q0 18-20 0L-34-12V12Z" fill="#54d6c9" stroke="#263645" stroke-width="3"/><circle cx="10" cy="-3" r="3"/></g>
+<text id="say" x="640" y="100" font-size="30" font-weight="800" fill="#fff" stroke="#263645" stroke-width="5" paint-order="stroke"></text>
+</svg>
+
+<div class="controls">
+  <label>Speed <input id="speed" type="range" min="40" max="600" value="200"></label>
+  <button id="pause">Pause</button>
+  <button id="bell">Ring bell</button>
+  <button id="feed">Toss a fish</button>
+  <button id="hop">Hop</button>
+  <button id="time">Change time of day</button>
+</div>
+<p>Fish eaten: <b id="count">0</b>. Click the scene or press Space to hop, B for bell, F for fish.</p>
+
+<script>
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+function add(parent,tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+
+// Scenery: each layer is drawn twice, 900px apart, so it loops seamlessly
+for(let i=0;i<60;i++)add($("stars"),"circle",{cx:(i*157)%900,cy:(i*71)%250,r:i%3?1.2:2.2});
+for(const off of[0,900]){
+  for(const[x,y,s]of[[90,90,1],[400,55,.7],[640,160,.85]])
+    add($("clouds"),"path",{d:"M0 30Q-5 0 30 5Q45-30 80-5Q125-15 120 20Q140 45 95 42H20Q-10 48 0 30Z",fill:"#fff",opacity:.9,transform:`translate(${x+off} ${y}) scale(${s})`});
+  for(let i=0;i<12;i++)add($("waves"),"path",{d:`M${off+i*83} ${308+(i*29)%55}q12-9 24 0t24 0`});
+  add($("hills"),"path",{d:`M${off} 390Q${off+130} 270 ${off+290} 390ZM${off+480} 390Q${off+600} 310 ${off+760} 390Z`,style:"fill:var(--hill)"});
+  add($("hills"),"path",{d:`M${off+125} 332L133 0`.replace("L133 0",`L${off+133} 260H${off+151}L${off+159} 332Z`),fill:"#fff"});
+  add($("hills"),"path",{d:`M${off+129} 298H${off+155}L${off+153} 280H${off+131}ZM${off+129} 260L${off+142} 242L${off+155} 260Z`,fill:"#ef3e4a"});
+  ["#ff5d8f","#2ec4b6","#ffd23f"].forEach((c,i)=>{const x=off+60+i*68;
+    add($("props"),"path",{d:`M${x} 415V365L${x+25} 342L${x+50} 365V415Z`,fill:c,stroke:"#fff","stroke-width":4});
+    add($("props"),"rect",{x:x+16,y:383,width:18,height:32,fill:"#fff"})});
+  const p=off+650;
+  add($("props"),"path",{d:`M${p} 415Q${p+25} 350 ${p+10} 285`,fill:"none",stroke:"#a9713f","stroke-width":13});
+  add($("props"),"path",{d:`M${p+10} 285q-60-25-80 25q40-25 80-25q-35-55-75-35q45 0 75 35q10-60 65-45q-45 10-65 45q50-30 80 15q-40-25-80-15z`,fill:"#2f9e58"});
+  for(let i=0;i<6;i++)add($("stripes"),"rect",{x:off+i*150,y:444,width:70,height:7,rx:3});
+}
+
+const wheels=[330,560].map(x=>{
+  const g=add($("wheels"),"g",{});
+  add(g,"circle",{r:68,fill:"none",stroke:"#263645","stroke-width":11});
+  add(g,"circle",{r:58,fill:"none",stroke:"#dfe8ef","stroke-width":4});
+  for(let i=0;i<10;i++){const a=i*Math.PI/5;add(g,"line",{x2:58*Math.cos(a),y2:58*Math.sin(a),stroke:i?"#dfe8ef":"#ffd166","stroke-width":i?2:6})}
+  add(g,"circle",{r:9,fill:"#ef3e4a"});
+  return{g,x};
+});
+
+function makeLeg(parent,color){return{
+  crank:add(parent,"path",{stroke:"#263645","stroke-width":7}),
+  leg:add(parent,"path",{fill:"none",stroke:color,"stroke-width":13}),
+  foot:add(parent,"path",{d:"M-12-6L24 3Q27 10 18 9L12 5L7 11L0 6L-10 8Z",fill:color,stroke:"#263645","stroke-width":2})
+}}
+const far=makeLeg($("farLeg"),"#d97a1e"), near=makeLeg($("nearLeg"),"#ff9f2e");
+
+// Two-bone inverse kinematics keeps each foot on its pedal
+function pose(o,a,bob){
+  const px=430+30*Math.cos(a), py=365+30*Math.sin(a), hx=400, hy=255+bob, L=76;
+  const dx=px-hx, dy=py-8-hy, d=Math.min(Math.hypot(dx,dy),L*2-.1);
+  const k=Math.atan2(dy,dx)-Math.acos(d/(2*L));
+  o.crank.setAttribute("d",`M430 365L${px} ${py}m-14 0h28`);
+  o.leg.setAttribute("d",`M${hx} ${hy}L${hx+L*Math.cos(k)} ${hy+L*Math.sin(k)}L${px} ${py-8}`);
+  o.foot.setAttribute("transform",`translate(${px} ${py-8})`);
+}
+
+let dist=0,last=0,t=0,hopT=9,squawk=0,sayT=0,fishT=-1,eaten=0,audio;
+let paused=matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("pause").textContent=paused?"Ride":"Pause";
+
+function say(msg){$("say").textContent=msg;sayT=1.2}
+function tone(freq,len,type="sine",delay=0){
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  const o=audio.createOscillator(),g=audio.createGain(),s=audio.currentTime+delay;
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(.12,s);g.gain.exponentialRampToValueAtTime(.001,s+len);
+  o.connect(g).connect(audio.destination);o.start(s);o.stop(s+len);
+}
+const actions={
+  pause(){paused=!paused;$("pause").textContent=paused?"Ride":"Pause"},
+  bell(){tone(1760,.5);tone(2200,.6,"sine",.14);say("Ring ring!")},
+  feed(){if(fishT<0){fishT=0;say("Fish!")}},
+  hop(){if(hopT>.7){hopT=0;tone(330,.15,"square");say("Wheee!")}},
+  time(){const c=document.body.classList;
+    if(c.contains("sunset"))c.replace("sunset","night");else if(c.contains("night"))c.remove("night");else c.add("sunset")}
+};
+for(const id in actions)$(id).onclick=actions[id];
+$("scene").onclick=actions.hop;
+addEventListener("keydown",e=>{
+  if(e.code==="Space"&&!e.target.matches("button")){e.preventDefault();actions.hop()}
+  if(e.code==="KeyB")actions.bell();
+  if(e.code==="KeyF")actions.feed();
+});
+
+function frame(now){
+  const dt=Math.min((now-last)/1000,.05);last=now;
+  const v=paused?0:+$("speed").value;
+  dist+=v*dt; if(!paused)t+=dt;
+  hopT+=dt; squawk-=dt;
+
+  for(const[id,k]of[["clouds",.08],["waves",.15],["hills",.25],["props",.65],["stripes",1]])
+    $(id).setAttribute("transform",`translate(${-((dist*k+(id==="clouds"?t*8:0))%900)} 0)`);
+
+  const wa=dist/68, ca=wa*.5, bob=Math.sin(ca*2)*3;
+  const lift=hopT<.7?Math.sin(hopT/.7*Math.PI)*75:0;
+  $("rider").setAttribute("transform",`translate(0 ${-lift})`);
+  $("shadow").setAttribute("rx",180-lift);
+  wheels.forEach(w=>w.g.setAttribute("transform",`translate(${w.x} 360) rotate(${wa*180/Math.PI})`));
+  pose(far,ca+Math.PI,bob); pose(near,ca,bob);
+  $("bird").setAttribute("transform",`translate(0 ${bob})`);
+  $("wing").setAttribute("d",`M430 ${190+bob}Q360 ${180+bob} 345 ${225+bob}Q405 ${265+bob} 470 ${237+bob}L540 242Q500 ${195+bob} 430 ${190+bob}Z`);
+  const f=Math.sin(t*9)*v/40, y=180+bob;
+  $("scarf").setAttribute("d",`M450 ${y}Q410 ${y-18+f} 365 ${y-12-f}L375 ${y}L360 ${y+10-f}Q410 ${y+2+f} 450 ${y+12}Z`);
+  $("eye").setAttribute("transform",t%3.5<.12?"translate(0 100.8) scale(1 .1)":"");
+
+  if(fishT>=0){
+    fishT+=dt;
+    const p=Math.min(fishT/.9,1), x=900-320*p, fy=300-145*p-160*Math.sin(p*Math.PI)-lift*p;
+    $("fish").style.display="";
+    $("fish").setAttribute("transform",`translate(${x} ${fy}) scale(-1 1) rotate(${-25+50*p})`);
+    if(p===1){fishT=-1;squawk=.4;$("fish").style.display="none";$("count").textContent=++eaten;say("Gulp!");tone(180,.25,"triangle")}
+  }
+  const open=fishT>0?18:squawk>0?10:0;
+  $("jaw").setAttribute("transform",`rotate(${open} 505 135)`);
+  sayT-=dt; if(sayT<=0)$("say").textContent="";
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(now=>{last=now;frame(now)});
+</script>
+</body>
+</html>

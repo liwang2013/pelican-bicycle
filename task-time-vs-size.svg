@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1090" height="748" viewBox="0 0 1090 748" role="img" aria-labelledby="title desc">
 <title id="title">Generation time vs. HTML size</title>
-<desc id="desc">Each point represents one of 23 animations. Time in minutes runs horizontally and file size in KB runs vertically. See the comparison table for exact times.</desc>
+<desc id="desc">Each point represents one of 24 animations. Time in minutes runs horizontally and file size in KB runs vertically. See the comparison table for exact times.</desc>
 <rect width="1090" height="748" rx="16" fill="#fff"/>
 <g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#42546b">
 <text x="70" y="40" text-anchor="start" font-size="19" font-weight="bold" fill="#1b3048">HTML size (KB)</text>
@@ -68,16 +68,16 @@
 <text x="510" y="430" text-anchor="start" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.2 Sol</text>
 <path d="M474.0 480.81 L510 458 H524" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
 <text x="531" y="464" text-anchor="start" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.1 Sol</text>
-<path d="M206.0 571.21 L209 580 H195" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="188" y="586" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.1 Terra</text>
+<path d="M206.0 571.21 L202 566 H195" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="188" y="572" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.1 Terra</text>
 <path d="M402.0 487.69 L304 480 H290" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
 <text x="283" y="486" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6 Astra + Sol</text>
-<path d="M242.0 553.9 L215 544 H201" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="194" y="550" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6 Luna</text>
+<path d="M242.0 553.9 L215 538 H201" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="194" y="544" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6 Luna</text>
 <path d="M395.33 462.63 L429 388 H443" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
 <text x="450" y="394" text-anchor="start" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-5.6 Sol</text>
-<path d="M246.0 584.66 L237 620 H223" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="216" y="626" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-5.6 Terra</text>
+<path d="M246.0 584.66 L250 618 H236" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="229" y="624" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-5.6 Terra</text>
 <path d="M335.33 528.65 L305 512 H291" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
 <text x="284" y="518" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-5.6 Luna</text>
 <path d="M407.33 393.02 L413 352 H427" stroke="#b52a6b" opacity=".68" stroke-width="1.5" fill="none"/>
@@ -95,6 +95,8 @@
 <path d="M307.33 343.63 L333 310 H347" stroke="#087e69" opacity=".68" stroke-width="1.5" fill="none"/>
 <text x="354" y="316" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 4 Argon</text>
 <text x="274" y="251" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 3.8 Flash</text>
+<path d="M135.33 584.2 L88 648 H102" stroke="#bb491c" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="109" y="654" text-anchor="start" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Sonnet 5.6</text>
 <text x="998" y="269" text-anchor="end" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Opus 5.5</text>
 <text x="547" y="517" text-anchor="start" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Sonnet 5.5</text>
 <path d="M403.33 539.22 L441 554 H455" stroke="#bb491c" opacity=".68" stroke-width="1.5" fill="none"/>
@@ -110,6 +112,7 @@
 <circle cx="395.33" cy="462.63" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-5.6 Sol · 4m 4s, 27.4 KB</title></circle>
 <circle cx="246.0" cy="584.66" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-5.6 Terra · 2m 12s, 11.1 KB</title></circle>
 <circle cx="335.33" cy="528.65" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-5.6 Luna · 3m 19s, 18.6 KB</title></circle>
+<circle cx="135.33" cy="584.2" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Sonnet 5.6 · 49s, 11.2 KB</title></circle>
 <circle cx="1015.33" cy="263.12" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Opus 5.5 · 11m 49s, 54.0 KB</title></circle>
 <circle cx="527.33" cy="507.81" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Sonnet 5.5 · 5m 43s, 21.4 KB</title></circle>
 <circle cx="403.33" cy="539.22" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Haiku 5.5 · 4m 10s, 17.2 KB</title></circle>
