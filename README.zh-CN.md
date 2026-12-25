@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-给不同的大语言模型同一条提示词，让它们做一段鹈鹕骑自行车的交互动画。这里收录了 OpenAI GPT、Anthropic Claude、Google Gemini、DeepSeek 和 Meta Muse Spark 生成的 24 个作品，用来对比各模型的前端代码生成能力。
+给不同的大语言模型同一条提示词，让它们做一段鹈鹕骑自行车的交互动画。这里收录了 OpenAI GPT、Anthropic Claude、Google Gemini、DeepSeek 和 Meta Muse Spark 生成的 25 个作品，用来对比各模型的前端代码生成能力。
 
 每个作品都把 HTML、CSS 和 JavaScript 写在同一个文件里。你可以比较生成用时和文件大小，也可以打开动画，看看不同模型如何用 SVG、HTML5 Canvas 或 CSS 表现骑行动作。车轮转起来时，鹈鹕的脚能一直踩在踏板上吗？
 
@@ -88,6 +88,10 @@
 <table>
   <tr>
     <td align="center" width="33%">
+      <a href="https://liwang2013.github.io/pelican-bicycle/claude-opus-5.6-max.html"><img src="screenshots/claude-opus-5.6-max.png" alt="Claude Opus 5.6 (max) 动画预览"></a><br>
+      <a href="claude-opus-5.6-max.html">Claude Opus 5.6 (max)</a> (2026-12-21)
+    </td>
+    <td align="center" width="33%">
       <a href="https://liwang2013.github.io/pelican-bicycle/claude-sonnet-5.6.html"><img src="screenshots/claude-sonnet-5.6.png" alt="Claude Sonnet 5.6 动画预览"></a><br>
       <a href="claude-sonnet-5.6.html">Claude Sonnet 5.6</a> (2026-12-21)
     </td>
@@ -95,12 +99,12 @@
       <a href="https://liwang2013.github.io/pelican-bicycle/claude-opus-5.5.html"><img src="screenshots/claude-opus-5.5.png" alt="Claude Opus 5.5 动画预览"></a><br>
       <a href="claude-opus-5.5.html">Claude Opus 5.5</a> (2026-09-22)
     </td>
+  </tr>
+  <tr>
     <td align="center" width="33%">
       <a href="https://liwang2013.github.io/pelican-bicycle/claude-sonnet-5.5.html"><img src="screenshots/claude-sonnet-5.5.png" alt="Claude Sonnet 5.5 动画预览"></a><br>
       <a href="claude-sonnet-5.5.html">Claude Sonnet 5.5</a> (2026-09-28)
     </td>
-  </tr>
-  <tr>
     <td align="center" width="33%">
       <a href="https://liwang2013.github.io/pelican-bicycle/claude-haiku-5.5.html"><img src="screenshots/claude-haiku-5.5.png" alt="Claude Haiku 5.5 动画预览"></a><br>
       <a href="claude-haiku-5.5.html">Claude Haiku 5.5</a> (2026-10-07)
@@ -171,9 +175,9 @@
 
 ## 生成用时与 HTML 文件大小
 
-![24 个作品的散点图。横轴表示生成用时（分钟），纵轴表示 HTML 文件大小（KB），颜色区分模型系列。](task-time-vs-size.zh-CN.svg)
+![25 个作品的散点图。横轴表示生成用时（分钟），在 12 到 45 分钟之间截断；纵轴表示 HTML 文件大小（KB），颜色区分模型系列。](task-time-vs-size.zh-CN.svg)
 
-GPT-6 Astra 和 GPT-6 Sol 的两个点几乎重合。它们的生成用时只差 2 秒，文件大小相差 338 字节。
+GPT-6 Astra 和 GPT-6 Sol 的两个点几乎重合。它们的生成用时只差 2 秒，文件大小相差 338 字节。横轴在 12 到 45 分钟之间截断，以便完整显示 Claude Opus 5.6 (max) 的离群点，同时避免压缩其余作品的间距。
 
 <a name="model-comparison"></a>
 
@@ -194,7 +198,8 @@ GPT-6 Astra 和 GPT-6 Sol 的两个点几乎重合。它们的生成用时只差
 | [GPT-5.6 Sol](gpt-5.6-sol.html) | [2026-07-09][api] | 4 分 4 秒 | 27.4 | SVG |
 | [GPT-5.6 Terra](gpt-5.6-terra.html) | [2026-07-09][api] | 2 分 12 秒 | 11.1 | HTML/CSS |
 | [GPT-5.6 Luna](gpt-5.6-luna.html) | [2026-07-09][api] | 3 分 19 秒 | 18.6 | SVG |
-| [Claude Sonnet 5.6](claude-sonnet-5.6.html) | [2026-12-21][sonnet56] | 49 秒 | 11.2 | SVG |
+| [Claude Opus 5.6 (max)](claude-opus-5.6-max.html) | [2026-12-21][claude56] | 45 分钟 | 98.7 | Canvas |
+| [Claude Sonnet 5.6](claude-sonnet-5.6.html) | [2026-12-21][claude56] | 49 秒 | 11.2 | SVG |
 | [Claude Opus 5.5](claude-opus-5.5.html) | [2026-09-22][opus55] | 11 分 49 秒 | 54.0 | SVG + Canvas |
 | [Claude Sonnet 5.5](claude-sonnet-5.5.html) | [2026-09-28][sonnet55] | 5 分 43 秒 | 21.4 | SVG |
 | [Claude Haiku 5.5](claude-haiku-5.5.html) | [2026-10-07][haiku55] | 4 分 10 秒 | 17.2 | SVG |
@@ -227,7 +232,7 @@ GPT-6 Astra 和 GPT-6 Sol 的两个点几乎重合。它们的生成用时只差
 [hydrogen]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-Hydrogen/
 [argon]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/
 [flash38]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/
-[sonnet56]: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+[claude56]: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
 [haiku55]: https://www.anthropic.com/claude-haiku-5-5
 [opus55]: https://www.anthropic.com/claude-opus-5-5
 [sonnet55]: https://www.anthropic.com/claude-sonnet-5-5

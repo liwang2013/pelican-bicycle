@@ -4,7 +4,7 @@
 
 This visual **LLM benchmark** compares front-end code generation across OpenAI GPT, Anthropic Claude, Google Gemini, DeepSeek, and Meta Muse Spark. Each model gets the same prompt to create an interactive HTML animation of a pelican riding a bicycle.
 
-Explore 24 single-file animations built with HTML, CSS, and JavaScript. Compare generation times and file sizes, then open the SVG, HTML5 Canvas, and CSS animations to see which ones keep the pelican’s feet on the pedals as the wheels spin.
+Explore 25 single-file animations built with HTML, CSS, and JavaScript. Compare generation times and file sizes, then open the SVG, HTML5 Canvas, and CSS animations to see which ones keep the pelican’s feet on the pedals as the wheels spin.
 
 [Time vs. size](#generation-time-vs-html-size) · [Compare models](#model-comparison) · [Run locally](#run-locally)
 
@@ -80,6 +80,10 @@ Click a screenshot to play the animation in your browser. On GitHub, click the m
 <table>
   <tr>
     <td align="center" width="33%">
+      <a href="https://liwang2013.github.io/pelican-bicycle/claude-opus-5.6-max.html"><img src="screenshots/claude-opus-5.6-max.png" alt="Claude Opus 5.6 (max) preview"></a><br>
+      <a href="claude-opus-5.6-max.html">Claude Opus 5.6 (max)</a> (2026-12-21)
+    </td>
+    <td align="center" width="33%">
       <a href="https://liwang2013.github.io/pelican-bicycle/claude-sonnet-5.6.html"><img src="screenshots/claude-sonnet-5.6.png" alt="Claude Sonnet 5.6 preview"></a><br>
       <a href="claude-sonnet-5.6.html">Claude Sonnet 5.6</a> (2026-12-21)
     </td>
@@ -87,12 +91,12 @@ Click a screenshot to play the animation in your browser. On GitHub, click the m
       <a href="https://liwang2013.github.io/pelican-bicycle/claude-opus-5.5.html"><img src="screenshots/claude-opus-5.5.png" alt="Claude Opus 5.5 preview"></a><br>
       <a href="claude-opus-5.5.html">Claude Opus 5.5</a> (2026-09-22)
     </td>
+  </tr>
+  <tr>
     <td align="center" width="33%">
       <a href="https://liwang2013.github.io/pelican-bicycle/claude-sonnet-5.5.html"><img src="screenshots/claude-sonnet-5.5.png" alt="Claude Sonnet 5.5 preview"></a><br>
       <a href="claude-sonnet-5.5.html">Claude Sonnet 5.5</a> (2026-09-28)
     </td>
-  </tr>
-  <tr>
     <td align="center" width="33%">
       <a href="https://liwang2013.github.io/pelican-bicycle/claude-haiku-5.5.html"><img src="screenshots/claude-haiku-5.5.png" alt="Claude Haiku 5.5 preview"></a><br>
       <a href="claude-haiku-5.5.html">Claude Haiku 5.5</a> (2026-10-07)
@@ -161,9 +165,9 @@ Click a screenshot to play the animation in your browser. On GitHub, click the m
 
 ## Generation time vs. HTML size
 
-![Scatter plot of generation time in minutes and HTML size in KB for all 24 runs, grouped by model family.](task-time-vs-size.svg)
+![Scatter plot of generation time in minutes and HTML size in KB for all 25 runs, grouped by model family, with a break in the horizontal axis between 12 and 45 minutes.](task-time-vs-size.svg)
 
-GPT-6 Astra and GPT-6 Sol nearly overlap. Their runs finished two seconds apart and produced files that differ by 338 bytes.
+GPT-6 Astra and GPT-6 Sol nearly overlap. Their runs finished two seconds apart and produced files that differ by 338 bytes. The horizontal axis breaks between 12 and 45 minutes so the Claude Opus 5.6 (max) outlier fits without compressing the other runs.
 
 ## Model comparison
 
@@ -182,7 +186,8 @@ Release dates link to official announcements. HTML size excludes screenshots (1 
 | [GPT-5.6 Sol](gpt-5.6-sol.html) | [2026-07-09][api] | 4m 4s | 27.4 | SVG |
 | [GPT-5.6 Terra](gpt-5.6-terra.html) | [2026-07-09][api] | 2m 12s | 11.1 | HTML/CSS |
 | [GPT-5.6 Luna](gpt-5.6-luna.html) | [2026-07-09][api] | 3m 19s | 18.6 | SVG |
-| [Claude Sonnet 5.6](claude-sonnet-5.6.html) | [2026-12-21][sonnet56] | 49s | 11.2 | SVG |
+| [Claude Opus 5.6 (max)](claude-opus-5.6-max.html) | [2026-12-21][claude56] | 45m | 98.7 | Canvas |
+| [Claude Sonnet 5.6](claude-sonnet-5.6.html) | [2026-12-21][claude56] | 49s | 11.2 | SVG |
 | [Claude Opus 5.5](claude-opus-5.5.html) | [2026-09-22][opus55] | 11m 49s | 54.0 | SVG + Canvas |
 | [Claude Sonnet 5.5](claude-sonnet-5.5.html) | [2026-09-28][sonnet55] | 5m 43s | 21.4 | SVG |
 | [Claude Haiku 5.5](claude-haiku-5.5.html) | [2026-10-07][haiku55] | 4m 10s | 17.2 | SVG |
@@ -217,7 +222,7 @@ The gallery shows the animations in Chrome at 960 × 860, about two seconds afte
 [hydrogen]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-Hydrogen/
 [argon]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/
 [flash38]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/
-[sonnet56]: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+[claude56]: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
 [haiku55]: https://www.anthropic.com/claude-haiku-5-5
 [opus55]: https://www.anthropic.com/claude-opus-5-5
 [sonnet55]: https://www.anthropic.com/claude-sonnet-5-5

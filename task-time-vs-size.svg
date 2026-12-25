@@ -1,129 +1,154 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="748" viewBox="0 0 1090 748" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="898" viewBox="0 0 1200 898" role="img" aria-labelledby="title desc">
 <title id="title">Generation time vs. HTML size</title>
-<desc id="desc">Each point represents one of 24 animations. Time in minutes runs horizontally and file size in KB runs vertically. See the comparison table for exact times.</desc>
-<rect width="1090" height="748" rx="16" fill="#fff"/>
+<desc id="desc">Each point represents one of 25 animations. Time in minutes runs horizontally with a break between 12 and 45 minutes, and file size in KB runs vertically. See the comparison table for exact times.</desc>
+<rect width="1200" height="898" rx="16" fill="#fff"/>
 <g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#42546b">
 <text x="70" y="40" text-anchor="start" font-size="19" font-weight="bold" fill="#1b3048">HTML size (KB)</text>
-<text x="550" y="730" text-anchor="middle" font-size="19" font-weight="bold" fill="#1b3048">Generation time (minutes)</text>
-<path d="M70 68 L70 668" stroke="#edf1f5" fill="none"/>
-<text x="70" y="695" text-anchor="middle" >0</text>
-<path d="M150 68 L150 668" stroke="#edf1f5" fill="none"/>
-<text x="150" y="695" text-anchor="middle" >1</text>
-<path d="M230 68 L230 668" stroke="#edf1f5" fill="none"/>
-<text x="230" y="695" text-anchor="middle" >2</text>
-<path d="M310 68 L310 668" stroke="#edf1f5" fill="none"/>
-<text x="310" y="695" text-anchor="middle" >3</text>
-<path d="M390 68 L390 668" stroke="#edf1f5" fill="none"/>
-<text x="390" y="695" text-anchor="middle" >4</text>
-<path d="M470 68 L470 668" stroke="#edf1f5" fill="none"/>
-<text x="470" y="695" text-anchor="middle" >5</text>
-<path d="M550 68 L550 668" stroke="#edf1f5" fill="none"/>
-<text x="550" y="695" text-anchor="middle" >6</text>
-<path d="M630 68 L630 668" stroke="#edf1f5" fill="none"/>
-<text x="630" y="695" text-anchor="middle" >7</text>
-<path d="M710 68 L710 668" stroke="#edf1f5" fill="none"/>
-<text x="710" y="695" text-anchor="middle" >8</text>
-<path d="M790 68 L790 668" stroke="#edf1f5" fill="none"/>
-<text x="790" y="695" text-anchor="middle" >9</text>
-<path d="M870 68 L870 668" stroke="#edf1f5" fill="none"/>
-<text x="870" y="695" text-anchor="middle" >10</text>
-<path d="M950 68 L950 668" stroke="#edf1f5" fill="none"/>
-<text x="950" y="695" text-anchor="middle" >11</text>
-<path d="M1030 68 L1030 668" stroke="#edf1f5" fill="none"/>
-<text x="1030" y="695" text-anchor="middle" >12</text>
-<path d="M70 668.0 L1030 668.0" stroke="#dce5ec" fill="none"/>
-<text x="55" y="674.0" text-anchor="end" >0</text>
-<path d="M70 593.0 L1030 593.0" stroke="#dce5ec" fill="none"/>
-<text x="55" y="599.0" text-anchor="end" >10</text>
-<path d="M70 518.0 L1030 518.0" stroke="#dce5ec" fill="none"/>
-<text x="55" y="524.0" text-anchor="end" >20</text>
-<path d="M70 443.0 L1030 443.0" stroke="#dce5ec" fill="none"/>
-<text x="55" y="449.0" text-anchor="end" >30</text>
-<path d="M70 368.0 L1030 368.0" stroke="#dce5ec" fill="none"/>
-<text x="55" y="374.0" text-anchor="end" >40</text>
-<path d="M70 293.0 L1030 293.0" stroke="#dce5ec" fill="none"/>
-<text x="55" y="299.0" text-anchor="end" >50</text>
-<path d="M70 218.0 L1030 218.0" stroke="#dce5ec" fill="none"/>
-<text x="55" y="224.0" text-anchor="end" >60</text>
-<path d="M70 143.0 L1030 143.0" stroke="#dce5ec" fill="none"/>
-<text x="55" y="149.0" text-anchor="end" >70</text>
+<text x="615" y="880" text-anchor="middle" font-size="19" font-weight="bold" fill="#1b3048">Generation time (minutes)</text>
+<path d="M70 68 L70 818" stroke="#edf1f5" fill="none"/>
+<text x="70" y="845" text-anchor="middle" >0</text>
+<path d="M150 68 L150 818" stroke="#edf1f5" fill="none"/>
+<text x="150" y="845" text-anchor="middle" >1</text>
+<path d="M230 68 L230 818" stroke="#edf1f5" fill="none"/>
+<text x="230" y="845" text-anchor="middle" >2</text>
+<path d="M310 68 L310 818" stroke="#edf1f5" fill="none"/>
+<text x="310" y="845" text-anchor="middle" >3</text>
+<path d="M390 68 L390 818" stroke="#edf1f5" fill="none"/>
+<text x="390" y="845" text-anchor="middle" >4</text>
+<path d="M470 68 L470 818" stroke="#edf1f5" fill="none"/>
+<text x="470" y="845" text-anchor="middle" >5</text>
+<path d="M550 68 L550 818" stroke="#edf1f5" fill="none"/>
+<text x="550" y="845" text-anchor="middle" >6</text>
+<path d="M630 68 L630 818" stroke="#edf1f5" fill="none"/>
+<text x="630" y="845" text-anchor="middle" >7</text>
+<path d="M710 68 L710 818" stroke="#edf1f5" fill="none"/>
+<text x="710" y="845" text-anchor="middle" >8</text>
+<path d="M790 68 L790 818" stroke="#edf1f5" fill="none"/>
+<text x="790" y="845" text-anchor="middle" >9</text>
+<path d="M870 68 L870 818" stroke="#edf1f5" fill="none"/>
+<text x="870" y="845" text-anchor="middle" >10</text>
+<path d="M950 68 L950 818" stroke="#edf1f5" fill="none"/>
+<text x="950" y="845" text-anchor="middle" >11</text>
+<path d="M1030 68 L1030 818" stroke="#edf1f5" fill="none"/>
+<text x="1030" y="845" text-anchor="middle" >12</text>
+<path d="M1125 68 L1125 818" stroke="#edf1f5" fill="none"/>
+<text x="1125" y="845" text-anchor="middle" >45</text>
 <path d="M70 68.0 L1030 68.0" stroke="#dce5ec" fill="none"/>
-<text x="55" y="74.0" text-anchor="end" >80</text>
-<path d="M70 68 L70 668" stroke="#90a3b5" fill="none"/>
-<path d="M70 668 L1030 668" stroke="#90a3b5" fill="none"/>
-<circle cx="464" cy="34" r="6" fill="#1262b3"/>
-<text x="478" y="40" text-anchor="start" >GPT</text>
-<circle cx="552" cy="34" r="6" fill="#bb491c"/>
-<text x="566" y="40" text-anchor="start" >Claude</text>
-<circle cx="670" cy="34" r="6" fill="#087e69"/>
-<text x="684" y="40" text-anchor="start" >Gemini</text>
-<circle cx="785" cy="34" r="6" fill="#7b42b4"/>
-<text x="799" y="40" text-anchor="start" >DeepSeek</text>
-<circle cx="929" cy="34" r="6" fill="#b52a6b"/>
-<text x="943" y="40" text-anchor="start" >Muse</text>
-<text x="678" y="467" text-anchor="start" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.3 Astra</text>
-<path d="M326.0 540.9 L360 626 H374" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="381" y="632" text-anchor="start" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.2 Astra</text>
-<path d="M452.67 486.45 L489 424 H503" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="510" y="430" text-anchor="start" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.2 Sol</text>
-<path d="M474.0 480.81 L510 458 H524" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="531" y="464" text-anchor="start" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.1 Sol</text>
-<path d="M206.0 571.21 L202 566 H195" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="188" y="572" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.1 Terra</text>
-<path d="M402.0 487.69 L304 480 H290" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="283" y="486" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6 Astra + Sol</text>
-<path d="M242.0 553.9 L215 538 H201" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="194" y="544" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6 Luna</text>
-<path d="M395.33 462.63 L429 388 H443" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="450" y="394" text-anchor="start" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-5.6 Sol</text>
-<path d="M246.0 584.66 L250 618 H236" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="229" y="624" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-5.6 Terra</text>
-<path d="M335.33 528.65 L305 512 H291" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="284" y="518" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-5.6 Luna</text>
-<path d="M407.33 393.02 L413 352 H427" stroke="#b52a6b" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="434" y="358" text-anchor="start" font-weight="bold" fill="#b52a6b" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Muse Spark 1.3</text>
-<path d="M335.33 439.41 L340 387 H326" stroke="#7b42b4" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="319" y="393" text-anchor="end" font-weight="bold" fill="#7b42b4" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">DeepSeek · search off</text>
-<path d="M283.33 434.92 L277 420 H263" stroke="#7b42b4" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="256" y="426" text-anchor="end" font-weight="bold" fill="#7b42b4" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">DeepSeek · search on</text>
-<path d="M396.67 556.36 L440 594 H454" stroke="#bb491c" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="461" y="600" text-anchor="start" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Sonnet 5</text>
-<path d="M204.67 103.54 L219 86 H205" stroke="#087e69" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="198" y="92" text-anchor="end" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini Helium</text>
-<text x="265" y="113" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 4 Hydrogen</text>
-<text x="277" y="211" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 4 Neon</text>
-<path d="M307.33 343.63 L333 310 H347" stroke="#087e69" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="354" y="316" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 4 Argon</text>
-<text x="274" y="251" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 3.8 Flash</text>
-<path d="M135.33 584.2 L88 648 H102" stroke="#bb491c" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="109" y="654" text-anchor="start" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Sonnet 5.6</text>
-<text x="998" y="269" text-anchor="end" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Opus 5.5</text>
-<text x="547" y="517" text-anchor="start" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Sonnet 5.5</text>
-<path d="M403.33 539.22 L441 554 H455" stroke="#bb491c" opacity=".68" stroke-width="1.5" fill="none"/>
-<text x="462" y="560" text-anchor="start" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Haiku 5.5</text>
-<circle cx="662.0" cy="456.49" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6.3 Astra · 7m 24s, 28.2 KB</title></circle>
-<circle cx="326.0" cy="540.9" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6.2 Astra · 3m 12s, 16.9 KB</title></circle>
-<circle cx="452.67" cy="486.45" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6.2 Sol · 4m 47s, 24.2 KB</title></circle>
-<circle cx="474.0" cy="480.81" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6.1 Sol · 5m 3s, 25.0 KB</title></circle>
-<circle cx="206.0" cy="571.21" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6.1 Terra · 1m 42s, 12.9 KB</title></circle>
-<circle cx="402.0" cy="487.69" r="4.3" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6 Astra · 4m 9s, 24.0 KB</title></circle>
-<circle cx="404.67" cy="490.23" r="4.3" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6 Sol · 4m 11s, 23.7 KB</title></circle>
-<circle cx="242.0" cy="553.9" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6 Luna · 2m 9s, 15.2 KB</title></circle>
-<circle cx="395.33" cy="462.63" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-5.6 Sol · 4m 4s, 27.4 KB</title></circle>
-<circle cx="246.0" cy="584.66" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-5.6 Terra · 2m 12s, 11.1 KB</title></circle>
-<circle cx="335.33" cy="528.65" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-5.6 Luna · 3m 19s, 18.6 KB</title></circle>
-<circle cx="135.33" cy="584.2" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Sonnet 5.6 · 49s, 11.2 KB</title></circle>
-<circle cx="1015.33" cy="263.12" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Opus 5.5 · 11m 49s, 54.0 KB</title></circle>
-<circle cx="527.33" cy="507.81" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Sonnet 5.5 · 5m 43s, 21.4 KB</title></circle>
-<circle cx="403.33" cy="539.22" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Haiku 5.5 · 4m 10s, 17.2 KB</title></circle>
-<circle cx="396.67" cy="556.36" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Sonnet 5 · 4m 5s, 14.9 KB</title></circle>
-<circle cx="204.67" cy="103.54" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini Helium · 1m 41s, 75.3 KB</title></circle>
-<circle cx="260.67" cy="204.64" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini 4 Neon · 2m 23s, 61.8 KB</title></circle>
-<circle cx="248.67" cy="106.97" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini 4 Hydrogen · 2m 14s, 74.8 KB</title></circle>
-<circle cx="307.33" cy="343.63" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini 4 Argon · 2m 58s, 43.2 KB</title></circle>
-<circle cx="258.00" cy="245.37" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini 3.8 Flash · 2m 21s, 56.4 KB</title></circle>
-<circle cx="335.33" cy="439.41" r="6.7" fill="#7b42b4" stroke="white" stroke-width="1.6"><title>DeepSeek V4.1 Flash 1017 (search off) · 3m 19s, 30.5 KB</title></circle>
-<circle cx="283.33" cy="434.92" r="6.7" fill="#7b42b4" stroke="white" stroke-width="1.6"><title>DeepSeek V4.1 Flash 1017 (search on) · 2m 40s, 31.1 KB</title></circle>
-<circle cx="407.33" cy="393.02" r="6.7" fill="#b52a6b" stroke="white" stroke-width="1.6"><title>Muse Spark 1.3 · 4m 13s, 36.7 KB</title></circle>
+<path d="M1090 68.0 L1160 68.0" stroke="#dce5ec" fill="none"/>
+<text x="55" y="74.0" text-anchor="end" >100</text>
+<path d="M70 143.0 L1030 143.0" stroke="#dce5ec" fill="none"/>
+<path d="M1090 143.0 L1160 143.0" stroke="#dce5ec" fill="none"/>
+<text x="55" y="149.0" text-anchor="end" >90</text>
+<path d="M70 818.0 L1030 818.0" stroke="#dce5ec" fill="none"/>
+<path d="M1090 818.0 L1160 818.0" stroke="#dce5ec" fill="none"/>
+<text x="55" y="824.0" text-anchor="end" >0</text>
+<path d="M70 743.0 L1030 743.0" stroke="#dce5ec" fill="none"/>
+<path d="M1090 743.0 L1160 743.0" stroke="#dce5ec" fill="none"/>
+<text x="55" y="749.0" text-anchor="end" >10</text>
+<path d="M70 668.0 L1030 668.0" stroke="#dce5ec" fill="none"/>
+<path d="M1090 668.0 L1160 668.0" stroke="#dce5ec" fill="none"/>
+<text x="55" y="674.0" text-anchor="end" >20</text>
+<path d="M70 593.0 L1030 593.0" stroke="#dce5ec" fill="none"/>
+<path d="M1090 593.0 L1160 593.0" stroke="#dce5ec" fill="none"/>
+<text x="55" y="599.0" text-anchor="end" >30</text>
+<path d="M70 518.0 L1030 518.0" stroke="#dce5ec" fill="none"/>
+<path d="M1090 518.0 L1160 518.0" stroke="#dce5ec" fill="none"/>
+<text x="55" y="524.0" text-anchor="end" >40</text>
+<path d="M70 443.0 L1030 443.0" stroke="#dce5ec" fill="none"/>
+<path d="M1090 443.0 L1160 443.0" stroke="#dce5ec" fill="none"/>
+<text x="55" y="449.0" text-anchor="end" >50</text>
+<path d="M70 368.0 L1030 368.0" stroke="#dce5ec" fill="none"/>
+<path d="M1090 368.0 L1160 368.0" stroke="#dce5ec" fill="none"/>
+<text x="55" y="374.0" text-anchor="end" >60</text>
+<path d="M70 293.0 L1030 293.0" stroke="#dce5ec" fill="none"/>
+<path d="M1090 293.0 L1160 293.0" stroke="#dce5ec" fill="none"/>
+<text x="55" y="299.0" text-anchor="end" >70</text>
+<path d="M70 218.0 L1030 218.0" stroke="#dce5ec" fill="none"/>
+<path d="M1090 218.0 L1160 218.0" stroke="#dce5ec" fill="none"/>
+<text x="55" y="224.0" text-anchor="end" >80</text>
+<path d="M70 68 L70 818" stroke="#90a3b5" fill="none"/>
+<rect x="1030" y="68" width="60" height="750" fill="#f7f9fb"/>
+<path d="M1030 68 L1030 818" stroke="#cfdbe6" stroke-dasharray="6 6" fill="none"/>
+<path d="M1090 68 L1090 818" stroke="#cfdbe6" stroke-dasharray="6 6" fill="none"/>
+<path d="M70 818 L1052 818" stroke="#90a3b5" fill="none"/>
+<path d="M1068 818 L1160 818" stroke="#90a3b5" fill="none"/>
+<path d="M1047 826 L1057 810" stroke="#90a3b5" stroke-width="1.8" fill="none"/>
+<path d="M1063 826 L1073 810" stroke="#90a3b5" stroke-width="1.8" fill="none"/>
+<circle cx="519" cy="34" r="6" fill="#1262b3"/>
+<text x="533" y="40" text-anchor="start" >GPT</text>
+<circle cx="607" cy="34" r="6" fill="#bb491c"/>
+<text x="621" y="40" text-anchor="start" >Claude</text>
+<circle cx="725" cy="34" r="6" fill="#087e69"/>
+<text x="739" y="40" text-anchor="start" >Gemini</text>
+<circle cx="840" cy="34" r="6" fill="#7b42b4"/>
+<text x="854" y="40" text-anchor="start" >DeepSeek</text>
+<circle cx="984" cy="34" r="6" fill="#b52a6b"/>
+<text x="998" y="40" text-anchor="start" >Muse</text>
+<text x="678" y="617" text-anchor="start" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.3 Astra</text>
+<path d="M326.0 690.9 L360 776.0 H374" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="381" y="782" text-anchor="start" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.2 Astra</text>
+<path d="M452.67 636.45 L489 574.0 H503" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="510" y="580" text-anchor="start" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.2 Sol</text>
+<path d="M474.0 630.81 L510 608.0 H524" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="531" y="614" text-anchor="start" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.1 Sol</text>
+<path d="M206.0 721.21 L202 716.0 H195" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="188" y="722" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6.1 Terra</text>
+<path d="M402.0 637.69 L304 630.0 H290" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="283" y="636" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6 Astra + Sol</text>
+<path d="M242.0 703.9 L215 688.0 H201" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="194" y="694" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-6 Luna</text>
+<path d="M395.33 612.63 L429 538.0 H443" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="450" y="544" text-anchor="start" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-5.6 Sol</text>
+<path d="M246.0 734.66 L250 768.0 H236" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="229" y="774" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-5.6 Terra</text>
+<path d="M335.33 678.65 L305 662.0 H291" stroke="#1262b3" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="284" y="668" text-anchor="end" font-weight="bold" fill="#1262b3" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GPT-5.6 Luna</text>
+<path d="M407.33 543.02 L413 502.0 H427" stroke="#b52a6b" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="434" y="508" text-anchor="start" font-weight="bold" fill="#b52a6b" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Muse Spark 1.3</text>
+<path d="M335.33 589.41 L340 537.0 H326" stroke="#7b42b4" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="319" y="543" text-anchor="end" font-weight="bold" fill="#7b42b4" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">DeepSeek · search off</text>
+<path d="M283.33 584.92 L277 570.0 H263" stroke="#7b42b4" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="256" y="576" text-anchor="end" font-weight="bold" fill="#7b42b4" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">DeepSeek · search on</text>
+<path d="M396.67 706.36 L440 744.0 H454" stroke="#bb491c" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="461" y="750" text-anchor="start" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Sonnet 5</text>
+<path d="M204.67 253.54 L219 236.0 H205" stroke="#087e69" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="198" y="242" text-anchor="end" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini Helium</text>
+<text x="265" y="263" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 4 Hydrogen</text>
+<text x="277" y="361" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 4 Neon</text>
+<path d="M307.33 493.63 L333 460.0 H347" stroke="#087e69" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="354" y="466" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 4 Argon</text>
+<text x="274" y="401" text-anchor="start" font-weight="bold" fill="#087e69" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemini 3.8 Flash</text>
+<path d="M135.33 734.2 L88 798.0 H102" stroke="#bb491c" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="109" y="804" text-anchor="start" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Sonnet 5.6</text>
+<text x="1108" y="84" text-anchor="end" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Opus 5.6 (max)</text>
+<text x="998" y="419" text-anchor="end" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Opus 5.5</text>
+<text x="547" y="667" text-anchor="start" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Sonnet 5.5</text>
+<path d="M403.33 689.22 L441 704.0 H455" stroke="#bb491c" opacity=".68" stroke-width="1.5" fill="none"/>
+<text x="462" y="710" text-anchor="start" font-weight="bold" fill="#bb491c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Claude Haiku 5.5</text>
+<circle cx="662.0" cy="606.49" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6.3 Astra · 7m 24s, 28.2 KB</title></circle>
+<circle cx="326.0" cy="690.9" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6.2 Astra · 3m 12s, 16.9 KB</title></circle>
+<circle cx="452.67" cy="636.45" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6.2 Sol · 4m 47s, 24.2 KB</title></circle>
+<circle cx="474.0" cy="630.81" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6.1 Sol · 5m 3s, 25.0 KB</title></circle>
+<circle cx="206.0" cy="721.21" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6.1 Terra · 1m 42s, 12.9 KB</title></circle>
+<circle cx="402.0" cy="637.69" r="4.3" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6 Astra · 4m 9s, 24.0 KB</title></circle>
+<circle cx="404.67" cy="640.23" r="4.3" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6 Sol · 4m 11s, 23.7 KB</title></circle>
+<circle cx="242.0" cy="703.9" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-6 Luna · 2m 9s, 15.2 KB</title></circle>
+<circle cx="395.33" cy="612.63" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-5.6 Sol · 4m 4s, 27.4 KB</title></circle>
+<circle cx="246.0" cy="734.66" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-5.6 Terra · 2m 12s, 11.1 KB</title></circle>
+<circle cx="335.33" cy="678.65" r="6.7" fill="#1262b3" stroke="white" stroke-width="1.6"><title>GPT-5.6 Luna · 3m 19s, 18.6 KB</title></circle>
+<circle cx="1125.0" cy="77.59" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Opus 5.6 (max) · 45m, 98.7 KB</title></circle>
+<circle cx="135.33" cy="734.2" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Sonnet 5.6 · 49s, 11.2 KB</title></circle>
+<circle cx="1015.33" cy="413.12" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Opus 5.5 · 11m 49s, 54.0 KB</title></circle>
+<circle cx="527.33" cy="657.81" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Sonnet 5.5 · 5m 43s, 21.4 KB</title></circle>
+<circle cx="403.33" cy="689.22" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Haiku 5.5 · 4m 10s, 17.2 KB</title></circle>
+<circle cx="396.67" cy="706.36" r="6.7" fill="#bb491c" stroke="white" stroke-width="1.6"><title>Claude Sonnet 5 · 4m 5s, 14.9 KB</title></circle>
+<circle cx="204.67" cy="253.54" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini Helium · 1m 41s, 75.3 KB</title></circle>
+<circle cx="260.67" cy="354.64" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini 4 Neon · 2m 23s, 61.8 KB</title></circle>
+<circle cx="248.67" cy="256.97" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini 4 Hydrogen · 2m 14s, 74.8 KB</title></circle>
+<circle cx="307.33" cy="493.63" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini 4 Argon · 2m 58s, 43.2 KB</title></circle>
+<circle cx="258.00" cy="395.37" r="6.7" fill="#087e69" stroke="white" stroke-width="1.6"><title>Gemini 3.8 Flash · 2m 21s, 56.4 KB</title></circle>
+<circle cx="335.33" cy="589.41" r="6.7" fill="#7b42b4" stroke="white" stroke-width="1.6"><title>DeepSeek V4.1 Flash 1017 (search off) · 3m 19s, 30.5 KB</title></circle>
+<circle cx="283.33" cy="584.92" r="6.7" fill="#7b42b4" stroke="white" stroke-width="1.6"><title>DeepSeek V4.1 Flash 1017 (search on) · 2m 40s, 31.1 KB</title></circle>
+<circle cx="407.33" cy="543.02" r="6.7" fill="#b52a6b" stroke="white" stroke-width="1.6"><title>Muse Spark 1.3 · 4m 13s, 36.7 KB</title></circle>
 </g>
 </svg>
