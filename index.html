@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One prompt, 26 pelicans · A visual LLM benchmark</title>
+<meta name="description" content="GPT, Claude, Gemini, DeepSeek, Muse and Grok each got the same prompt: animate a pelican riding a bicycle. Watch all 26 ride in your browser.">
+<meta name="theme-color" content="#7fd3f2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="One prompt, 26 pelicans">
+<meta property="og:description" content="The same prompt, 26 AI-made animations of a pelican riding a bicycle. Watch them ride, race them and compare them side by side.">
+<meta property="og:url" content="https://liwang2013.github.io/pelican-bicycle/">
+<meta property="og:image" content="https://liwang2013.github.io/pelican-bicycle/screenshots/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237fd3f2'/%3E%3Cpath d='M12 13h17c-1 8-9 11-15 7z' fill='%23ff8a3d' stroke='%2312304a' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='10' cy='12' r='7' fill='%23fffdf6' stroke='%2312304a' stroke-width='1.6'/%3E%3Ccircle cx='11' cy='11' r='1.7' fill='%2312304a'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#12304a; --soft:#4a6478; --sky:#7fd3f2; --foam:#e8f7fc; --paper:#fffdf6;
+  --beak:#ffb42e; --pouch:#ff8a3d; --red:#e5433a; --sea:#1287b0; --sand:#f8dfa8; --road:#51667a;
+  --round:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Yuanti SC",Nunito,"Trebuchet MS","PingFang SC","Microsoft YaHei",sans-serif;
+  --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--foam);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:inherit}
+img,svg{display:block}
+button,select{font:inherit;color:inherit}
+h1,h2{font-family:var(--round);font-weight:900;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,54px)}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.sub{color:var(--soft);max-width:58ch;margin-top:12px;font-size:17px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 20px;border:2.5px solid var(--ink);border-radius:99px;background:var(--paper);font:700 16px var(--round);text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+.btn.go{background:var(--beak)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .25s}
+nav.solid{background:rgba(232,247,252,.94);box-shadow:0 2px 0 rgba(18,48,74,.12)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:62px}
+nav .brand{margin-right:auto;font:900 18px var(--round);text-decoration:none;white-space:nowrap}
+nav .link{font-weight:600;font-size:15px;text-decoration:none}
+nav .link:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+#lang{border:2px solid var(--ink);border-radius:99px;background:var(--paper);padding:4px 14px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+
+/* hero */
+#hero{position:relative;height:max(660px,100svh);max-height:1000px;overflow:hidden;background:linear-gradient(#6fcaf0,#c9eefa 62%)}
+.layer{position:absolute;left:0;width:calc(100% + 1600px);background-repeat:repeat-x;background-position:0 100%;will-change:transform}
+.sun{position:absolute;right:7%;top:88px;width:clamp(76px,10vw,136px)}
+.sun .rays{transform-origin:60px 60px;animation:spin 50s linear infinite}
+.clouds{top:84px;height:190px;background-size:1000px 190px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 190'%3E%3Cg fill='%23fff'%3E%3Cpath d='M70 90a24 24 0 0 1 6-47 38 38 0 0 1 72-8 30 30 0 0 1 38 28 15 15 0 0 1-2 27z' opacity='.85'/%3E%3Cpath d='M560 160a20 20 0 0 1 4-39 32 32 0 0 1 60-7 26 26 0 0 1 33 24 12 12 0 0 1-2 22z' opacity='.75'/%3E%3Cpath d='M830 74a16 16 0 0 1 3-31 26 26 0 0 1 49-6 21 21 0 0 1 27 19 10 10 0 0 1-2 18z' opacity='.9'/%3E%3C/g%3E%3C/svg%3E")}
+.sea{position:absolute;inset:auto 0 0;height:300px;background:linear-gradient(#2aa5cd,#1287b0 60%);border-top:3px solid #0d7398}
+.isle{bottom:298px;height:130px;background-size:1600px 130px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 130'%3E%3Cpath d='M0 130q120-70 260-34t230 34zM940 130q90-46 190-40t190 40z' fill='%2378c29a'/%3E%3Cpath d='M120 130q100-34 220-14t160 14z' fill='%2357a982'/%3E%3Cg stroke='%2312304a' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M1112 92l7-58h22l7 58z' fill='%23fffdf6'/%3E%3Cpath d='M1115 72l2-16h26l2 16z' fill='%23e5433a'/%3E%3Cpath d='M1119 34h22V20h-22z' fill='%23ffd766'/%3E%3Cpath d='M1115 20h30L1130 6z' fill='%23e5433a'/%3E%3C/g%3E%3C/svg%3E")}
+.boats{bottom:206px;height:110px;background-size:1600px 110px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 110'%3E%3Cg stroke='%2312304a' stroke-width='3.5' stroke-linejoin='round'%3E%3Cpath d='M640 78V14l42 58z' fill='%23fffdf6'/%3E%3Cpath d='M632 74V28l-30 44z' fill='%23ffb42e'/%3E%3Cpath d='M596 80h94l-14 20h-66z' fill='%23e5433a'/%3E%3C/g%3E%3Cg stroke='%23bdeafa' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M80 40h46M210 82h30M400 24h34M470 92h60M800 40h40M900 86h54M1080 30h30M1240 74h60M1420 38h46M1500 96h28'/%3E%3C/g%3E%3C/svg%3E")}
+.beach{position:absolute;inset:auto 0 0;height:190px;background:var(--sand);border-top:7px solid #fff}
+.props{bottom:122px;height:210px;background-size:1600px 210px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 210'%3E%3Cg stroke='%2312304a' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M232 196c-4-50 2-96 20-134l12 5c-14 38-18 80-14 129z' fill='%23b9784a'/%3E%3Cpath d='M258 64c-34-26-66-20-84 8 30-10 56-8 84-8zM258 64c-18-34-48-46-76-34 30 4 52 14 76 34zM258 64c4-36 30-54 60-48-26 10-44 24-60 48zM258 64c30-20 64-10 78 20-26-14-50-20-78-20z' fill='%2345a86b'/%3E%3Cpath d='M842 196V92' fill='none'/%3E%3Cpath d='M768 118c6-44 40-66 74-66s68 22 74 66z' fill='%23fffdf6'/%3E%3Cpath d='M792 118c4-34 22-60 50-66 28 6 46 32 50 66z' fill='%23e5433a'/%3E%3Cpath d='M822 118c0-30 8-54 20-66 12 12 20 36 20 66z' fill='%23fffdf6'/%3E%3Cpath d='M900 196l30-34 44 8-26 26z' fill='%232bb3a3'/%3E%3Cpath d='M1290 196v-66h110v66z' fill='%23ffd766'/%3E%3Cpath d='M1306 150h78v24h-78z' fill='%23fffdf6'/%3E%3Cpath d='M1278 130l14-34h106l14 34z' fill='%232bb3a3'/%3E%3C/g%3E%3Cg fill='%23dcb878'%3E%3Cellipse cx='480' cy='190' rx='20' ry='4'/%3E%3Cellipse cx='1100' cy='180' rx='26' ry='4'/%3E%3C/g%3E%3C/svg%3E")}
+.road{position:absolute;inset:auto 0 0;height:118px;background:var(--road);border-top:5px solid var(--ink)}
+.dash{bottom:22px;height:9px;background-size:160px 9px;background-image:linear-gradient(90deg,#ffe9a8 84px,transparent 84px)}
+#hero .wrap{position:relative;z-index:3;padding-top:clamp(104px,15vh,150px);pointer-events:none}
+#hero .wrap>*{pointer-events:auto}
+h1{font-size:clamp(50px,7.4vw,108px);width:fit-content}
+h1 span{display:block}
+.lede{max-width:27em;margin:20px 0 26px;font-size:clamp(17px,1.5vw,20px);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+#bird{position:absolute;z-index:4;right:5%;bottom:34px;width:min(47vw,620px,72vh);border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bird svg{width:100%;height:auto;overflow:visible}
+#honk{position:absolute;right:2%;top:-14%;padding:6px 18px;border:3px solid var(--ink);border-radius:22px 22px 22px 4px;background:var(--paper);font:900 24px var(--round);opacity:0;transform:scale(.4) rotate(-6deg);transform-origin:0 100%;transition:.16s}
+#bird.hop #honk{opacity:1;transform:scale(1) rotate(-6deg)}
+.card-only nav,.card-only .cta,.card-only .lede{display:none}
+.card-only #hero{height:630px}
+.card-only #hero .wrap{width:calc(100% - 112px);padding-top:64px}
+
+/* prompt */
+section{padding:96px 0 0}
+#prompt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px 64px;align-items:center}
+blockquote{position:relative;padding:28px 32px;border:3px solid var(--ink);border-radius:28px 28px 28px 6px;background:var(--paper);font:600 clamp(18px,1.8vw,23px)/1.5 var(--round)}
+
+/* gallery */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 34px}
+.tabs button{border:2px solid var(--ink);border-radius:99px;background:transparent;padding:7px 16px;font-weight:600;font-size:15px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px 22px}
+.stamp{filter:drop-shadow(0 3px 5px rgba(18,48,74,.22));transition:transform .2s;min-width:0}
+.stamp[hidden]{display:none}
+.stamp:hover,.stamp:focus-within{transform:translateY(-5px) rotate(-.7deg)}
+.stamp>div{padding:16px;background:var(--paper);height:100%;
+  --r:5px;--g:15px;
+  mask:radial-gradient(circle var(--r) at 50% 0,#0000 98%,#000) 0 0/var(--g) 51% repeat-x,radial-gradient(circle var(--r) at 50% 100%,#0000 98%,#000) 0 100%/var(--g) 51% repeat-x}
+.view{position:relative;display:block;aspect-ratio:960/860;overflow:hidden;background:var(--sky)}
+.view img{width:100%;height:100%;object-fit:cover}
+.view iframe,.pane iframe{position:absolute;left:0;top:0;width:960px;height:860px;border:0;transform-origin:0 0;background:#fff}
+.view iframe{pointer-events:none}
+.meta{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-top:12px;align-items:start}
+.meta a.name{font:800 18px/1.25 var(--round);text-decoration:none}
+.meta a.name:hover{text-decoration:underline;text-underline-offset:3px}
+.meta .worth{font:900 22px/1.05 var(--round);color:var(--c);white-space:nowrap;text-align:right}
+.meta small{color:var(--soft);font-size:13.5px}
+.meta small:last-child{text-align:right}
+
+/* race */
+#race{margin-top:110px;padding:84px 0 90px;background:var(--sand);border-block:4px solid var(--ink)}
+#race .sub{color:#5b4d2c}
+.board{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:28px 0 20px}
+#clock{font:900 34px/1 var(--round);font-variant-numeric:tabular-nums;min-width:3.4em}
+#news{font-weight:600}
+.lanes{padding-top:8px;border:4px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--road)}
+.lane{display:grid;grid-template-columns:212px 1fr 104px;align-items:center;height:44px;color:#fff}
+.lane+.lane{border-top:2px dashed rgba(255,233,168,.42)}
+.lane b{padding-left:16px;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .track{position:relative;height:100%;border-right:10px solid;border-image:repeating-linear-gradient(#fff 0 7px,#12304a 7px 14px) 1}
+.lane .mini{position:absolute;left:0;bottom:2px;width:58px;height:51px;overflow:visible}
+.lane.riding .mini use{animation:bob .3s ease-in-out infinite alternate}
+.lane span{padding-right:16px;text-align:right;font-weight:700;font-size:14.5px;font-variant-numeric:tabular-nums}
+.lane.done span{color:#ffe08a}
+
+/* side by side */
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+.duel select{width:100%;margin-bottom:12px;padding:10px 14px;border:2.5px solid var(--ink);border-radius:14px;background:var(--paper);font-weight:700}
+.pane{position:relative;aspect-ratio:960/860;overflow:hidden;border:4px solid var(--ink);border-radius:20px;background:var(--sky)}
+.pane img{width:100%;height:100%;object-fit:cover}
+.mid{display:flex;justify-content:center;margin-top:24px}
+
+/* numbers */
+.chart{margin:28px 0;border-radius:18px;overflow:hidden}
+.chart img{width:100%;height:auto}
+.scroll{overflow-x:auto;background:#fff;border-radius:18px}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 18px;text-align:left;border-bottom:1px solid #dbe9ef}
+tr:last-child td{border-bottom:0}
+th{font-size:14px;color:var(--soft)}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+td i{display:inline-block;width:10px;height:10px;margin-right:10px;border-radius:50%;background:var(--c)}
+.note{margin-top:14px;color:var(--soft);font-size:14px;max-width:80ch}
+
+footer{margin-top:110px;padding:34px 0;background:var(--ink);color:#d4e6ef;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px}
+footer p{margin-right:auto}
+
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@media (max-width:860px){
+  nav .link{display:none}
+  section{padding-top:72px}
+  #hero{height:max(760px,100svh)}
+  #hero .wrap{padding-top:88px}
+  .lede{margin:14px 0 20px}
+  .sun{top:70px;right:5%;width:70px}
+  #bird{right:50%;transform:translateX(50%);width:min(82vw,360px)}
+  .sea{height:270px}.isle{bottom:268px}.boats{bottom:180px}
+  #prompt{grid-template-columns:1fr}
+  .duel{gap:10px}
+  .duel select{padding:8px;font-size:14px}
+  .lane{grid-template-columns:132px 1fr 74px}
+  .lane b{padding-left:10px;font-size:12.5px}
+  .lane span{padding-right:10px;font-size:12.5px}
+}
+@media (hover:none){.hov{display:none}}
+@media (prefers-reduced-motion:reduce){
+.hov{display:none}
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#hero" data-i="brand">Pelican on a bicycle</a>
+    <a class="link" href="#gallery" data-i="navGallery">Pelicans</a>
+    <a class="link" href="#race" data-i="navRace">Race</a>
+    <a class="link" href="#duel" data-i="navDuel">Side by side</a>
+    <a class="link" href="#numbers" data-i="navNumbers">Numbers</a>
+    <a class="link" href="https://github.com/liwang2013/pelican-bicycle">GitHub</a>
+    <button id="lang" type="button">中文</button>
+  </div>
+</nav>
+
+<header id="hero">
+  <svg class="sun" viewBox="0 0 120 120" aria-hidden="true">
+    <g class="rays" stroke="#ffd247" stroke-width="7" stroke-linecap="round"><path d="M60 5v11M60 104v11M5 60h11M104 60h11M21 21l8 8M91 91l8 8M21 99l8-8M91 29l8-8"/></g>
+    <circle cx="60" cy="60" r="33" fill="#ffe27a" stroke="#12304a" stroke-width="3.5"/>
+    <path d="M44 57q5-6 10 0M66 57q5-6 10 0M50 69q10 10 20 0" fill="none" stroke="#12304a" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>
+  <div class="layer clouds" data-k=".06" data-w="1000"></div>
+  <div class="layer isle" data-k=".1" data-w="1600"></div>
+  <div class="sea"></div>
+  <div class="layer boats" data-k=".22" data-w="1600"></div>
+  <div class="beach"></div>
+  <div class="layer props" data-k=".62" data-w="1600"></div>
+  <div class="road"></div>
+  <div class="layer dash" data-k="1" data-w="160"></div>
+
+  <div class="wrap">
+    <h1><span data-i="h1a">One prompt.</span><span data-i="h1b">26 pelicans.</span></h1>
+    <p class="lede" data-i="lede">We asked GPT, Claude, Gemini, DeepSeek, Muse and Grok to animate a pelican riding a bicycle. Every model got the same words. No two birds came out alike.</p>
+    <div class="cta">
+      <a class="btn go" href="#gallery" data-i="ctaRide">Meet the pelicans</a>
+      <a class="btn" href="#race" data-i="ctaRace">Start the race</a>
+    </div>
+  </div>
+
+  <button id="bird" type="button" aria-label="Honk at the pelican">
+    <span id="honk" data-i="honk">Honk!</span>
+    <svg viewBox="30 -16 400 352" aria-hidden="true">
+      <ellipse cx="212" cy="328" rx="176" ry="8" fill="#12304a" opacity=".28"/>
+      <!-- rider:start (scripts/banner.mjs reuses this drawing) -->
+      <g id="rider" stroke="#12304a" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none">
+          <path id="legFarO" stroke-width="15" d="M194 165L246 212L212 252"/>
+          <path id="legFar" stroke="#d9741f" stroke-width="8" d="M194 165L246 212L212 252"/>
+          <path id="crankFar" stroke-width="7" d="M200 272L212 252"/>
+        </g>
+        <path id="footFar" fill="#d9741f" stroke-width="4" d="M-11-8C-4-12 8-9 24 1L-11 1Z" transform="translate(212 252)"/>
+        <g id="wheelR" transform="translate(108 268)"><g class="w">
+          <circle r="54" fill="#fff" fill-opacity=".3" stroke-width="10"/><circle r="47" fill="none" stroke="#fffdf6" stroke-width="4"/>
+          <path d="M0-45V45M-45 0H45M-32-32L32 32M-32 32L32-32" stroke-width="2.4"/><circle r="7" fill="#ffb42e" stroke-width="4"/><circle cx="20" cy="-20" r="5" fill="#ffb42e" stroke-width="3"/>
+        </g></g>
+        <g id="wheelF" transform="translate(312 268)"><g class="w">
+          <circle r="54" fill="#fff" fill-opacity=".3" stroke-width="10"/><circle r="47" fill="none" stroke="#fffdf6" stroke-width="4"/>
+          <path d="M0-45V45M-45 0H45M-32-32L32 32M-32 32L32-32" stroke-width="2.4"/><circle r="7" fill="#ffb42e" stroke-width="4"/><circle cx="20" cy="-20" r="5" fill="#ffb42e" stroke-width="3"/>
+        </g></g>
+        <g fill="none">
+          <path id="frameO" stroke-width="16" d="M108 268L200 272L182 196L108 268M200 272L281 200L182 196M276 172L312 268"/>
+          <path stroke="var(--c,#e5433a)" stroke-width="9" d="M108 268L200 272L182 196L108 268M200 272L281 200L182 196M276 172L312 268"/>
+          <path stroke-width="8" d="M182 196L179 184M276 174L272 156H306"/>
+        </g>
+        <path fill="#7a4a2e" stroke-width="4" d="M150 176H206C212 176 212 186 204 186H168C156 188 148 184 150 176Z"/>
+        <path fill="#58c1e0" stroke-width="4" d="M330 160C326 142 332 126 342 118L334 104L350 109L364 101L358 118C364 132 360 148 354 160Z"/><circle cx="342" cy="138" r="2.4" fill="#12304a" stroke="none"/>
+        <path fill="#d99b54" stroke-width="4.5" d="M310 156H374L364 200H320Z"/><path fill="none" stroke-width="2.6" d="M315 171H370M318 186H367M332 158L335 198M352 158L350 198"/>
+        <circle cx="200" cy="272" r="15" fill="#ffb42e" stroke-width="4.5"/>
+        <g fill="none">
+          <path id="legNearO" stroke-width="16" d="M188 165L228 222L188 292"/>
+          <path id="legNear" stroke="#ff9a35" stroke-width="9" d="M188 165L228 222L188 292"/>
+          <path id="crankNear" stroke-width="7" d="M200 272L188 292"/>
+        </g>
+        <path id="footNear" fill="#ff9a35" stroke-width="4" d="M-11-8C-4-12 8-9 24 1L-11 1Z" transform="translate(188 292)"/>
+        <path fill="#dbe7ec" stroke-width="5" d="M112 118L64 98L80 116L56 122L80 132L68 146L118 144Z"/>
+        <path fill="#fffdf6" stroke-width="5" d="M92 114C118 96 148 86 184 86C214 86 227 72 226 48C226 22 244 8 264 8C286 8 299 22 299 38C299 56 285 65 270 65C260 67 256 77 259 92C266 138 238 178 184 178C140 178 112 150 92 114Z"/>
+        <path fill="#cfdfe7" stroke="none" d="M112 138C130 162 154 172 186 172C218 171 240 152 249 128C240 146 214 158 184 157C156 156 134 150 112 138Z"/>
+        <g id="scarf"><path fill="var(--c,#e5433a)" stroke-width="4.5" d="M226 62C204 52 188 70 160 56C166 72 158 80 150 84C176 94 198 80 222 80Z"/></g>
+        <path fill="var(--c,#e5433a)" stroke-width="4.5" d="M225 56C236 68 248 72 262 70L260 90C243 92 226 84 216 74Z"/>
+        <path fill="#ff8a3d" stroke-width="5" d="M288 50C326 54 372 60 404 68C384 106 332 122 303 98C290 87 284 66 288 50Z"/>
+        <path fill="none" stroke="#e86f22" stroke-width="3.5" d="M306 70C330 88 352 86 370 76"/>
+        <path fill="#ffb42e" stroke-width="5" d="M291 26C326 26 376 44 412 60C418 66 413 74 405 70C372 60 326 54 288 50C284 40 286 32 291 26Z"/>
+        <g id="eye"><circle cx="273" cy="36" r="6.5" fill="#12304a" stroke="none"/><circle cx="275.500" cy="33.500" r="2.200" fill="#fff" stroke="none"/></g>
+        <ellipse cx="262" cy="51" rx="7" ry="4.500" fill="#ffb3a1" stroke="none"/>
+        <path fill="var(--c,#e5433a)" stroke-width="4.500" d="M233 26C236-4 292-8 299 18L320 20C318 30 304 29 296 26C274 18 252 19 233 26Z"/><path fill="none" stroke="#fffdf6" stroke-width="5" d="M262 0C268 5 271 10 272 16"/>
+        <path fill="#eff5f6" stroke-width="5" d="M146 112C172 92 212 94 234 114C254 132 274 142 300 146C308 152 304 164 290 164C262 166 230 164 206 156C174 150 152 134 146 112Z"/>
+        <path fill="none" stroke-width="3.500" d="M172 130C188 142 204 146 220 148M192 122C206 132 220 137 234 139"/>
+      </g>
+      <!-- rider:end -->
+    </svg>
+  </button>
+</header>
+
+<main>
+  <section id="prompt" class="wrap">
+    <div>
+      <h2 data-i="pTitle">The whole brief</h2>
+      <p class="sub" data-i="pSub">Watch the feet. Drawing a bird is easy. Keeping it pedalling while the wheels turn is where models slip.</p>
+    </div>
+    <blockquote data-i="pText">Create a fun, interactive HTML animation of a pelican riding a bicycle. Add smooth cycling motion, spinning wheels, and a cheerful outdoor background. Make it colorful, playful, and visually appealing. Use pure HTML, CSS, and JavaScript in a single self-contained file.</blockquote>
+  </section>
+
+  <section id="gallery" class="wrap">
+    <h2 data-i="gTitle">Collect all 26</h2>
+    <p class="sub"><span data-i="gSub">Each stamp’s value is how long the model took. Open one to ride it full size.</span> <span class="hov" data-i="gHov">Hover to see it move.</span></p>
+    <div class="tabs" id="tabs" role="group" aria-label="Model family"></div>
+    <div class="sheet" id="sheet"></div>
+  </section>
+
+  <section id="race">
+    <div class="wrap">
+      <h2 data-i="rTitle">The generation race</h2>
+      <p class="sub" data-i="rSub">Every pelican rides for as long as its model took to write the page, with one minute squeezed into one second.</p>
+      <div class="board">
+        <button class="btn go" id="start" type="button">Start the race</button>
+        <span id="clock">0:00</span>
+        <span id="news" role="status"></span>
+      </div>
+      <div class="lanes" id="lanes"></div>
+    </div>
+  </section>
+
+  <section id="duel" class="wrap">
+    <h2 data-i="dTitle">Side by side</h2>
+    <p class="sub" data-i="dSub">Pick two pelicans and let them ride together. Both pages are live, so their buttons work.</p>
+    <div class="duel">
+      <div><select aria-label="Left pelican"></select><div class="pane"></div></div>
+      <div><select aria-label="Right pelican"></select><div class="pane"></div></div>
+    </div>
+    <div class="mid"><button class="btn go" id="both" type="button">Ride both</button></div>
+  </section>
+
+  <section id="numbers" class="wrap">
+    <h2 data-i="nTitle">Time against size</h2>
+    <p class="sub" data-i="nSub">More minutes did not always mean more code. The horizontal axis skips from 12 to 45 minutes to fit Claude Opus 5.6 (max).</p>
+    <div class="chart"><img id="chart" src="task-time-vs-size.svg" width="1200" height="898" loading="lazy" alt="Scatter plot of generation time and HTML size for all 26 runs. The table below lists the same values."></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th data-i="thModel">Model</th><th data-i="thDate">Release date</th><th class="n" data-i="thTime">Generation time</th><th class="n" data-i="thSize">HTML size (KB)</th><th data-i="thDraw">Renderer</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note" data-i="nNote">One run per model. Release dates link to official announcements. Grok Bot is an agent product, so its date is the 1.0 release. 1 KB = 1,000 bytes.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i="foot">Every animation is shown exactly as the model wrote it.</p>
+    <a href="https://github.com/liwang2013/pelican-bicycle" data-i="footSrc">Source on GitHub</a>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mini" viewBox="30 -16 400 352"></symbol></svg>
+
+<script>
+const G = 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/', A = 'https://www.anthropic.com/', O = 'https://openai.com/index/';
+const NOTES = 'https://help.openai.com/en/articles/9624314-model-release-notes', API = 'https://developers.openai.com/api/docs/changelog';
+const FAMILY = {
+  GPT:      { by:'OpenAI',    c:'#1262b3', lane:'#3b9bff' },
+  Claude:   { by:'Anthropic', c:'#bb491c', lane:'#f0703a' },
+  Gemini:   { by:'Google',    c:'#087e69', lane:'#27c4a5' },
+  DeepSeek: { by:'DeepSeek',  c:'#7b42b4', lane:'#a970e6' },
+  Muse:     { by:'Meta',      c:'#b52a6b', lane:'#ee5b9f' },
+  Grok:     { by:'xAI',       c:'#1f2933', lane:'#a9b7c4' },
+};
+// file, name, family, release date, announcement, seconds to generate, KB, renderer
+const MODELS = [
+  ['gpt-6.3-astra','GPT-6.3 Astra','GPT','2026-12-11',NOTES,444,'28.2','Canvas'],
+  ['gpt-6.2-astra','GPT-6.2 Astra','GPT','2026-11-17',NOTES,192,'16.9','Canvas'],
+  ['gpt-6.2-sol','GPT-6.2 Sol','GPT','2026-11-17',NOTES,287,'24.2','Canvas'],
+  ['gpt-6.1-sol','GPT-6.1 Sol','GPT','2026-09-29',O+'introducing-gpt-6-1-sol/',303,'25.0','SVG'],
+  ['gpt-6.1-terra','GPT-6.1 Terra','GPT','2026-10-26',NOTES,102,'12.9','SVG'],
+  ['gpt-6-astra','GPT-6 Astra','GPT','2026-09-03',O+'gpt-6-astra/',249,'24.0','SVG'],
+  ['gpt-6-sol','GPT-6 Sol','GPT','2026-09-22',O+'introducing-gpt-6-sol-and-luna/',251,'23.7','SVG'],
+  ['gpt-6-luna','GPT-6 Luna','GPT','2026-09-22',O+'introducing-gpt-6-sol-and-luna/',129,'15.2','SVG'],
+  ['gpt-5.6-sol','GPT-5.6 Sol','GPT','2026-07-09',API,244,'27.4','SVG'],
+  ['gpt-5.6-terra','GPT-5.6 Terra','GPT','2026-07-09',API,132,'11.1','HTML/CSS'],
+  ['gpt-5.6-luna','GPT-5.6 Luna','GPT','2026-07-09',API,199,'18.6','SVG'],
+  ['claude-opus-5.6-max','Claude Opus 5.6 (max)','Claude','2026-12-21',A+'claude-opus-5-6-and-sonnet-5-6',2700,'98.7','Canvas'],
+  ['claude-sonnet-5.6','Claude Sonnet 5.6','Claude','2026-12-21',A+'claude-opus-5-6-and-sonnet-5-6',49,'11.2','SVG'],
+  ['claude-opus-5.5','Claude Opus 5.5','Claude','2026-09-22',A+'claude-opus-5-5',709,'54.0','SVG + Canvas'],
+  ['claude-sonnet-5.5','Claude Sonnet 5.5','Claude','2026-09-28',A+'claude-sonnet-5-5',343,'21.4','SVG'],
+  ['claude-haiku-5.5','Claude Haiku 5.5','Claude','2026-10-07',A+'claude-haiku-5-5',250,'17.2','SVG'],
+  ['claude-sonnet-5','Claude Sonnet 5','Claude','2026-06-30',A+'news/claude-sonnet-5',245,'14.9','SVG'],
+  ['gemini-4-helium','Gemini Helium','Gemini','2026-12-18',G+'introducing-gemini-helium/',101,'75.3','SVG'],
+  ['gemini-4-neon','Gemini 4 Neon','Gemini','2026-11-18',G+'introducing-gemini-4-neon/',143,'61.8','Canvas'],
+  ['gemini-4-hydrogen','Gemini 4 Hydrogen','Gemini','2026-11-12',G+'introducing-gemini-4-Hydrogen/',134,'74.8','SVG'],
+  ['gemini-4-argon','Gemini 4 Argon','Gemini','2026-09-30',G+'gemini-4-argon/',178,'43.2','SVG'],
+  ['gemini-3.8-flash','Gemini 3.8 Flash','Gemini','2026-09-02',G+'3-8-flash-and-3-8-flash-cyber/',141,'56.4','SVG'],
+  ['deepseek-v4.1-flash-1017-search-off','DeepSeek V4.1 Flash (search off)','DeepSeek','2026-10-17','https://api-docs.deepseek.com/news/news261017/',199,'30.5','Canvas'],
+  ['deepseek-v4.1-flash-1017-search-on','DeepSeek V4.1 Flash (search on)','DeepSeek','2026-10-17','https://api-docs.deepseek.com/news/news261017/',160,'31.1','Canvas'],
+  ['muse-spark-1.3','Muse Spark 1.3','Muse','2026-09-02','https://research.meta.ai/blog/introducing-muse-spark-1-3',253,'36.7','SVG'],
+  ['grok-bot','Grok Bot','Grok','2026-11-11','https://grok.com/news/grok-bot-1-0',300,'57.2','Canvas'],
+].map(([id, name, fam, date, link, sec, kb, draw]) => ({ id, name, fam, date, link, sec, kb, draw }));
+
+const ZH = {
+  brand:'鹈鹕骑自行车', navGallery:'作品', navRace:'比赛', navDuel:'并排看', navNumbers:'数据',
+  h1a:'一句提示词，', h1b:'26 只鹈鹕。',
+  lede:'我们让 GPT、Claude、Gemini、DeepSeek、Muse 和 Grok 各做一段鹈鹕骑自行车的动画。提示词一字不差，骑出来的鹈鹕却没有两只相同。',
+  ctaRide:'看看这些鹈鹕', ctaRace:'开始比赛', honk:'嘎！',
+  pTitle:'题目就这么长', pSub:'留意它们的脚。画一只鸟不难，难的是车轮转起来以后，脚还踩在踏板上。这里显示的是译文，模型收到的是英文原文。',
+  pText:'请制作一段活泼有趣的交互式 HTML 动画，主角是一只骑自行车的鹈鹕。让骑行动作流畅自然，车轮随之转动，背景是一片明快的户外风景。画面要色彩丰富，充满童趣，吸引眼球。只使用原生 HTML、CSS 和 JavaScript，把所有内容放在一个可独立运行的文件里。',
+  gTitle:'集齐 26 张', gSub:'邮票的面额就是模型的生成用时，点开可以看完整页面。', gHov:'鼠标停在上面，它就会动起来。',
+  rTitle:'生成用时大赛', rSub:'模型写了多久，它的鹈鹕就骑多久。现实中的一分钟，在这里是一秒。',
+  dTitle:'并排看', dSub:'任选两只鹈鹕一起骑。两边都是真实页面，上面的按钮可以直接操作。',
+  nTitle:'用时与文件大小', nSub:'花的时间更长，代码不一定更多。横轴从 12 分钟直接跳到 45 分钟，这样才放得下 Claude Opus 5.6 (max)。',
+  thModel:'模型', thDate:'发布日期', thTime:'生成用时', thSize:'HTML 大小 (KB)', thDraw:'渲染方式',
+  nNote:'每个模型只运行一次。点击发布日期可查看官方公告。Grok Bot 是智能体产品，这里用的是 1.0 版的发布日期。1 KB = 1,000 字节。',
+  foot:'所有动画均为模型的原始输出，未作修改。', footSrc:'在 GitHub 查看源码',
+};
+
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const query = new URLSearchParams(location.search);
+if (query.has('card')) document.documentElement.classList.add('card-only');
+const EN = {};
+$$('[data-i]').forEach(el => EN[el.dataset.i] = el.textContent);
+let lang = 'en', family = '';
+const zh = () => lang === 'zh';
+const title = m => zh() ? m.name.replace('search off', '关闭搜索').replace('search on', '开启搜索') : m.name;
+const time = s => {
+  const m = Math.floor(s / 60), r = s % 60;
+  return zh() ? (m ? r ? `${m} 分 ${r} 秒` : `${m} 分钟` : `${r} 秒`) : [m && `${m}m`, r && `${r}s`].filter(Boolean).join(' ');
+};
+const shot = m => `<img src="screenshots/${m.id}.png" width="960" height="860" loading="lazy" alt="${title(m)}">`;
+
+/* a live copy of a page, scaled to fit its box */
+function ride(box, m, still) {
+  const f = document.createElement('iframe');
+  f.src = `${m.id}.html`; f.title = title(m);
+  if (still) f.tabIndex = -1;
+  f.style.transform = `scale(${box.clientWidth / 960})`;
+  box.append(f);
+  return f;
+}
+addEventListener('resize', () => $$('.view iframe,.pane iframe').forEach(f => f.style.transform = `scale(${f.parentElement.clientWidth / 960})`));
+
+/* gallery */
+function drawGallery() {
+  $('#tabs').innerHTML = ['', ...Object.keys(FAMILY)].map(f =>
+    `<button type="button" data-f="${f}" aria-pressed="${f === family}">${f || (zh() ? '全部' : 'All')} ${f ? MODELS.filter(m => m.fam === f).length : MODELS.length}</button>`).join('');
+  $('#sheet').innerHTML = MODELS.map((m, i) => `
+    <article class="stamp" data-n="${i}" style="--c:${FAMILY[m.fam].c}" ${family && family !== m.fam ? 'hidden' : ''}><div>
+      <a class="view" href="${m.id}.html" tabindex="-1" aria-hidden="true">${shot(m)}</a>
+      <div class="meta">
+        <a class="name" href="${m.id}.html">${title(m)}</a><span class="worth">${time(m.sec)}</span>
+        <small>${FAMILY[m.fam].by}, ${m.date}</small><small>${m.draw}, ${m.kb} KB</small>
+      </div>
+    </div></article>`).join('');
+}
+$('#tabs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  family = b.dataset.f;
+  $$('#tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $$('.stamp').forEach(s => s.hidden = family && MODELS[s.dataset.n].fam !== family);
+};
+if (!calm && matchMedia('(hover:hover)').matches) {
+  let timer, live;
+  const stop = () => { clearTimeout(timer); live?.remove(); live = null; };
+  $('#sheet').addEventListener('mouseover', e => {
+    const s = e.target.closest('.stamp');
+    if (!s || s.contains(e.relatedTarget)) return;
+    stop();
+    timer = setTimeout(() => {
+      live = ride($('.view', s), MODELS[s.dataset.n], true);
+      live.style.opacity = 0;
+      live.onload = e => { e.target.style.opacity = 1; };
+    }, 250);
+  });
+  $('#sheet').addEventListener('mouseout', e => { const s = e.target.closest('.stamp'); if (s && !s.contains(e.relatedTarget)) stop(); });
+}
+
+/* race: one minute of generation = one second of riding */
+let runs = [], raceFrame = 0, racing = false;
+$('#mini').append(...[...$('#rider').cloneNode(true).children].map(n => { n.removeAttribute('id'); $$('[id]', n).forEach(x => x.removeAttribute('id')); return n; }));
+Object.entries({ stroke:'#12304a', 'stroke-linecap':'round', 'stroke-linejoin':'round' }).forEach(a => $('#mini').setAttribute(...a));
+function drawLanes() {
+  resetRace();
+  $('#lanes').innerHTML = MODELS.map(m => `<div class="lane"><b>${title(m)}</b><div class="track"><svg class="mini" style="--c:${FAMILY[m.fam].lane}" aria-hidden="true"><use href="#mini"/></svg></div><span>${time(m.sec)}</span></div>`).join('');
+}
+function resetRace() {
+  cancelAnimationFrame(raceFrame); runs.forEach(r => r.cancel()); runs = []; racing = false;
+  $$('.lane').forEach(l => l.classList.remove('riding', 'done'));
+  $('#clock').textContent = '0:00'; $('#news').textContent = '';
+  $('#start').textContent = zh() ? '开始比赛' : 'Start the race';
+}
+$('#start').onclick = () => {
+  const again = racing; resetRace(); if (again) return;
+  racing = true;
+  $('#start').textContent = zh() ? '重新来过' : 'Reset';
+  const lanes = $$('.lane'), slowest = Math.max(...MODELS.map(m => m.sec)), begin = performance.now();
+  runs = MODELS.map((m, i) => {
+    lanes[i].classList.add('riding');
+    return $('.mini', lanes[i]).animate([{ left:'0' }, { left:'calc(100% - 58px)' }], { duration:m.sec * 1000 / 60, fill:'forwards' });
+  });
+  let said = -1;
+  (function tick() {
+    const now = Math.min((performance.now() - begin) / 1000 * 60, slowest);
+    $('#clock').textContent = `${Math.floor(now / 60)}:${String(Math.floor(now % 60)).padStart(2, '0')}`;
+    const home = MODELS.filter((m, i) => { const ok = now >= m.sec; if (ok) lanes[i].classList.replace('riding', 'done'); return ok; });
+    if (home.length !== said) {
+      said = home.length;
+      const last = home.length && home.reduce((a, b) => b.sec >= a.sec ? b : a), left = MODELS.length - said;
+      const lone = left === 1 && MODELS.find(m => m.sec > now);
+      $('#news').textContent = !said ? (zh() ? '出发！' : 'And they’re off!')
+        : !left ? (zh() ? `${title(last)} 终于到了！` : `${title(last)} finally rolls in!`)
+        : lone ? (zh() ? `${title(lone)} 还在路上……` : `${title(lone)} is still out there…`)
+        : (zh() ? `${title(last)} 到达终点，还剩 ${left} 只` : `${title(last)} is home, ${left} still riding`);
+    }
+    if (now < slowest) raceFrame = requestAnimationFrame(tick);
+  })();
+};
+
+/* side by side */
+const sels = $$('#duel select'), panes = $$('#duel .pane');
+let both = false;
+function drawDuel() {
+  sels.forEach((s, i) => {
+    const v = s.value || ['gpt-6.3-astra', 'claude-opus-5.6-max'][i];
+    s.innerHTML = MODELS.map(m => `<option value="${m.id}">${title(m)}</option>`).join('');
+    s.value = v; fill(i);
+  });
+  $('#both').textContent = both ? (zh() ? '停下' : 'Stop') : (zh() ? '一起骑' : 'Ride both');
+}
+function fill(i) {
+  const m = MODELS.find(x => x.id === sels[i].value);
+  panes[i].innerHTML = shot(m);
+  if (both) ride(panes[i], m);
+}
+sels.forEach((s, i) => s.onchange = () => fill(i));
+$('#both').onclick = () => { both = !both; drawDuel(); };
+
+/* language */
+function setLang(l) {
+  lang = l;
+  $$('[data-i]').forEach(el => el.textContent = (zh() ? ZH : EN)[el.dataset.i]);
+  document.documentElement.lang = zh() ? 'zh-CN' : 'en';
+  document.title = zh() ? '一句提示词，26 只鹈鹕 · 可视化大模型评测' : 'One prompt, 26 pelicans · A visual LLM benchmark';
+  $('#lang').textContent = zh() ? 'English' : '中文';
+  $('#bird').setAttribute('aria-label', zh() ? '逗一下鹈鹕' : 'Honk at the pelican');
+  $('#chart').src = zh() ? 'task-time-vs-size.zh-CN.svg' : 'task-time-vs-size.svg';
+  $('#chart').alt = zh() ? '26 个作品的生成用时与 HTML 大小散点图，具体数值见下表。' : 'Scatter plot of generation time and HTML size for all 26 runs. The table below lists the same values.';
+  $('#rows').innerHTML = MODELS.map(m => `<tr><td><i style="--c:${FAMILY[m.fam].c}"></i><a href="${m.id}.html">${title(m)}</a></td><td><a href="${m.link}">${m.date}</a></td><td class="n">${time(m.sec)}</td><td class="n">${m.kb}</td><td>${m.draw}</td></tr>`).join('');
+  drawGallery(); drawLanes(); drawDuel();
+}
+let saved; try { saved = localStorage.getItem('pelican-lang'); } catch {}
+setLang((query.get('lang') || saved || navigator.language).startsWith('zh') ? 'zh' : 'en');
+$('#lang').onclick = () => { setLang(zh() ? 'en' : 'zh'); try { localStorage.setItem('pelican-lang', lang); } catch {} };
+
+const onScroll = () => $('#nav').classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+/* the hero rider: feet are solved from the pedals, so they never slip */
+const BB = [200, 272], CRANK = 24, THIGH = 68, SHIN = 68;
+function leg(hx, hy, a) {
+  const px = BB[0] + Math.cos(a) * CRANK, py = BB[1] + Math.sin(a) * CRANK, ax = px - 3, ay = py - 7;
+  const dx = ax - hx, dy = ay - hy, d = Math.min(Math.hypot(dx, dy), THIGH + SHIN - .1);
+  const k = Math.atan2(dy, dx) - Math.acos((THIGH * THIGH + d * d - SHIN * SHIN) / (2 * THIGH * d));
+  const n = v => v.toFixed(1);
+  return { leg:`M${hx} ${hy}L${n(hx + Math.cos(k) * THIGH)} ${n(hy + Math.sin(k) * THIGH)}L${n(ax)} ${n(ay)}`, crank:`M${BB}L${n(px)} ${n(py)}`, foot:`translate(${n(px)} ${n(py)})` };
+}
+function pose(a) {
+  for (const [side, hip, turn] of [['Near', 188, 0], ['Far', 196, Math.PI]]) {
+    const p = leg(hip, 165, a + turn);
+    $(`#leg${side}`).setAttribute('d', p.leg); $(`#leg${side}O`).setAttribute('d', p.leg);
+    $(`#crank${side}`).setAttribute('d', p.crank); $(`#foot${side}`).setAttribute('transform', p.foot);
+  }
+}
+(() => {
+  const bird = $('#bird'), art = $('svg', bird), rider = $('#rider'), wheels = $$('#rider .w'), scarf = $('#scarf'), eye = $('#eye');
+  const layers = $$('.layer').map(el => ({ el, k:+el.dataset.k, w:+el.dataset.w }));
+  let speed = 1, boost = 0, dist = 0, hop = -1, visible = true, last = performance.now(), off;
+  pose(.9);
+  bird.onclick = () => { boost = 1.6; if (hop < 0) hop = 0; bird.classList.add('hop'); clearTimeout(off); off = setTimeout(() => bird.classList.remove('hop'), 900); };
+  if (calm) return;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe($('#hero'));
+  requestAnimationFrame(function tick(t) {
+    requestAnimationFrame(tick);
+    const dt = Math.min((t - last) / 1000, .05); last = t;
+    if (!visible) return;
+    boost = Math.max(0, boost - dt * .9); speed += (1 + boost - speed) * Math.min(1, dt * 5);
+    dist += speed * dt * 250;
+    const scale = art.clientWidth / 400, turn = dist / (59 * scale);
+    pose(turn / 2.2);
+    wheels.forEach(w => w.setAttribute('transform', `rotate(${turn * 57.2958 % 360})`));
+    if (hop >= 0) { hop += dt / .55; if (hop >= 1) hop = -1; }
+    const up = hop >= 0 ? Math.sin(hop * Math.PI) * 46 : 0;
+    rider.setAttribute('transform', `translate(0 ${-up}) rotate(${-up * .12} 108 322)`);
+    scarf.setAttribute('transform', `rotate(${Math.sin(t / 130) * 5 * speed} 226 70)`);
+    eye.setAttribute('transform', t % 3900 < 130 ? 'translate(0 32.4) scale(1 .1)' : '');
+    for (const l of layers) l.el.style.transform = `translateX(${-(dist * l.k % l.w)}px)`;
+  });
+})();
+</script>
+</body>
+</html>

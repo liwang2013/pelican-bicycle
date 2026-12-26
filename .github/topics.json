@@ -11,6 +11,8 @@
     "claude",
     "gemini",
     "deepseek",
-    "muse-spark"
+    "muse-spark",
+    "grok",
+    "xai"
   ]
 }
