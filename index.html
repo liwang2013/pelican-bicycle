@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One prompt, 26 pelicans · A visual LLM benchmark</title>
-<meta name="description" content="GPT, Claude, Gemini, DeepSeek, Muse and Grok each got the same prompt: animate a pelican riding a bicycle. Watch all 26 ride in your browser.">
+<title>One prompt, 27 pelicans · A visual LLM benchmark</title>
+<meta name="description" content="GPT, Claude, Gemini, DeepSeek, Muse and Grok each got the same prompt: animate a pelican riding a bicycle. Watch all 27 ride in your browser.">
 <meta name="theme-color" content="#7fd3f2">
 <meta property="og:type" content="website">
-<meta property="og:title" content="One prompt, 26 pelicans">
-<meta property="og:description" content="The same prompt, 26 AI-made animations of a pelican riding a bicycle. Watch them ride, race them and compare them side by side.">
+<meta property="og:title" content="One prompt, 27 pelicans">
+<meta property="og:description" content="The same prompt, 27 AI-made animations of a pelican riding a bicycle. Watch them ride, race them and compare them side by side.">
 <meta property="og:url" content="https://liwang2013.github.io/pelican-bicycle/">
 <meta property="og:image" content="https://liwang2013.github.io/pelican-bicycle/screenshots/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -194,7 +194,7 @@ footer p{margin-right:auto}
   <div class="layer dash" data-k="1" data-w="160"></div>
 
   <div class="wrap">
-    <h1><span data-i="h1a">One prompt.</span><span data-i="h1b">26 pelicans.</span></h1>
+    <h1><span data-i="h1a">One prompt.</span><span data-i="h1b">27 pelicans.</span></h1>
     <p class="lede" data-i="lede">We asked GPT, Claude, Gemini, DeepSeek, Muse and Grok to animate a pelican riding a bicycle. Every model got the same words. No two birds came out alike.</p>
     <div class="cta">
       <a class="btn go" href="#gallery" data-i="ctaRide">Meet the pelicans</a>
@@ -266,7 +266,7 @@ footer p{margin-right:auto}
   </section>
 
   <section id="gallery" class="wrap">
-    <h2 data-i="gTitle">Collect all 26</h2>
+    <h2 data-i="gTitle">Collect all 27</h2>
     <p class="sub"><span data-i="gSub">Each stamp’s value is how long the model took. Open one to ride it full size.</span> <span class="hov" data-i="gHov">Hover to see it move.</span></p>
     <div class="tabs" id="tabs" role="group" aria-label="Model family"></div>
     <div class="sheet" id="sheet"></div>
@@ -297,8 +297,8 @@ footer p{margin-right:auto}
 
   <section id="numbers" class="wrap">
     <h2 data-i="nTitle">Time against size</h2>
-    <p class="sub" data-i="nSub">More minutes did not always mean more code. The horizontal axis skips from 12 to 45 minutes to fit Claude Opus 5.6 (max).</p>
-    <div class="chart"><img id="chart" src="task-time-vs-size.svg" width="1200" height="898" loading="lazy" alt="Scatter plot of generation time and HTML size for all 26 runs. The table below lists the same values."></div>
+    <p class="sub" data-i="nSub">More minutes did not always mean more code. The horizontal axis skips from 12 to 25 minutes to fit DeepSeek V4.1 Flash 1214 (max) and Claude Opus 5.6 (max).</p>
+    <div class="chart"><img id="chart" src="task-time-vs-size.svg" width="1340" height="898" loading="lazy" alt="Scatter plot of generation time and HTML size for all 27 runs. The table below lists the same values."></div>
     <div class="scroll">
       <table>
         <thead><tr><th data-i="thModel">Model</th><th data-i="thDate">Release date</th><th class="n" data-i="thTime">Generation time</th><th class="n" data-i="thSize">HTML size (KB)</th><th data-i="thDraw">Renderer</th></tr></thead>
@@ -353,6 +353,7 @@ const MODELS = [
   ['gemini-4-hydrogen','Gemini 4 Hydrogen','Gemini','2026-11-12',G+'introducing-gemini-4-Hydrogen/',134,'74.8','SVG'],
   ['gemini-4-argon','Gemini 4 Argon','Gemini','2026-09-30',G+'gemini-4-argon/',178,'43.2','SVG'],
   ['gemini-3.8-flash','Gemini 3.8 Flash','Gemini','2026-09-02',G+'3-8-flash-and-3-8-flash-cyber/',141,'56.4','SVG'],
+  ['deepseek-v4.1-flash-1214-max','DeepSeek V4.1 Flash 1214 (max)','DeepSeek','2026-12-14','https://api-docs.deepseek.com/news/news261214/',1767,'83.1','SVG'],
   ['deepseek-v4.1-flash-1017-search-off','DeepSeek V4.1 Flash (search off)','DeepSeek','2026-10-17','https://api-docs.deepseek.com/news/news261017/',199,'30.5','Canvas'],
   ['deepseek-v4.1-flash-1017-search-on','DeepSeek V4.1 Flash (search on)','DeepSeek','2026-10-17','https://api-docs.deepseek.com/news/news261017/',160,'31.1','Canvas'],
   ['muse-spark-1.3','Muse Spark 1.3','Muse','2026-09-02','https://research.meta.ai/blog/introducing-muse-spark-1-3',253,'36.7','SVG'],
@@ -361,15 +362,15 @@ const MODELS = [
 
 const ZH = {
   brand:'鹈鹕骑自行车', navGallery:'作品', navRace:'比赛', navDuel:'并排看', navNumbers:'数据',
-  h1a:'一句提示词，', h1b:'26 只鹈鹕。',
+  h1a:'一句提示词，', h1b:'27 只鹈鹕。',
   lede:'我们让 GPT、Claude、Gemini、DeepSeek、Muse 和 Grok 各做一段鹈鹕骑自行车的动画。提示词一字不差，骑出来的鹈鹕却没有两只相同。',
   ctaRide:'看看这些鹈鹕', ctaRace:'开始比赛', honk:'嘎！',
   pTitle:'题目就这么长', pSub:'留意它们的脚。画一只鸟不难，难的是车轮转起来以后，脚还踩在踏板上。这里显示的是译文，模型收到的是英文原文。',
   pText:'请制作一段活泼有趣的交互式 HTML 动画，主角是一只骑自行车的鹈鹕。让骑行动作流畅自然，车轮随之转动，背景是一片明快的户外风景。画面要色彩丰富，充满童趣，吸引眼球。只使用原生 HTML、CSS 和 JavaScript，把所有内容放在一个可独立运行的文件里。',
-  gTitle:'集齐 26 张', gSub:'邮票的面额就是模型的生成用时，点开可以看完整页面。', gHov:'鼠标停在上面，它就会动起来。',
+  gTitle:'集齐 27 张', gSub:'邮票的面额就是模型的生成用时，点开可以看完整页面。', gHov:'鼠标停在上面，它就会动起来。',
   rTitle:'生成用时大赛', rSub:'模型写了多久，它的鹈鹕就骑多久。现实中的一分钟，在这里是一秒。',
   dTitle:'并排看', dSub:'任选两只鹈鹕一起骑。两边都是真实页面，上面的按钮可以直接操作。',
-  nTitle:'用时与文件大小', nSub:'花的时间更长，代码不一定更多。横轴从 12 分钟直接跳到 45 分钟，这样才放得下 Claude Opus 5.6 (max)。',
+  nTitle:'用时与文件大小', nSub:'花的时间更长，代码不一定更多。横轴从 12 分钟直接跳到 25 分钟，这样才放得下 DeepSeek V4.1 Flash 1214 (max) 和 Claude Opus 5.6 (max)。',
   thModel:'模型', thDate:'发布日期', thTime:'生成用时', thSize:'HTML 大小 (KB)', thDraw:'渲染方式',
   nNote:'每个模型只运行一次。点击发布日期可查看官方公告。Grok Bot 是智能体产品，这里用的是 1.0 版的发布日期。1 KB = 1,000 字节。',
   foot:'所有动画均为模型的原始输出，未作修改。', footSrc:'在 GitHub 查看源码',
@@ -501,11 +502,11 @@ function setLang(l) {
   lang = l;
   $$('[data-i]').forEach(el => el.textContent = (zh() ? ZH : EN)[el.dataset.i]);
   document.documentElement.lang = zh() ? 'zh-CN' : 'en';
-  document.title = zh() ? '一句提示词，26 只鹈鹕 · 可视化大模型评测' : 'One prompt, 26 pelicans · A visual LLM benchmark';
+  document.title = zh() ? '一句提示词，27 只鹈鹕 · 可视化大模型评测' : 'One prompt, 27 pelicans · A visual LLM benchmark';
   $('#lang').textContent = zh() ? 'English' : '中文';
   $('#bird').setAttribute('aria-label', zh() ? '逗一下鹈鹕' : 'Honk at the pelican');
   $('#chart').src = zh() ? 'task-time-vs-size.zh-CN.svg' : 'task-time-vs-size.svg';
-  $('#chart').alt = zh() ? '26 个作品的生成用时与 HTML 大小散点图，具体数值见下表。' : 'Scatter plot of generation time and HTML size for all 26 runs. The table below lists the same values.';
+  $('#chart').alt = zh() ? '27 个作品的生成用时与 HTML 大小散点图，具体数值见下表。' : 'Scatter plot of generation time and HTML size for all 27 runs. The table below lists the same values.';
   $('#rows').innerHTML = MODELS.map(m => `<tr><td><i style="--c:${FAMILY[m.fam].c}"></i><a href="${m.id}.html">${title(m)}</a></td><td><a href="${m.link}">${m.date}</a></td><td class="n">${time(m.sec)}</td><td class="n">${m.kb}</td><td>${m.draw}</td></tr>`).join('');
   drawGallery(); drawLanes(); drawDuel();
 }

@@ -1,10 +1,10 @@
-<a href="https://liwang2013.github.io/pelican-bicycle/"><img src="banner.svg" width="100%" alt="One prompt, 26 pelicans: a cartoon pelican in a red cap cycles along the beach"></a>
+<a href="https://liwang2013.github.io/pelican-bicycle/"><img src="banner.svg" width="100%" alt="One prompt, 27 pelicans: a cartoon pelican in a red cap cycles along the beach"></a>
 
 # Pelican Riding a Bicycle
 
 **English** · [简体中文](README.zh-CN.md)
 
-A visual **LLM benchmark**. GPT, Claude, Gemini, DeepSeek, Muse and Grok each got the same prompt: animate a pelican riding a bicycle, in one HTML file. Here are all 26 results, with how long each one took and how big it came out.
+A visual **LLM benchmark**. GPT, Claude, Gemini, DeepSeek, Muse and Grok each got the same prompt: animate a pelican riding a bicycle, in one HTML file. Here are all 27 results, with how long each one took and how big it came out.
 
 ### [▶ Watch them ride in the live gallery](https://liwang2013.github.io/pelican-bicycle/)
 
@@ -197,6 +197,12 @@ Click a screenshot to play the animation in your browser.
 <table>
   <tr>
     <td align="center" width="33%">
+      <a href="https://liwang2013.github.io/pelican-bicycle/deepseek-v4.1-flash-1214-max.html"><img src="screenshots/deepseek-v4.1-flash-1214-max.png" alt="DeepSeek V4.1 Flash 1214 (max) preview"></a><br>
+      <b>DeepSeek V4.1 Flash 1214 (max)</b><br>
+      29m 27s · 83.1 KB<br>
+      <a href="https://liwang2013.github.io/pelican-bicycle/deepseek-v4.1-flash-1214-max.html">▶ Play</a> · <a href="deepseek-v4.1-flash-1214-max.html">Source</a>
+    </td>
+    <td align="center" width="33%">
       <a href="https://liwang2013.github.io/pelican-bicycle/deepseek-v4.1-flash-1017-search-off.html"><img src="screenshots/deepseek-v4.1-flash-1017-search-off.png" alt="DeepSeek V4.1 Flash 1017 (search off) preview"></a><br>
       <b>DeepSeek V4.1 Flash 1017 (search off)</b><br>
       3m 19s · 30.5 KB<br>
@@ -208,7 +214,6 @@ Click a screenshot to play the animation in your browser.
       2m 40s · 31.1 KB<br>
       <a href="https://liwang2013.github.io/pelican-bicycle/deepseek-v4.1-flash-1017-search-on.html">▶ Play</a> · <a href="deepseek-v4.1-flash-1017-search-on.html">Source</a>
     </td>
-    <td width="33%"></td>
   </tr>
 </table>
 
@@ -244,9 +249,9 @@ Click a screenshot to play the animation in your browser.
 
 ## Generation time vs. HTML size
 
-![Scatter plot of generation time in minutes and HTML size in KB for all 26 runs, grouped by model family, with a break in the horizontal axis between 12 and 45 minutes.](task-time-vs-size.svg)
+![Scatter plot of generation time in minutes and HTML size in KB for all 27 runs, grouped by model family, with a break in the horizontal axis between 12 and 25 minutes.](task-time-vs-size.svg)
 
-GPT-6 Astra and GPT-6 Sol nearly overlap. Their runs finished two seconds apart and produced files that differ by 338 bytes. The horizontal axis breaks between 12 and 45 minutes so the Claude Opus 5.6 (max) outlier fits without compressing the other runs.
+GPT-6 Astra and GPT-6 Sol nearly overlap. Their runs finished two seconds apart and produced files that differ by 338 bytes. The horizontal axis breaks between 12 and 25 minutes so DeepSeek V4.1 Flash 1214 (max) and Claude Opus 5.6 (max) fit without compressing the other runs.
 
 ## Model comparison
 
@@ -276,6 +281,7 @@ One run per model. Release dates link to official announcements. Grok Bot is an 
 | [Gemini 4 Hydrogen](gemini-4-hydrogen.html) | [2026-11-12][hydrogen] | 2m 14s | 74.8 | SVG |
 | [Gemini 4 Argon](gemini-4-argon.html) | [2026-09-30][argon] | 2m 58s | 43.2 | SVG |
 | [Gemini 3.8 Flash](gemini-3.8-flash.html) | [2026-09-02][flash38] | 2m 21s | 56.4 | SVG |
+| [DeepSeek V4.1 Flash 1214 (max)](deepseek-v4.1-flash-1214-max.html) | [2026-12-14][flash1214] | 29m 27s | 83.1 | SVG |
 | [DeepSeek V4.1 Flash 1017 (search off)](deepseek-v4.1-flash-1017-search-off.html) | [2026-10-17][flash] | 3m 19s | 30.5 | Canvas |
 | [DeepSeek V4.1 Flash 1017 (search on)](deepseek-v4.1-flash-1017-search-on.html) | [2026-10-17][flash] | 2m 40s | 31.1 | Canvas |
 | [Muse Spark 1.3](muse-spark-1.3.html) | [2026-09-02][muse] | 4m 13s | 36.7 | SVG |
@@ -301,6 +307,7 @@ node scripts/banner.mjs                # the animated banners above
 [astra]: https://openai.com/index/gpt-6-astra/
 [sol-luna]: https://openai.com/index/introducing-gpt-6-sol-and-luna/
 [api]: https://developers.openai.com/api/docs/changelog
+[flash1214]: https://api-docs.deepseek.com/news/news261214/
 [flash]: https://api-docs.deepseek.com/news/news261017/
 [helium]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
 [neon]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
