@@ -45,15 +45,6 @@ const galleryButton = (action, width) => `<g transform="translate(56 214)" fill=
   <path d="M22 23Q30 13 44 13H${width - 44}" fill="none" stroke="#ffe19a" stroke-width="5" stroke-linecap="round"/>
   <path d="M33 27Q33 23 37 25L62 39Q66 41 62 44L37 58Q33 60 33 56Z"/>
   <text x="80" y="55" font-size="40" font-weight="800">${action}</text>
-  <g transform="translate(${width - 20} 54)" stroke="#12304a" stroke-linejoin="round" stroke-linecap="round">
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="11 12;0 0;11 12;11 12" keyTimes="0;.14;.24;1" dur="3s" repeatCount="indefinite"/>
-      <path d="M0 0L12 49L23 36L37 55L47 48L33 30L50 26Z" fill="#fffdf6" stroke-width="5"/>
-    </g>
-    <path d="M-13 -6L-22 -10M-4 -14L-7 -24M8 -12L14 -21" fill="none" stroke-width="4">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.12;.14;.19;.25;1" dur="3s" repeatCount="indefinite"/>
-    </path>
-  </g>
 </g>`;
 
 const banner = ({ label, a, b, size, action, width }) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">
@@ -77,6 +68,6 @@ ${galleryButton(action, width)}
 </svg>
 `;
 
-await writeFile(new URL('banner.svg', root), banner({ label: `One prompt, ${total} pelicans. Open gallery.`, a: 'One prompt.', b: `${total} pelicans.`, size: 80, action: 'Open gallery', width: 404 }));
-await writeFile(new URL('banner.zh-CN.svg', root), banner({ label: `一句提示词，${total} 只鹈鹕。点击看动画。`, a: '一句提示词，', b: `${total} 只鹈鹕。`, size: 76, action: '点击看动画', width: 342 }));
+await writeFile(new URL('banner.svg', root), banner({ label: `One prompt, ${total} pelicans. Open gallery.`, a: 'One prompt.', b: `${total} pelicans.`, size: 80, action: 'Open gallery', width: 370 }));
+await writeFile(new URL('banner.zh-CN.svg', root), banner({ label: `一句提示词，${total} 只鹈鹕。点击看动画。`, a: '一句提示词，', b: `${total} 只鹈鹕。`, size: 76, action: '点击看动画', width: 314 }));
 console.log('banner.svg and banner.zh-CN.svg written');
