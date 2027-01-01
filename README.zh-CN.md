@@ -1,4 +1,4 @@
-<a href="https://liwang2013.github.io/pelican-bicycle/?lang=zh"><img src="banner.zh-CN.svg" width="100%" alt="一句提示词，27 只鹈鹕：一只戴红帽子的卡通鹈鹕在海边骑车"></a>
+<a href="https://liwang2013.github.io/pelican-bicycle/?lang=zh"><img src="banner.zh-CN.svg" width="100%" alt="点击进入在线画廊，观看 27 个鹈鹕骑车动画" title="打开在线画廊"></a>
 
 # 鹈鹕骑自行车
 

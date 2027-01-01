@@ -1,4 +1,4 @@
-<a href="https://liwang2013.github.io/pelican-bicycle/"><img src="banner.svg" width="100%" alt="One prompt, 27 pelicans: a cartoon pelican in a red cap cycles along the beach"></a>
+<a href="https://liwang2013.github.io/pelican-bicycle/"><img src="banner.svg" width="100%" alt="Open the live gallery of 27 pelican animations" title="Open the live gallery"></a>
 
 # Pelican Riding a Bicycle
 
