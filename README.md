@@ -14,8 +14,8 @@ The gallery plays each animation on hover, races the models by generation time a
 
 | 🐇 Fastest | 🐢 Longest | 🪶 Smallest | 🐘 Largest |
 | :---: | :---: | :---: | :---: |
-| **49s** | **45m** | **11.1 KB** | **98.7 KB** |
-| Claude Sonnet 5.6 | Claude Opus 5.6 (max) | GPT-5.6 Terra | Claude Opus 5.6 (max) |
+| **1m 41s** | **45m** | **11.1 KB** | **98.7 KB** |
+| Gemini Helium | Claude Opus 5.6 (max) | GPT-5.6 Terra | Claude Opus 5.6 (max) |
 
 ## Prompt
 
@@ -121,7 +121,7 @@ Click a screenshot to play the animation in your browser.
     <td align="center" width="33%">
       <a href="https://liwang2013.github.io/pelican-bicycle/claude-sonnet-5.6.html"><img src="screenshots/claude-sonnet-5.6.png" alt="Claude Sonnet 5.6 preview"></a><br>
       <b>Claude Sonnet 5.6</b><br>
-      49s · 11.2 KB<br>
+      4m 6s · 52.0 KB<br>
       <a href="https://liwang2013.github.io/pelican-bicycle/claude-sonnet-5.6.html">▶ Play</a> · <a href="claude-sonnet-5.6.html">Source</a>
     </td>
     <td align="center" width="33%">
@@ -271,7 +271,7 @@ One run per model. Release dates link to official announcements. Grok Bot is an 
 | [GPT-5.6 Terra](gpt-5.6-terra.html) | [2026-07-09][api] | 2m 12s | 11.1 | HTML/CSS |
 | [GPT-5.6 Luna](gpt-5.6-luna.html) | [2026-07-09][api] | 3m 19s | 18.6 | SVG |
 | [Claude Opus 5.6 (max)](claude-opus-5.6-max.html) | [2026-12-21][claude56] | 45m | 98.7 | Canvas |
-| [Claude Sonnet 5.6](claude-sonnet-5.6.html) | [2026-12-21][claude56] | 49s | 11.2 | SVG |
+| [Claude Sonnet 5.6](claude-sonnet-5.6.html) | [2026-12-21][claude56] | 4m 6s | 52.0 | Canvas |
 | [Claude Opus 5.5](claude-opus-5.5.html) | [2026-09-22][opus55] | 11m 49s | 54.0 | SVG + Canvas |
 | [Claude Sonnet 5.5](claude-sonnet-5.5.html) | [2026-09-28][sonnet55] | 5m 43s | 21.4 | SVG |
 | [Claude Haiku 5.5](claude-haiku-5.5.html) | [2026-10-07][haiku55] | 4m 10s | 17.2 | SVG |
